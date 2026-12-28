@@ -1,0 +1,60 @@
+name: 日程の更新
+
+on:
+  schedule:
+    # 毎日 6:17（日本時間）。公式日程を読むのは週1回で、ほかの日は発表が近い米国企業だけを SEC で確かめる。
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: すべての取得元を今すぐ読む
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 試験
+        run: python3 -m unittest -q test_update
+      - name: 更新
+        env:
+          ALL: ${{ inputs.all }}
+        run: |
+          if [ "$ALL" = "true" ]; then python3 update.py --all; else python3 update.py; fi
+      - name: 保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data events.json state.json review.md
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -q -m "日程を更新"
+          git push
+      - name: 確認が必要なものを知らせる
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="確認が必要な日程"
+          number=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ ! -s review.md ]; then
+            if [ -n "$number" ]; then gh issue close "$number" --comment "確認が必要なものはなくなりました。"; fi
+            exit 0
+          fi
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --body-file review.md --assignee "$GITHUB_REPOSITORY_OWNER"
+            exit 0
+          fi
+          gh issue view "$number" --json body --jq .body > old.md
+          if ! diff -qB old.md review.md > /dev/null; then
+            gh issue edit "$number" --body-file review.md
+            gh issue comment "$number" --body "内容が変わりました。上の一覧を確認してください。"
+          fi
