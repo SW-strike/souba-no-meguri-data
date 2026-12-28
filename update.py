@@ -42,7 +42,7 @@ class SourceError(Exception):
 _robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
 
 
-def fetch(url, check_robots=True):
+def fetch(url, check_robots=True, agent=None):
     host = '{0.scheme}://{0.netloc}'.format(urllib.parse.urlparse(url))
     if check_robots:
         if host not in _robots:
@@ -60,13 +60,13 @@ def fetch(url, check_robots=True):
             raise SourceError('robots.txt で自動取得が認められていない')
         time.sleep(1)
     try:
-        return _get(url)
+        return _get(url, agent)
     except urllib.error.HTTPError as error:
         raise SourceError(f'HTTP {error.code}') from error
 
 
-def _get(url):
-    request = urllib.request.Request(url, headers={'User-Agent': AGENT, 'Accept': '*/*'})
+def _get(url, agent=None):
+    request = urllib.request.Request(url, headers={'User-Agent': agent or AGENT, 'Accept': '*/*'})
     with urllib.request.urlopen(request, timeout=30) as response:
         body = response.read()
         charset = response.headers.get_content_charset()
@@ -447,6 +447,11 @@ def apply_sec(rows, ticker, cik, filings, today=None):
 
 
 def update_sec(rows, everyone):
+    # SEC は、自動取得に連絡先メールアドレスの名乗りを求めている。無ければ取得しない。
+    contact = os.environ.get('SEC_CONTACT', '').strip()
+    if not contact:
+        review.append('SECの確認を休んでいます。連絡先メールアドレス（Secrets の SEC_CONTACT）を設定すると動きます。')
+        return
     ciks = json.loads((HERE / 'sec_ciks.json').read_text())
     for ticker, cik in ciks.items():
         mine = [r for r in rows if r['ticker'] == ticker]
@@ -455,9 +460,13 @@ def update_sec(rows, everyone):
         if not mine or not (due or everyone):
             continue
         try:
-            filings = sec_filings(fetch(f'https://data.sec.gov/submissions/CIK{cik:010d}.json', check_robots=False))
+            filings = sec_filings(fetch(f'https://data.sec.gov/submissions/CIK{cik:010d}.json', check_robots=False,
+                                        agent=f'anomaly-calendar-updater {contact}'))
             log.extend(apply_sec(rows, ticker, cik, filings))
         except (SourceError, OSError, ValueError, KeyError) as error:
+            if 'HTTP 403' in str(error):
+                review.append('SECに取得を断られたため、この回の確認をやめました。')
+                return
             review.append(f'{ticker}: SECの提出を確認できませんでした: {error}')
         time.sleep(0.4)
 

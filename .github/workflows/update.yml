@@ -28,6 +28,7 @@ jobs:
       - name: 更新
         env:
           ALL: ${{ inputs.all }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: |
           if [ "$ALL" = "true" ]; then python3 update.py --all; else python3 update.py; fi
       - name: 保存

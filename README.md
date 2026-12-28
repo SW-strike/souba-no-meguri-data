@@ -27,6 +27,10 @@
 
 CSV は GitHub の画面で直せます。直したあと、Actions の「日程の更新」を手動で動かすと `events.json` に反映されます。
 
+## SEC の連絡先
+
+SEC は、自動取得に連絡先メールアドレスの名乗りを求めています。リポジトリの Settings → Secrets and variables → Actions に `SEC_CONTACT` として登録します。公開はされず、SEC への通信にだけ使います。未設定の間は、米国の決算の確認を休みます。
+
 ## 手元で動かす
 
 ```
