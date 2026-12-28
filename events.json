@@ -3816,7 +3816,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-01",
    "importance": 3,
@@ -3879,7 +3879,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-labour-2027-01",
    "importance": 4,
@@ -3910,7 +3910,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-cpi-2027-01",
    "importance": 4,
@@ -3925,7 +3925,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-01-22",
    "id": "jp-boj-mpm-2027-01",
@@ -3967,7 +3967,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-cpi-2027-01",
    "importance": 5,
@@ -4032,7 +4032,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-01-27",
    "importance": 4,
@@ -4122,7 +4122,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "信越化学工業",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -4147,7 +4147,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "アドバンテスト",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -4172,7 +4172,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-01",
    "importance": 5,
@@ -4188,7 +4188,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "武田薬品工業",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -4338,7 +4338,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-01-28",
    "importance": 5,
@@ -4353,7 +4353,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-01-28",
    "importance": 5,
@@ -4368,7 +4368,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-tokyo-cpi-2027-01",
    "importance": 4,
@@ -4515,7 +4515,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-02-01",
    "importance": 4,
@@ -4662,7 +4662,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "村田製作所",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -4919,7 +4919,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "任天堂",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -4969,7 +4969,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "NTT",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -5019,7 +5019,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "伊藤忠商事",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -5044,7 +5044,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-02",
    "importance": 5,
@@ -5060,7 +5060,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-02",
    "importance": 5,
@@ -5101,7 +5101,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "companyName": "東京エレクトロン",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -5417,7 +5417,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-02",
    "importance": 3,
@@ -5447,7 +5447,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-gdp-2027-02-15",
    "importance": 5,
@@ -5462,7 +5462,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-labour-2027-02",
    "importance": 4,
@@ -5550,7 +5550,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-cpi-2027-02",
    "importance": 5,
@@ -5656,7 +5656,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-02-25",
    "importance": 5,
@@ -5671,7 +5671,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-02-25",
    "importance": 5,
@@ -5686,7 +5686,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-tokyo-cpi-2027-02",
    "importance": 4,
@@ -5866,7 +5866,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-gdp-2027-03-09",
    "importance": 5,
@@ -5937,7 +5937,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-03",
    "importance": 3,
@@ -5999,7 +5999,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-03-18",
    "id": "jp-boj-mpm-2027-02",
@@ -6048,7 +6048,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-03",
    "importance": 5,
@@ -6064,7 +6064,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-03",
    "importance": 5,
@@ -6079,7 +6079,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-03",
    "importance": 5,
@@ -6095,7 +6095,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-cpi-2027-03",
    "importance": 5,
@@ -6126,7 +6126,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-03-24",
    "importance": 4,
@@ -6141,7 +6141,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-tokyo-cpi-2027-03",
    "importance": 4,
@@ -6156,7 +6156,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-03-29",
    "importance": 4,
@@ -6187,7 +6187,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-03-31",
    "importance": 5,
@@ -6202,7 +6202,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-03-31",
    "importance": 5,
@@ -6465,7 +6465,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-04",
    "importance": 3,
@@ -6786,7 +6786,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-04-28",
    "id": "jp-boj-mpm-2027-03",
@@ -7103,7 +7103,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-04",
    "importance": 5,
@@ -7194,7 +7194,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-04",
    "importance": 5,
@@ -7210,7 +7210,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-04",
    "importance": 5,
@@ -7226,7 +7226,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-04-29",
    "importance": 5,
@@ -7241,7 +7241,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-04-29",
    "importance": 5,
@@ -7588,7 +7588,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-05-07",
    "importance": 4,
@@ -7859,7 +7859,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-05-12",
    "importance": 4,
@@ -8095,7 +8095,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-05",
    "importance": 3,
@@ -8372,7 +8372,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-05-27",
    "importance": 5,
@@ -8387,7 +8387,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-05-27",
    "importance": 5,
@@ -8538,7 +8538,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-gdp-2027-06-08",
    "importance": 5,
@@ -8594,7 +8594,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-06",
    "importance": 5,
@@ -8610,7 +8610,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-06-11",
    "id": "jp-boj-mpm-2027-04",
@@ -8627,7 +8627,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-06",
    "importance": 5,
@@ -8689,7 +8689,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-06-16",
    "importance": 4,
@@ -8736,7 +8736,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-06",
    "importance": 3,
@@ -8767,7 +8767,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-06",
    "importance": 5,
@@ -8798,7 +8798,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-06-21",
    "importance": 4,
@@ -8845,7 +8845,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-06-25",
    "importance": 5,
@@ -8860,7 +8860,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-06-25",
    "importance": 5,
@@ -9129,7 +9129,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-07",
    "importance": 3,
@@ -9304,7 +9304,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-07-22",
    "id": "jp-boj-mpm-2027-05",
@@ -9371,7 +9371,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-07",
    "importance": 5,
@@ -9403,7 +9403,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-07-27",
    "importance": 4,
@@ -9543,7 +9543,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-07",
    "importance": 5,
@@ -9634,7 +9634,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-07",
    "importance": 5,
@@ -9650,7 +9650,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-07-29",
    "importance": 5,
@@ -9665,7 +9665,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-07-29",
    "importance": 5,
@@ -9696,7 +9696,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-07-30",
    "importance": 4,
@@ -10029,7 +10029,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-gdp-2027-08",
    "importance": 3,
@@ -10256,7 +10256,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-08-25",
    "importance": 5,
@@ -10271,7 +10271,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-08-25",
    "importance": 5,
@@ -10479,7 +10479,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-09",
    "importance": 5,
@@ -10573,7 +10573,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-09",
    "importance": 5,
@@ -10589,7 +10589,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-09",
    "importance": 5,
@@ -10652,7 +10652,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-09-22",
    "id": "jp-boj-mpm-2027-06",
@@ -10726,7 +10726,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-09-28",
    "importance": 4,
@@ -10757,7 +10757,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-09-30",
    "importance": 5,
@@ -10772,7 +10772,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-09-30",
    "importance": 5,
@@ -10787,7 +10787,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-10-01",
    "importance": 4,
@@ -11407,7 +11407,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-10",
    "importance": 5,
@@ -11423,7 +11423,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-10-29",
    "id": "jp-boj-mpm-2027-07",
@@ -11515,7 +11515,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-10",
    "importance": 5,
@@ -11531,7 +11531,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-10-28",
    "importance": 5,
@@ -11546,7 +11546,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-10-28",
    "importance": 5,
@@ -11798,7 +11798,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-11-04",
    "importance": 4,
@@ -11813,7 +11813,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-11",
    "importance": 5,
@@ -11864,7 +11864,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-11-09",
    "importance": 4,
@@ -12071,7 +12071,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-fomc-2027-11",
    "importance": 5,
@@ -12160,7 +12160,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-11-24",
    "importance": 5,
@@ -12175,7 +12175,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-11-24",
    "importance": 5,
@@ -12543,7 +12543,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "endsAt": "2027-12-17",
    "id": "jp-boj-mpm-2027-08",
@@ -12560,7 +12560,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "GB",
    "id": "gb-boe-2027-12",
    "importance": 5,
@@ -12575,7 +12575,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "EU",
    "id": "eu-ecb-2027-12",
    "importance": 5,
@@ -12639,7 +12639,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-12-22",
    "importance": 4,
@@ -12654,7 +12654,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-gdp-2027-12-22",
    "importance": 5,
@@ -12669,7 +12669,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "US",
    "id": "us-pce-2027-12-22",
    "importance": 5,
@@ -12700,7 +12700,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-28T15:31:05Z",
+   "checkedAt": "2026-12-28T15:33:49Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-12-27",
    "importance": 4,
@@ -12746,6 +12746,6 @@
    "title": "中国公式PMI（製造業・非製造業）"
   }
  ],
- "generatedAt": "2026-12-28T15:31:05Z",
+ "generatedAt": "2026-12-28T15:33:49Z",
  "schemaVersion": 1
 }
