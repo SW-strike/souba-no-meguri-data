@@ -1,6 +1,6 @@
 {
  "ca-lfs-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "雇用者数（前月差）",
@@ -93,7 +93,7 @@
   ]
  },
  "de-cpi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "HICP 前年同月比",
@@ -142,7 +142,7 @@
   ]
  },
  "de-cpifinal-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "HICP 前年同月比",
@@ -191,7 +191,7 @@
   ]
  },
  "de-gdp-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "実質GDP 前期比",
@@ -252,7 +252,7 @@
   ]
  },
  "eu-ecb-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "政策金利（預金ファシリティ）",
@@ -291,7 +291,7 @@
   ]
  },
  "eu-esi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "景況感指数",
@@ -340,7 +340,7 @@
   ]
  },
  "eu-gdp-flash-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "実質GDP 前期比",
@@ -401,7 +401,7 @@
   ]
  },
  "eu-gdpemp-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "実質GDP 前期比",
@@ -462,7 +462,7 @@
   ]
  },
  "eu-hicp-final-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "HICP 前年同月比",
@@ -555,7 +555,7 @@
   ]
  },
  "eu-hicp-flash-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "HICP 前年同月比",
@@ -648,7 +648,7 @@
   ]
  },
  "eu-ip-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "鉱工業生産 前月比",
@@ -697,7 +697,7 @@
   ]
  },
  "eu-labourcost-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "労働コスト 前年同期比",
@@ -730,7 +730,7 @@
   ]
  },
  "eu-ppi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "生産者物価 前月比",
@@ -821,7 +821,7 @@
   ]
  },
  "eu-retail-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "小売売上高 前月比",
@@ -869,7 +869,7 @@
   ]
  },
  "eu-trade-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "財の貿易収支",
@@ -918,7 +918,7 @@
   ]
  },
  "eu-unemployment-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "失業率",
@@ -966,7 +966,7 @@
   ]
  },
  "gb-boe-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "政策金利（バンクレート）",
@@ -1006,7 +1006,7 @@
   ]
  },
  "gb-cpi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "CPI 前年同月比",
@@ -1099,7 +1099,7 @@
   ]
  },
  "gb-gdp-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "月次GDP 前月比",
@@ -1148,7 +1148,7 @@
   ]
  },
  "gb-labour-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "失業率（3か月平均）",
@@ -1241,7 +1241,7 @@
   ]
  },
  "gb-psf-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "財政収支",
@@ -1290,7 +1290,7 @@
   ]
  },
  "gb-retail-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "小売売上高 前月比",
@@ -1383,7 +1383,7 @@
   ]
  },
  "jp-boj-mpm-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "政策金利（翌日物の誘導目標）",
@@ -1415,7 +1415,7 @@
   ]
  },
  "jp-bop-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "経常収支",
@@ -1508,7 +1508,7 @@
   ]
  },
  "jp-cgpi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "国内企業物価 前年同月比",
@@ -1601,7 +1601,7 @@
   ]
  },
  "jp-coincident-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "一致指数",
@@ -1694,7 +1694,7 @@
   ]
  },
  "jp-cpi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "総合 前年同月比",
@@ -1831,7 +1831,7 @@
   ]
  },
  "jp-gdp-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "実質GDP 前期比",
@@ -1892,7 +1892,7 @@
   ]
  },
  "jp-household-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "実質消費支出 前年同月比",
@@ -1985,7 +1985,7 @@
   ]
  },
  "jp-ip-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "生産 前月比",
@@ -2078,7 +2078,7 @@
   ]
  },
  "jp-ipfinal-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "生産 前月比",
@@ -2171,7 +2171,7 @@
   ]
  },
  "jp-jobratio-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "有効求人倍率",
@@ -2220,7 +2220,7 @@
   ]
  },
  "jp-machinery-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "船舶・電力を除く民需 前月比",
@@ -2313,7 +2313,7 @@
   ]
  },
  "jp-money-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "M2 前年同月比",
@@ -2362,7 +2362,7 @@
   ]
  },
  "jp-retail-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "小売業販売額 前年同月比",
@@ -2411,7 +2411,7 @@
   ]
  },
  "jp-tokyo-cpi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "生鮮食品を除く 前年同月比",
@@ -2548,7 +2548,7 @@
   ]
  },
  "jp-trade-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "貿易収支",
@@ -2641,7 +2641,7 @@
   ]
  },
  "jp-unemployment-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "完全失業率",
@@ -2690,7 +2690,7 @@
   ]
  },
  "jp-wages-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "名目賃金 前年同月比",
@@ -2783,7 +2783,7 @@
   ]
  },
  "jp-wagesfinal-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "名目賃金 前年同月比",
@@ -2876,7 +2876,7 @@
   ]
  },
  "us-advance-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "財の貿易収支",
@@ -3013,7 +3013,7 @@
   ]
  },
  "us-businv-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "企業在庫 前月比",
@@ -3062,7 +3062,7 @@
   ]
  },
  "us-construction-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "建設支出 前月比",
@@ -3111,7 +3111,7 @@
   ]
  },
  "us-cpi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "前年同月比",
@@ -3292,7 +3292,7 @@
   ]
  },
  "us-credit-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "消費者信用残高 前月比年率",
@@ -3341,7 +3341,7 @@
   ]
  },
  "us-durable-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "耐久財受注 前月比",
@@ -3390,7 +3390,7 @@
   ]
  },
  "us-eci-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "前期比",
@@ -3451,7 +3451,7 @@
   ]
  },
  "us-employment-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "非農業部門の雇用者数（前月差）",
@@ -3632,7 +3632,7 @@
   ]
  },
  "us-factory-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "製造業新規受注 前月比",
@@ -3681,7 +3681,7 @@
   ]
  },
  "us-fomc-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "政策金利（誘導目標の上限）",
@@ -3721,13 +3721,32 @@
   ]
  },
  "us-gdp-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "実質GDP 前期比年率",
     "signed": true,
     "unit": "%",
     "values": {
+     "2021-Q3": "3.2",
+     "2021-Q4": "6.8",
+     "2022-Q1": "-1.0",
+     "2022-Q2": "0.6",
+     "2022-Q3": "2.7",
+     "2022-Q4": "2.7",
+     "2023-Q1": "3.4",
+     "2023-Q2": "2.2",
+     "2023-Q3": "4.5",
+     "2023-Q4": "3.6",
+     "2024-Q1": "1.4",
+     "2024-Q2": "3.6",
+     "2024-Q3": "3.2",
+     "2024-Q4": "2.4",
+     "2025-Q1": "0.1",
+     "2025-Q2": "4.0",
+     "2025-Q3": "3.9",
+     "2025-Q4": "0.2",
+     "2026-Q1": "2.5",
      "2026-Q2": "2.2",
      "2026-Q3": "4.3"
     }
@@ -3735,7 +3754,7 @@
   ]
  },
  "us-housing-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "住宅着工件数（年率）",
@@ -3828,7 +3847,7 @@
   ]
  },
  "us-importprice-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "輸入物価 前月比",
@@ -3965,7 +3984,7 @@
   ]
  },
  "us-ip-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "鉱工業生産 前月比",
@@ -4102,7 +4121,7 @@
   ]
  },
  "us-jolts-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "求人件数",
@@ -4151,7 +4170,7 @@
   ]
  },
  "us-newhome-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "新築住宅の販売件数（年率）",
@@ -4244,7 +4263,7 @@
   ]
  },
  "us-pce-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "PCE価格指数 前年同月比",
@@ -4271,7 +4290,7 @@
   ]
  },
  "us-ppi-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "前年同月比",
@@ -4364,7 +4383,7 @@
   ]
  },
  "us-productivity-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "労働生産性 前期比年率",
@@ -4425,7 +4444,7 @@
   ]
  },
  "us-retail-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "小売売上高 前月比",
@@ -4474,7 +4493,7 @@
   ]
  },
  "us-trade-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "貿易収支（財・サービス）",
@@ -4523,7 +4542,7 @@
   ]
  },
  "us-wholesale-": {
-  "checkedAt": "2026-12-29T12:28:51Z",
+  "checkedAt": "2026-12-29T13:58:05Z",
   "measures": [
    {
     "name": "卸売在庫 前月比",
