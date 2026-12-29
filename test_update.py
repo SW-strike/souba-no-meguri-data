@@ -90,6 +90,23 @@ class Results(unittest.TestCase):
         self.assertEqual(show(('intl_trade', 'level')), {'2027-01': '-120.3', '2026-12': '-104.5'}, '赤字はマイナス、年は一覧から')
         self.assertEqual(len(raw), 4)
 
+    def test_histories(self):
+        months = ''.join(f'{i + 1},{m}-{y}\n' for i, (y, m) in enumerate((y, m) for y in (2024, 2025, 2026) for m in 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()))
+        head = ('"CATEGORIES"\ncat_idx,cat_code,cat_desc,cat_indent\n1,STARTS,"a",0\n2,ASTARTS,"b, c",0\n\n\nDATA TYPES\ndt_idx,dt_code,dt_desc,dt_unit\n1,TOTAL,"x",K\n\n'
+                'GEO LEVELS\ngeo_idx,geo_code,geo_desc\n1,US,"US"\n2,NE,"NE"\n\nTIME PERIODS\nper_idx,per_name\n' + months
+                + '\nDATA\nper_idx,cat_idx,dt_idx,et_idx,geo_idx,is_adj,val\n')
+        text = head + ''.join(f'{i},2,1,0,1,1,{1000 + i}\n{i},2,1,0,2,1,5\n{i},2,1,0,1,0,6\n{i},1,1,0,1,1,7\n' for i in range(1, 37))
+        rows = U.parse_census_file(text, 'ASTARTS', 'TOTAL')
+        self.assertEqual((len(rows), str(rows['2024-01']), str(rows['2026-12'])), (36, '1001', '1036'), '全国の季節調整済みだけ')
+        with self.assertRaises(U.SourceError):
+            U.parse_census_file(text, 'OTHER', 'TOTAL')
+        lines = ''.join(f'"B50001"        {y}     ' + '  '.join(f'{100 + y - 2021}.{m:04d}' for m in range(12)) + '\n' for y in range(2021, 2026))
+        index = U.parse_index_file(lines + '"B50001"        2026     106.0000  107.0600\n')
+        self.assertEqual((str(index['2026-02']), round(U.percent_changes(index)['2026-02'], 2)), ('107.0600', 1))
+        names = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+        table = ''.join(f'|{m} {y}|{(y * 12 + i) * 1000:,}.00|1.0|2.0' for y in range(2021, 2027) for i, m in enumerate(names))
+        self.assertEqual(round(U.parse_g19_history(table)['credit']['2026-12'], 3), round(U.decimal.Decimal(1200) / (2026 * 12 + 10), 3))
+
     def test_fed_tables(self):
         months = '|'.join(m + '|[r]' for m in ('Sept.', 'Oct.', 'Nov.', 'Dec.', 'Jan.', 'Feb.'))
         text = (f"|Percent change|2026|2027|Feb.|'26 to|Feb.|'27|{months}|{months}|Total index|102.0|102.3|102.2|102.8|102.4|102.3|.2|.3|.0|.6|-.4|-.1|1.8"

@@ -12,7 +12,7 @@
   - 取得を断るサイト（403、robots.txt）は、別の手段で回り込まない。
   - 1 つの取得元で確定日が一度に多く動いたら、読み違いとみなして変更しない。
 """
-import csv, datetime as D, html, io, json, os, pathlib, re, sys, time
+import csv, datetime as D, html, io, json, os, pathlib, re, sys, time, zipfile
 import decimal
 import urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
@@ -74,7 +74,7 @@ def robots_allow(text, url):
     return max(hits)[1] if hits else True
 
 
-def fetch(url, check_robots=True, agent=None, payload=None, charset=None):
+def fetch(url, check_robots=True, agent=None, payload=None, charset=None, binary=False):
     host = '{0.scheme}://{0.netloc}'.format(urllib.parse.urlparse(url))
     if check_robots:
         if host not in _robots:
@@ -88,17 +88,19 @@ def fetch(url, check_robots=True, agent=None, payload=None, charset=None):
             raise SourceError('robots.txt で自動取得が認められていない')
         time.sleep(SLOW.get(host, 1))
     try:
-        return _get(url, agent, payload, charset)
+        return _get(url, agent, payload, charset, binary)
     except urllib.error.HTTPError as error:
         raise SourceError(f'HTTP {error.code}') from error
 
 
-def _get(url, agent=None, payload=None, charset=None):
+def _get(url, agent=None, payload=None, charset=None, binary=False):
     headers = {'User-Agent': agent or AGENT, 'Accept': '*/*'} | ({'Content-Type': 'application/json'} if payload else {})
     request = urllib.request.Request(url, headers=headers, data=json.dumps(payload).encode() if payload else None)
     with urllib.request.urlopen(request, timeout=30) as response:
         body = response.read()
         charset = charset or response.headers.get_content_charset()
+    if binary:
+        return body
     if not charset:
         found = re.search(rb'charset=["\']?([\w-]+)', body[:3000])
         charset = found[1].decode() if found else 'utf-8'
@@ -1086,7 +1088,7 @@ BEA_PAGES = {'gdp': 'https://www.bea.gov/data/gdp/gross-domestic-product',
              'pce': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index',
              'core': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy'}
 BLS_NAME, DASH_NAME = '米国労働統計局（BLS）', '統計ダッシュボード（総務省）'
-KEEP = 16   # 残す回数
+KEEP, KEEP_QUARTERS = 37, 21   # 残す回数。月ごとは3年、四半期は5年と、比べるための1回
 PCT, PEOPLE = '%', '万人'
 
 
@@ -1173,6 +1175,8 @@ def parse_bea_prices(text):
 
 CENSUS_RSS = 'https://www.census.gov/economic-indicators/indicator.xml'
 G17 = 'https://www.federalreserve.gov/releases/g17/current/default.htm'
+G17_FILES = 'https://www.federalreserve.gov/releases/g17/ipdisk/'
+G19_HISTORY = 'https://www.federalreserve.gov/releases/g19/HIST/cc_hist_sa_levels.html'
 G19 = 'https://www.federalreserve.gov/releases/g19/current/default.htm'
 EURO_API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
 ONS_SERIES = 'https://www.ons.gov.uk/'
@@ -1232,6 +1236,74 @@ def parse_g17_results(text):
     last = f'20{head[1]}-{months[-1]:02d}'
     periods = [shift(last, 5 - i) for i in range(6)]
     return {'ip': dict(zip(periods, values[6:12])), 'yoy': {last: values[12]}, 'use': dict(zip(periods, use[6:12]))}
+
+
+def parse_index_file(text):
+    """G.17 の履歴ファイルの「Total index」。{期間: 値}"""
+    out = {}
+    for year, values in re.findall(r'"B50001"\s+(20\d\d)((?:[ \t]+[\d.]+)+)', text):
+        out |= {f'{year}-{i + 1:02d}': number(v) for i, v in enumerate(values.split())}
+    if len(out) < 60:
+        raise SourceError('G.17 の履歴の形が変わっています')
+    return out
+
+
+def percent_changes(raw, back=1):
+    return {k: (v / raw[shift(k, back)] - 1) * 100 for k, v in raw.items() if raw.get(shift(k, back))}
+
+
+def parse_g19_history(text):
+    """残高の履歴から、前月比年率を計算する。"""
+    short = {m[:3]: n for m, n in MONTHS.items()}
+    rows = {f'{y}-{short[m]:02d}': number(v) for m, y, v in re.findall(r'\|([A-Z][a-z]{2}) (20\d\d)\|([\d,.]+)\|', text)}
+    if len(rows) < 60:
+        raise SourceError('G.19 の履歴の形が変わっています')
+    return {'credit': {k: v * 12 for k, v in percent_changes(rows).items()}}
+
+
+# 国勢調査局の全期間のファイル。RSS の種類: (ファイル, 項目, 数値の種類, 実数なら RSS と同じ単位にする倍率)
+CENSUS_FILE = 'https://www.census.gov/econ_getzippedfile/?programCode='
+CENSUS_HISTORY = {
+    'retail_sales': ('MARTS', '44X72', 'MPCSM', None), 'housing_starts': ('RESCONST', 'ASTARTS', 'TOTAL', '1000'),
+    'home_sales': ('RESSALES', 'ASOLD', 'TOTAL', '1000'), 'durable_goods': ('M3ADV', 'MDM', 'MPCNO', None),
+    'mfg_orders': ('M3', 'MTM', 'MPCNO', None), 'construction_value': ('VIP', 'XXXX', 'MPCT', None),
+    'wholesale': ('MWTS', '42', 'MPCIM', None), 'business_sales': ('MTIS', 'TOTBUS', 'MPCIM', None),
+    'intl_trade': ('FTD', 'BOPGS', 'BAL', '0.001'), 'adv_intl_trade': ('FTDADV', 'CBG', 'BAL', '0.001'),
+    'adv_mrts': ('MRTSADV', '44000', 'MPCIM', None), 'adv_mwts': ('MWTSADV', '42', 'MPCIM', None)}
+
+
+def parse_census_file(text, category, kind):
+    """全国の、季節調整済みの値。見出しの行で始まる表がいくつも続く形。"""
+    months, codes, out, head = {}, {}, {}, None
+    short = {m[:3]: n for m, n in MONTHS.items()}
+    for row in csv.reader(io.StringIO(text)):
+        if len(row) < 2:
+            head = None
+        elif head is None:
+            head = row
+        else:
+            x = dict(zip(head, row))
+            for name in ('cat', 'dt', 'geo'):
+                if name + '_code' in x:
+                    codes[name, x[name + '_idx']] = x[name + '_code']
+            if 'per_name' in x:
+                months[x['per_idx']] = f"{x['per_name'][4:]}-{short[x['per_name'][:3]]:02d}"
+            elif 'val' in x and x['is_adj'] == '1' and codes.get(('cat', x['cat_idx'])) == category \
+                    and codes.get(('dt', x['dt_idx'])) == kind and codes.get(('geo', x['geo_idx'])) == 'US' and number(x['val']) is not None:
+                out[months[x['per_idx']]] = number(x['val'])
+    if len(out) < 24:
+        raise SourceError('国勢調査局のファイルの形が変わっています')
+    return out
+
+
+def read_census_file(guid):
+    program, category, kind, scale = CENSUS_HISTORY[guid]
+    with zipfile.ZipFile(io.BytesIO(fetch(CENSUS_FILE + program, binary=True))) as archive:
+        name = next(n for n in archive.namelist() if n.endswith('.csv'))
+        rows = parse_census_file(archive.read(name).decode('utf-8', 'replace'), category, kind)
+    if scale is None:
+        return {(guid, 'pct'): rows}
+    return {(guid, 'level'): {k: v * decimal.Decimal(scale) for k, v in rows.items()}, (guid, 'pct'): percent_changes(rows)}
 
 
 def parse_g19(text):
@@ -1508,14 +1580,15 @@ def due_results(tables, stored, now=None):
     return out
 
 
-def read_results(prefixes, tables, stored):
-    """必要な取得元だけを読む。{出典の種類: {系列: {期間: 値}}}"""
+def read_results(prefixes, tables, stored, history=False):
+    """必要な取得元だけを読む。{出典の種類: {系列: {期間: 値}}}。history なら、最新の回しか載せない取得元の過去の値も読む。"""
     wanted = [x for x in RESULTS if x[0] in prefixes]
     raw = {}
 
     def attempt(kind, name, read):
         try:
-            raw.setdefault(kind, {}).update(read())
+            for series, rows in read().items():
+                raw.setdefault(kind, {}).setdefault(series, {}).update(rows)
         except (SourceError, OSError, ValueError, KeyError) as error:
             review.append(f'{name}の結果を読めませんでした: {error}')
 
@@ -1523,19 +1596,30 @@ def read_results(prefixes, tables, stored):
     if codes:
         # 登録なしの API は、1 回に25系列、1日25回まで。robots.txt は API を対象から外しているが、これは自動利用のための公式の窓口。
         attempt('bls', 'BLS', lambda: parse_bls(fetch(BLS_API, check_robots=False, payload={
-            'seriesid': codes, 'startyear': str(TODAY.year - 2), 'endyear': str(TODAY.year)})))
+            'seriesid': codes, 'startyear': str(TODAY.year - 5), 'endyear': str(TODAY.year)})))
     for _, _, _, measures in (x for x in wanted if x[1] == 'dash'):
         names = ','.join(sorted({m[4][0].partition('@')[0] for m in measures}))
         area = measures[0][4][0].partition('@')[2]
         where = f'RegionCode={area}' if area else 'RegionalRank=2'
         quarterly = names.endswith('q')
-        start = f'{TODAY.year - 2}' + ('1Q00' if quarterly else '0100')
+        start = f'{TODAY.year - 5}' + ('1Q00' if quarterly else '0100')
         attempt('dash', '統計ダッシュボード',
                 lambda: parse_dashboard(fetch(f'{DASHBOARD}&{where}&IndicatorCode={names.replace("q", "")}&TimeFrom={start}')))
     for kind, page, parse in (('gdp', 'gdp', parse_bea_gdp), ('pce', 'pce', parse_bea_prices), ('pce', 'core', parse_bea_prices)):
         if any(x[1] == kind for x in wanted):
             attempt(kind, 'BEA', lambda: {page: parse(squash(fetch(BEA_PAGES[page])))})
     kinds = {x[1] for x in wanted}
+    # 過去の値を先に入れ、最新の発表で上書きする。
+    if history and 'census' in kinds:
+        for guid in sorted({m[4][0] for x in wanted if x[1] == 'census' for m in x[3]}):
+            attempt('census', '国勢調査局の過去の値', lambda: read_census_file(guid))
+    if history and 'g17' in kinds:
+        def g17_history():
+            index = parse_index_file(fetch(G17_FILES + 'ip_sa.txt'))
+            return {'ip': percent_changes(index), 'yoy': percent_changes(index, 12), 'use': parse_index_file(fetch(G17_FILES + 'utl_sa.txt'))}
+        attempt('g17', 'FRB の過去の値', g17_history)
+    if history and 'g19' in kinds:
+        attempt('g19', 'FRB の過去の値', lambda: parse_g19_history(squash(fetch(G19_HISTORY))))
     if 'census' in kinds:
         attempt('census', '国勢調査局', lambda: parse_census_rss(fetch(CENSUS_RSS)))
     for kind, url, parse in (('g17', G17, parse_g17_results), ('g19', G19, parse_g19)):
@@ -1545,10 +1629,10 @@ def read_results(prefixes, tables, stored):
         attempt('customs', '税関', lambda: parse_customs(fetch(CUSTOMS, charset='cp932')))
     if 'statcan' in kinds:
         vectors = sorted({m[4] for x in wanted if x[1] == 'statcan' for m in x[3]})
-        attempt('statcan', 'カナダ統計局', lambda: parse_statcan_series(fetch(STATCAN_API, payload=[{'vectorId': v, 'latestN': 18} for v in vectors])))
+        attempt('statcan', 'カナダ統計局', lambda: parse_statcan_series(fetch(STATCAN_API, payload=[{'vectorId': v, 'latestN': KEEP + 1} for v in vectors])))
     for code in sorted({m[4] for x in wanted if x[1] == 'euro' for m in x[3]}):
         attempt('euro', f'Eurostat（{code.partition("?")[0]}）',
-                lambda: {code: parse_euro_series(fetch(f'{EURO_API}{code}&format=JSON&lastTimePeriod=18'))})
+                lambda: {code: parse_euro_series(fetch(f'{EURO_API}{code}&format=JSON&lastTimePeriod={KEEP}'))})
     for code in sorted({m[4] for x in wanted if x[1] == 'ons' for m in x[3]}):
         attempt('ons', 'ONS', lambda: {code: parse_ons_series(fetch(f'{ONS_SERIES}{code}/data'))})
     for prefix, kind, _, _ in wanted:
@@ -1566,7 +1650,7 @@ def merge_results(stored, raw, prefixes, stamp=None):
         new = []
         for name, unit, digits, signed, code, how, scale in measures:
             read = month_series(raw[kind].get(code, {}), how, digits, scale)
-            values = dict(sorted((old.get(name, {}) | read).items())[-KEEP:])
+            values = dict(sorted((old.get(name, {}) | read).items())[-(KEEP_QUARTERS if prefix in QUARTERLY else KEEP):])
             if read:
                 new.append({'name': name, 'unit': unit, 'signed': bool(signed), 'values': values})
         if len(new) != len(measures):
@@ -1583,7 +1667,7 @@ def merge_results(stored, raw, prefixes, stamp=None):
 def update_results(tables, stored, everything):
     prefixes = [x[0] for x in RESULTS] if everything else due_results(tables, stored)
     if prefixes:
-        merge_results(stored, read_results(prefixes, tables, stored), prefixes)
+        merge_results(stored, read_results(prefixes, tables, stored, history=everything), prefixes)
 
 
 def indicators(tables, stored, guides):
