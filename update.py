@@ -1087,6 +1087,9 @@ DASHBOARD = 'https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=JP'
 BEA_PAGES = {'gdp': 'https://www.bea.gov/data/gdp/gross-domestic-product',
              'pce': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index',
              'core': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy'}
+BEA_API = 'https://apps.bea.gov/api/data'
+# 過去の値を読む表と系列。GDP は前期比年率、PCE は物価指数なので前年同月比に直す。
+BEA_TABLES = {'gdp': ('T10101', 'Q', {'A191RL': 'gdp'}), 'pce': ('T20804', 'M', {'DPCERG': 'pce', 'DPCCRG': 'core'})}
 BLS_NAME, DASH_NAME = '米国労働統計局（BLS）', '統計ダッシュボード（総務省）'
 KEEP, KEEP_QUARTERS = 37, 21   # 残す回数。月ごとは3年、四半期は5年と、比べるための1回
 PCT, PEOPLE = '%', '万人'
@@ -1098,6 +1101,38 @@ def shift(period, back):
     size = 4 if rest[0] == 'Q' else 12
     n = int(year) * size + int(rest.lstrip('Q')) - 1 - back
     return f'{n // size}-Q{n % size + 1}' if size == 4 else f'{n // size}-{n % size + 1:02d}'
+
+
+def parse_bea_api(text, names):
+    """BEA の API の表から、必要な系列だけを {名前: {期間: 値}} で返す。"""
+    answer = json.loads(text).get('BEAAPI') or {}
+    results = answer.get('Results')
+    results = results if isinstance(results, dict) else {}
+    error = answer.get('Error') or results.get('Error')
+    if error:
+        raise SourceError(f'API の返事: {error.get("APIErrorDescription") if isinstance(error, dict) else "エラー"}')
+    out = {}
+    for row in results.get('Data') or []:
+        found = re.fullmatch(r'(\d{4})(?:Q([1-4])|M(\d{1,2}))', row['TimePeriod'])
+        value = number(row['DataValue'])
+        if row['SeriesCode'] in names and found and value is not None:
+            period = f'{found[1]}-Q{found[2]}' if found[2] else f'{found[1]}-{int(found[3]):02d}'
+            out.setdefault(names[row['SeriesCode']], {})[period] = value
+    if set(out) != set(names.values()):
+        raise SourceError('表に必要な系列が見つかりません')
+    return out
+
+
+def read_bea_history(kind, key):
+    """GDP と PCE価格指数の過去の値。キーは URL に入れる決まりなので、失敗の知らせに混ぜない。"""
+    table, frequency, names = BEA_TABLES[kind]
+    query = urllib.parse.urlencode({'UserID': key, 'method': 'GetData', 'DataSetName': 'NIPA', 'TableName': table, 'Frequency': frequency,
+                                    'Year': ','.join(str(TODAY.year - n) for n in range(5, -1, -1)), 'ResultFormat': 'JSON'})
+    try:
+        rows = parse_bea_api(fetch(f'{BEA_API}?{query}'), names)
+    except (SourceError, OSError, ValueError, KeyError, TypeError) as error:
+        raise SourceError(str(error).replace(key, '***').replace(urllib.parse.quote_plus(key), '***')) from None
+    return rows if kind == 'gdp' else {name: percent_changes(index, 12) for name, index in rows.items()}
 
 
 def month_series(raw, how, digits, scale='1'):
@@ -1605,6 +1640,11 @@ def read_results(prefixes, tables, stored, history=False):
         start = f'{TODAY.year - 5}' + ('1Q00' if quarterly else '0100')
         attempt('dash', '統計ダッシュボード',
                 lambda: parse_dashboard(fetch(f'{DASHBOARD}&{where}&IndicatorCode={names.replace("q", "")}&TimeFrom={start}')))
+    # 過去の値を先に入れ、最新の発表で上書きする。キーがなければ、過去の値は読まない。
+    key = os.environ.get('BEA_API_KEY', '').strip()
+    for kind in BEA_TABLES:
+        if history and key and any(x[1] == kind for x in wanted):
+            attempt(kind, 'BEA の過去の値', lambda: read_bea_history(kind, key))
     for kind, page, parse in (('gdp', 'gdp', parse_bea_gdp), ('pce', 'pce', parse_bea_prices), ('pce', 'core', parse_bea_prices)):
         if any(x[1] == kind for x in wanted):
             attempt(kind, 'BEA', lambda: {page: parse(squash(fetch(BEA_PAGES[page])))})

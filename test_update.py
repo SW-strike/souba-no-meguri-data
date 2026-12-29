@@ -2,6 +2,7 @@ import datetime as D
 import json
 import pathlib
 import unittest
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 import update as U
@@ -106,6 +107,30 @@ class Results(unittest.TestCase):
         names = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
         table = ''.join(f'|{m} {y}|{(y * 12 + i) * 1000:,}.00|1.0|2.0' for y in range(2021, 2027) for i, m in enumerate(names))
         self.assertEqual(round(U.parse_g19_history(table)['credit']['2026-12'], 3), round(U.decimal.Decimal(1200) / (2026 * 12 + 10), 3))
+
+    def test_bea_api(self):
+        def answer(rows):
+            return json.dumps({'BEAAPI': {'Request': {'RequestParam': [{'ParameterName': 'USERID', 'ParameterValue': 'SECRET-1'}]},
+                                          'Results': {'Data': [{'SeriesCode': c, 'TimePeriod': p, 'DataValue': v} for c, p, v in rows]}}})
+        gdp = U.parse_bea_api(answer([('A191RL', '2026Q3', '4.3'), ('A191RL', '2026Q2', '-0.6'), ('DPCERL', '2026Q3', '9')]), {'A191RL': 'gdp'})
+        self.assertEqual({k: str(v) for k, v in gdp['gdp'].items()}, {'2026-Q3': '4.3', '2026-Q2': '-0.6'})
+        months = [(c, f'{y}M{m:02d}', f'{100 + (y - 2025) * step}.000') for c, step in (('DPCERG', 3), ('DPCCRG', 2)) for y in (2025, 2026) for m in range(1, 13)]
+        seen = []
+        with mock.patch.object(U, 'fetch', lambda url: seen.append(url) or answer(months)):
+            rows = U.read_bea_history('pce', 'SECRET-1')
+        self.assertEqual((rows['pce']['2026-11'], rows['core']['2026-01'], len(rows['pce'])), (3, 2, 12))
+        self.assertIn('TableName=T20804', seen[0])
+        with self.assertRaises(U.SourceError):
+            U.parse_bea_api(answer([('DPCERG', '2026M01', '100')]), {'DPCERG': 'pce', 'DPCCRG': 'core'})
+
+        def refuse(url):
+            raise U.SourceError(f'読めません {url}')
+        with mock.patch.object(U, 'fetch', refuse), self.assertRaises(U.SourceError) as caught:
+            U.read_bea_history('gdp', 'SECRET-1')
+        self.assertNotIn('SECRET-1', str(caught.exception), 'キーを公開の知らせに出さない')
+        refused = json.dumps({'BEAAPI': {'Results': {'Error': {'APIErrorCode': '1', 'APIErrorDescription': 'Invalid API UserId.'}}}})
+        with self.assertRaisesRegex(U.SourceError, 'Invalid API UserId'):
+            U.parse_bea_api(refused, {'A191RL': 'gdp'})
 
     def test_fed_tables(self):
         months = '|'.join(m + '|[r]' for m in ('Sept.', 'Oct.', 'Nov.', 'Dec.', 'Jan.', 'Feb.'))

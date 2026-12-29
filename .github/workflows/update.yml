@@ -37,6 +37,7 @@ jobs:
           ALL: ${{ inputs.all }}
           SCHEDULE: ${{ github.event.schedule }}
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
         run: |
           if [ "$ALL" = "true" ]; then python3 update.py --all
           elif [ -n "$SCHEDULE" ] && [ "$SCHEDULE" != "17 21 * * *" ]; then python3 update.py --results
