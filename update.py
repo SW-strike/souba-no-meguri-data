@@ -1704,8 +1704,20 @@ def merge_results(stored, raw, prefixes, stamp=None):
     return stored
 
 
-def update_results(tables, stored, everything):
+def short_history(stored):
+    """BEA の指標のうち、過去の値がまだ入っていないもの。"""
+    return [prefix for prefix, kind, _, measures in RESULTS if kind in BEA_TABLES
+            and any(len(m.get('values', {})) < 12 for m in stored.get(prefix, {}).get('measures') or [{}])]
+
+
+def update_results(tables, stored, everything, daily=False):
     prefixes = [x[0] for x in RESULTS] if everything else due_results(tables, stored)
+    if daily and not everything and os.environ.get('BEA_API_KEY', '').strip():
+        # 週1回の確認で BEA が応えなかったときは、過去の値が入るまで1日1回だけ読み直す。
+        missing = short_history(stored)
+        if missing:
+            merge_results(stored, read_results(missing, tables, stored, history=True), missing)
+            prefixes = [p for p in prefixes if p not in missing]
     if prefixes:
         merge_results(stored, read_results(prefixes, tables, stored, history=everything), prefixes)
 
@@ -1835,7 +1847,7 @@ def main(args):
     path = DATA / 'results.json'
     stored = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     if '--offline' not in args:
-        update_results(tables, stored, '--all' in args or (weekly and '--results' not in args))
+        update_results(tables, stored, '--all' in args or (weekly and '--results' not in args), daily='--results' not in args)
     if '--offline' not in args and '--results' not in args:
         update_sec(tables['earnings_us'], '--all' in args)
         if weekly:

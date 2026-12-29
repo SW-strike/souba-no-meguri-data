@@ -132,6 +132,20 @@ class Results(unittest.TestCase):
         with self.assertRaisesRegex(U.SourceError, 'Invalid API UserId'):
             U.parse_bea_api(refused, {'A191RL': 'gdp'})
 
+    def test_bea_retry(self):
+        full = {'measures': [{'values': {f'2025-{m:02d}': '1' for m in range(1, 13)}}]}
+        stored = {'us-gdp-': full, 'us-pce-': {'measures': [{'values': {'2026-11': '3.8'}}]}}
+        self.assertEqual(U.short_history(stored), ['us-pce-'])
+        self.assertEqual(U.short_history({'us-gdp-': full, 'us-pce-': full}), [])
+        asked = []
+        read = lambda prefixes, tables, stored, history=False: asked.append((prefixes, history)) or {}
+        with mock.patch.object(U, 'read_results', read), mock.patch.object(U, 'merge_results', lambda *a: None), \
+                mock.patch.object(U, 'due_results', lambda *a: []):
+            for key, daily in (('k', True), ('k', False), ('', True)):
+                with mock.patch.dict('os.environ', {'BEA_API_KEY': key}):
+                    U.update_results({}, stored, False, daily=daily)
+        self.assertEqual(asked, [(['us-pce-'], True)], 'キーがあり、1日1回の確認のときだけ')
+
     def test_fed_tables(self):
         months = '|'.join(m + '|[r]' for m in ('Sept.', 'Oct.', 'Nov.', 'Dec.', 'Jan.', 'Feb.'))
         text = (f"|Percent change|2026|2027|Feb.|'26 to|Feb.|'27|{months}|{months}|Total index|102.0|102.3|102.2|102.8|102.4|102.3|.2|.3|.0|.6|-.4|-.1|1.8"
