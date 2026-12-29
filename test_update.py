@@ -1,4 +1,6 @@
 import datetime as D
+import json
+import pathlib
 import unittest
 from zoneinfo import ZoneInfo
 
@@ -16,7 +18,82 @@ def row(key, date, status='confirmed', **more):
     return base
 
 
+class Results(unittest.TestCase):
+    def test_series(self):
+        text = json.dumps({'status': 'REQUEST_SUCCEEDED', 'Results': {'series': [{'seriesID': 'X', 'data': [
+            {'year': '2026', 'period': 'M11', 'value': '336.040'}, {'year': '2026', 'period': 'M10', 'value': '337.511'},
+            {'year': '2026', 'period': 'M13', 'value': '1'}, {'year': '2025', 'period': 'M11', 'value': '324.122'},
+            {'year': '2025', 'period': 'M10', 'value': '-'}]}]}})
+        raw = U.parse_bls(text)['X']
+        self.assertEqual(sorted(raw), ['2025-11', '2026-10', '2026-11'])
+        self.assertEqual(U.month_series(raw, 'yoy', 1), {'2026-11': '3.7'}, '1年前がない月は作らない')
+        self.assertEqual(U.month_series(raw, 'mom', 1), {'2026-11': '-0.4'})
+        self.assertEqual(U.month_series({'2026-10': U.number('159215'), '2026-11': U.number('159209')}, 'diff', 1, '0.1'), {'2026-11': '-0.6'})
+        self.assertEqual(U.month_series({'2026-10': U.number('100'), '2026-11': U.number('99.99')}, 'mom', 1), {'2026-11': '0.0'}, '−0.0 にしない')
+        self.assertEqual((U.shift('2026-Q1', 1), U.shift('2026-01', 1), U.shift('2026-Q3', 4)), ('2025-Q4', '2025-12', '2025-Q3'))
+        with self.assertRaises(U.SourceError):
+            U.parse_bls('{"status": "REQUEST_NOT_PROCESSED", "message": ["limit"]}')
+
+    def test_pages(self):
+        self.assertEqual({k: str(v) for k, v in U.parse_bea_gdp('Quarter 2026|Q3 2026 (3rd)|+4.3%|Q2 2026|+2.2%|Real').items()},
+                         {'2026-Q2': '2.2', '2026-Q3': '4.3'})
+        page = 'x|Change From Month One Year Ago|November 2026|+3.8%|October 2026|−0.1%|The 2020 5.0%'
+        self.assertEqual({k: str(v) for k, v in U.parse_bea_prices(page).items()}, {'2026-11': '3.8', '2026-10': '-0.1'})
+        value = lambda when, cycle, region, v: {'VALUE': {'@indicator': 'A', '@time': when, '@cycle': cycle, '@regionCode': region, '@isSeasonal': '2', '$': v}}
+        raw = U.parse_dashboard(json.dumps({'GET_STATS': {'STATISTICAL_DATA': {'DATA_INF': {'DATA_OBJ': [
+            value('20261100', '1', '00000', '2.5'), value('20263Q00', '2', '00000', '-0.8'), value('20261100', '1', '13000', '9')]}}}}))
+        self.assertEqual({k: {a: str(b) for a, b in v.items()} for k, v in raw.items()}, {('A', '2'): {'2026-11': '2.5'}, ('Aq', '2'): {'2026-Q3': '-0.8'}})
+        self.assertEqual(U.parse_dashboard('{"GET_STATS": {"RESULT": {"status": "1"}}}'), {})
+
+    def test_period_and_due(self):
+        make = lambda i, d, t='', c='8:30': dict.fromkeys(U.BASE, '') | dict(id=i, date=d, title=t, time=c, timeZone='America/New_York', status='confirmed')
+        self.assertEqual(U.period_of(make('us-cpi-2027-01', '2027-01-13'), 'us-cpi-', 25), '2026-12')
+        self.assertEqual(U.period_of(make('us-gdp-1', '2026-04-09', '米国GDP（2025年10〜12月期 確定値）'), 'us-gdp-', 60), '2025-Q4')
+        for month, quarter in (('02', '2026-Q4'), ('03', '2026-Q4'), ('05', '2027-Q1'), ('09', '2027-Q2'), ('12', '2027-Q3')):
+            self.assertEqual(U.period_of(make('us-productivity-1', f'2027-{month}-04'), 'us-productivity-', 80), quarter)
+        lags = {x[0]: x[2] for x in U.RESULTS}
+        for prefix, date, period in (('jp-unemployment-', '2027-01-29', '2026-12'), ('jp-unemployment-', '2027-03-02', '2027-01'),
+                                     ('jp-unemployment-', '2027-03-30', '2027-02'), ('us-pce-', '2026-12-23', '2026-11'),
+                                     ('us-employment-', '2026-07-02', '2026-06'), ('us-jolts-', '2027-01-05', '2026-11'),
+                                     ('us-eci-', '2027-01-29', '2026-Q4'), ('us-eci-', '2027-04-30', '2027-Q1'), ('jp-wages-', '2027-01-07', '2026-11')):
+            self.assertEqual(U.period_of(make('x', date), prefix, lags[prefix]), period, prefix + date)
+        tables = {'us': [make('us-cpi-2027-01', '2027-01-13')], 'jp': []}
+        at = lambda day, hour: D.datetime(2027, 1, day, hour, tzinfo=D.timezone.utc)
+        old = {'us-cpi-': {'measures': [{'name': str(i), 'values': {'2026-11': '1'}} for i in range(4)]}}
+        new = {'us-cpi-': {'checkedAt': '2027-01-13T14:00:00Z', 'measures': [{'name': str(i), 'values': {'2026-12': '1'}} for i in range(4)]}}
+        self.assertEqual(U.due_results(tables, old, at(13, 13)), [], '発表の前')
+        self.assertEqual(U.due_results(tables, old, at(13, 14)), ['us-cpi-'])
+        self.assertEqual(U.due_results(tables, old, at(20, 14)), ['us-cpi-'])
+        self.assertEqual(U.due_results(tables, new, at(20, 14)), [], '取り込み済み')
+        self.assertEqual(U.due_results(tables, old, at(28, 14)), [], '10日で打ち切り')
+        new['us-cpi-']['checkedAt'] = '2027-01-13T13:00:00Z'
+        self.assertEqual(U.due_results(tables, new, at(13, 14)), ['us-cpi-'], '数値があっても、発表後に読んでいなければ読む')
+
+    def test_merge_keeps_old(self):
+        stored = {'jp-unemployment-': {'measures': [{'name': '完全失業率', 'unit': '%', 'signed': False, 'values': {'2026-10': '2.4'}}], 'checkedAt': 'a'}}
+        U.merge_results(stored, {'dash': {}}, ['jp-unemployment-'], 'b')
+        self.assertEqual(stored['jp-unemployment-']['checkedAt'], 'a', '読めなければ前のまま')
+        U.merge_results(stored, {'dash': {('0301010000020020010', '2'): {'2026-11': U.number('2.5')}}}, ['jp-unemployment-'], 'b')
+        self.assertEqual(stored['jp-unemployment-']['measures'][0]['values'], {'2026-10': '2.4', '2026-11': '2.5'})
+        self.assertEqual(stored['jp-unemployment-']['checkedAt'], 'b')
+
+    def test_guides(self):
+        guides = json.loads((pathlib.Path(U.__file__).parent / 'Data' / 'guides.json').read_text()) if (pathlib.Path(U.__file__).parent / 'Data').exists() \
+            else json.loads((pathlib.Path(U.__file__).parent.parent / 'Data' / 'guides.json').read_text())
+        self.assertEqual([x[0] for x in U.RESULTS if x[0] not in guides], [], '結果のある指標には説明がある')
+        self.assertTrue(all(g.get('what') and g.get('why') for g in guides.values()))
+
+
 class Parsers(unittest.TestCase):
+    def test_robots(self):
+        text = ('User-agent: Other\nDisallow: /\n\nUser-agent: *\nDisallow: /SiteGlobals/\nAllow: /SiteGlobals/Forms/Suche/*_Formular.*\n'
+                'Disallow: /search?\nDisallow: /*.pdf$\n')
+        for path, allowed in (('/SiteGlobals/Forms/Suche/Termine/EN/Terminsuche_Formular.html?nn=1', True), ('/SiteGlobals/x', False),
+                              ('/search?q=1', False), ('/searching', True), ('/a/b.pdf', False), ('/a/b.pdf?x', True), ('/', True)):
+            self.assertEqual(U.robots_allow(text, 'https://example.com' + path), allowed, path)
+        self.assertTrue(U.robots_allow('', 'https://example.com/a'))
+        self.assertFalse(U.robots_allow('User-agent: a\nUser-agent: *\nDisallow: /', 'https://example.com/a'))
+
     def test_fomc(self):
         text = '|2026 FOMC Meetings|January|27-28|Statement:|March|17-18*|2027 FOMC Meetings|April/May|30-1|June|8-9*|* Note|'
         self.assertEqual([o['date'] for o in U.parse_fomc(text)],
@@ -60,6 +137,64 @@ class Parsers(unittest.TestCase):
                          [DAY(2026, 1, 30), DAY(2026, 3, 31), DAY(2026, 5, 1), DAY(2027, 1, 29)])
         gdp = '|2026年10-12月期（1次速報）|2027（令和9）年2月15日（月）|8時50分|2027年1-3月期（1次速報）|土日・祝日を除き、|'
         self.assertEqual(U.parse_jp_gdp(gdp), [{'date': DAY(2027, 2, 15), 'title': '日本GDP 1次速報（2026年10〜12月期）'}])
+
+
+    def test_us_sources(self):
+        page = ('<tr><td>Advance Monthly Sales for\n   Retail and Food Services</td><td>January 15, 2027</td><td>8:30 AM</td><td>x</td></tr>'
+                '<tr><td>New Residential Sales</td><td>January 27, 2027</td><td>1:00 PM</td></tr>')
+        self.assertEqual(U.parse_census(page, 'Advance Monthly Sales for Retail'), [{'date': DAY(2027, 1, 15), 'time': '8:30'}])
+        self.assertEqual(U.parse_census(page, 'New Res'), [{'date': DAY(2027, 1, 27), 'time': '13:00'}])
+        self.assertEqual(U.parse_g17('June 2027       16-June-2027\nJuly 2027 16-July-2027'), [{'date': DAY(2027, 6, 16)}, {'date': DAY(2027, 7, 16)}])
+        empire = ('|2026|JAN|FEB|MAR|APR|15|report|17|report|16|report|15|report|MAY|JUN|JUL|AUG|15|15|15|17|SEP|OCT|NOV|DEC|15|15|16|15|'
+                  '2027|JAN|FEB|MAR|APR|15|16|15|15|MAY|JUN|JUL|AUG|17|15|15|16|SEP|OCT|NOV|DEC|15|15|15|15|Historical Reports|')
+        got = [o['date'] for o in U.parse_empire(empire)]
+        self.assertEqual((len(got), got[0], got[13], got[-1]), (24, DAY(2026, 1, 15), DAY(2027, 2, 16), DAY(2027, 12, 15)))
+        eia = '|January 15, 2027|January 21, 2027|Thursday|12:00 p.m.|Martin Luther King Jr. Day|'
+        self.assertEqual(U.parse_eia(eia, DAY(2027, 1, 7)), [{'date': DAY(2027, 1, 13), 'time': '10:30'}, {'date': DAY(2027, 1, 21), 'time': '12:00'}])
+
+    def test_japan_sources(self):
+        estat = '|1|2027年|1月分 速報|公表日|2027-02-26 08:50|3|1月分 確報|公表日|2027-03-19 13:30|7|2月分 速報|公表日|2027-03 下旬 14:00|'
+        self.assertEqual(U.parse_estat(estat, '月分 速報'), [{'date': DAY(2027, 2, 26), 'time': '8:50'}])
+        trade = ('|11月分|11月27日|12月8日|12月16日|12月25日|12月分|12月25日|令和9年1月8日|令和9年1月21日|令和9年1月28日|年分|ー|ー|令和9年1月21日|'
+                 '令和9年1月28日|1月分|令和9年1月28日|令和9年2月5日|令和9年2月17日|令和9年2月25日|')
+        self.assertEqual([o['date'] for o in U.parse_trade(trade)], [DAY(2026, 12, 16), DAY(2027, 1, 21), DAY(2027, 2, 17)])
+        watcher = '|令和8年12月調査|令和9年1月12日|14:00|令和9年2月調査|令和9年3月8日|未定|'
+        self.assertEqual([(o['date'], o['time']) for o in U.parse_watcher(watcher)], [(DAY(2027, 1, 12), '14:00'), (DAY(2027, 3, 8), '')])
+        boj = ('（2026年12月25日更新）。|公表予定|表 公表予定|12月28日（月）|8:50|○|主な意見|1月 5日（火）|8:50|○|●|マネタリーベース（12月）|7日（木）|'
+               '14:00頃|○|●|地域経済報告（1月）|')
+        self.assertEqual(U.parse_boj_calendar(boj, 'マネタリーベース（'), [{'date': DAY(2027, 1, 5), 'time': '8:50'}])
+        self.assertEqual(U.parse_boj_calendar(boj, '地域経済報告（'), [{'date': DAY(2027, 1, 7), 'time': '14:00'}])
+
+    def test_other_countries(self):
+        de = ('|Gross domestic product|First release|Reporting period|: 4th quarter 2026|Date of issue|: 2027.01.29 (deadline)|ICS/iCal|'
+              'Gross domestic product|Detailed breakdown|Reporting period|: 4th quarter 2026|Date of issue|: 2027.02.25 (deadline)|')
+        self.assertEqual(U.parse_destatis(de, r'Gross domestic product\|First release'), [{'date': DAY(2027, 1, 29)}])
+        ca = ('|Upcoming releases|December 28|to|January 8, 2027|December 30|Retail trade,|January 8|(lockup)|Labour Force Survey,|December 2026|')
+        self.assertEqual(U.parse_statcan(ca, 'Labour Force Survey,'), [{'date': DAY(2027, 1, 8)}])
+        self.assertEqual(U.parse_statcan(ca, 'Retail trade,'), [{'date': DAY(2026, 12, 30)}])
+        boc = '|Schedule for 2027|Dates|Publications|January 27|Interest rate announcement and|Monetary Policy Report|March 3|Interest rate announcement|See|'
+        self.assertEqual([o['date'] for o in U.parse_boc(boc)], [DAY(2027, 1, 27), DAY(2027, 3, 3)])
+
+    def test_ruled_dates(self):
+        us = [row('us-employment-1', '2027-07-02'), row('us-fomc-2027-01', '2027-01-27')]
+        got = U.ruled_dates(us, DAY(2027, 1, 1), DAY(2027, 12, 31))
+        self.assertIn(DAY(2027, 11, 24), got['us-claims-'][0])
+        self.assertNotIn(DAY(2027, 11, 25), got['us-claims-'][0])
+        self.assertEqual(got['us-adp-'][0], [DAY(2027, 6, 30)])
+        self.assertEqual(got['us-beige-'][0], [DAY(2027, 1, 13)])
+        self.assertEqual(got['us-confidence-'][0][0], DAY(2027, 1, 26))
+        U.fill_ruled(us, DAY(2027, 2, 28), DAY(2027, 1, 1))
+        count = len(us)
+        U.fill_ruled(us, DAY(2027, 2, 28), DAY(2027, 1, 1))
+        self.assertEqual(len(us), count, '2回目は増えない')
+        known = [row('us-confidence-2027-01', '2027-01-26')]
+        U.fill_ruled(known, DAY(2027, 2, 28), DAY(2026, 12, 29))
+        self.assertEqual([r['date'] for r in known if r['id'].startswith('us-confidence-')], ['2027-01-26', '2027-02-23'])
+
+    def test_first_row_of_a_new_series(self):
+        rows = []
+        U.reconcile(rows, 'jp-watcher-', [{'date': DAY(2027, 3, 8), 'time': '', 'note': '未定'}], '内閣府', 'https://example.com', 10, DAY(2027, 1, 1))
+        self.assertEqual((rows[0]['title'], rows[0]['timeStatus'], rows[0]['status']), ('景気ウォッチャー調査', 'undecided', 'confirmed'))
 
 
 class Reconcile(unittest.TestCase):

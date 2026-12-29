@@ -1,9 +1,15 @@
+# 公開側の .github/workflows/update.yml に置く。
 name: 日程の更新
 
 on:
   schedule:
     # 毎日 6:17（日本時間）。公式日程を読むのは週1回で、ほかの日は発表が近い米国企業だけを SEC で確かめる。
     - cron: "17 21 * * *"
+    # 発表の直後（日本時間 9:10、14:25、22:50、0:25）。発表が済んだのに結果がまだない指標だけを確かめる。
+    - cron: "10 0 * * 1-5"
+    - cron: "25 5 * * 1-5"
+    - cron: "50 13 * * 1-5"
+    - cron: "25 15 * * 1-5"
   workflow_dispatch:
     inputs:
       all:
@@ -28,9 +34,12 @@ jobs:
       - name: 更新
         env:
           ALL: ${{ inputs.all }}
+          SCHEDULE: ${{ github.event.schedule }}
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
         run: |
-          if [ "$ALL" = "true" ]; then python3 update.py --all; else python3 update.py; fi
+          if [ "$ALL" = "true" ]; then python3 update.py --all
+          elif [ -n "$SCHEDULE" ] && [ "$SCHEDULE" != "17 21 * * *" ]; then python3 update.py --results
+          else python3 update.py; fi
       - name: 保存
         run: |
           git config user.name "github-actions[bot]"

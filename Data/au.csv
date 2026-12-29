@@ -1,0 +1,9 @@
+id,country,category,title,shortTitle,date,time,endDate,timeZone,timeStatus,importance,status,sourceName,sourceUrl,checkedAt,note,companyName,ticker,fiscalPeriod,earningsTiming,isSample
+au-rba-2027-02,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-02-09,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-03,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-03-23,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-05,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-05-04,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-06,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-06-22,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-08,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-08-10,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-09,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-09-28,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-11,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-11-02,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,
+au-rba-2027-12,AU,central_bank,豪準備銀行 政策金利発表,RBA,2027-12-14,14:30,,Australia/Sydney,fixed,4,confirmed,豪準備銀行（RBA）,https://www.rba.gov.au/schedules-events/board-meeting-schedules.html,2026-12-29T03:29:30Z,,,,,,

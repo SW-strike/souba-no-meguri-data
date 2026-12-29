@@ -4,6 +4,7 @@
 使い方:
   python3 update.py            ふだんの更新（公式日程は週1回、SEC は発表が近い会社だけ）
   python3 update.py --all      すべての取得元を今すぐ読む
+  python3 update.py --results  発表が済んだのに結果がまだない指標だけを確かめる（発表の直後に動かす）
   python3 update.py --offline  取得せず、CSV から events.json を作り直す
 
 考え方:
@@ -12,7 +13,8 @@
   - 1 つの取得元で確定日が一度に多く動いたら、読み違いとみなして変更しない。
 """
 import csv, datetime as D, html, io, json, os, pathlib, re, sys, time
-import urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import decimal
+import urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -25,7 +27,7 @@ AGENT = 'anomaly-calendar-updater/1.0' + (f' (+https://github.com/{REPO})' if RE
 NOW = D.datetime.now(D.timezone.utc)
 TODAY = NOW.astimezone(ZoneInfo('Asia/Tokyo')).date()
 STAMP = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
-FILES = ['cn', 'earnings_jp', 'earnings_us', 'eu', 'gb', 'jp', 'us']
+FILES = ['au', 'ca', 'ch', 'cn', 'de', 'earnings_jp', 'earnings_us', 'eu', 'gb', 'jp', 'nz', 'us']
 MONTHS = {m: i + 1 for i, m in enumerate(
     'January February March April May June July August September October November December'.split())}
 
@@ -39,34 +41,61 @@ class SourceError(Exception):
 
 # ---------------------------------------------------------------- 取得
 
-_robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+_robots: dict[str, str | None] = {}
+# 間隔を空けて読むよう求めているサイト（robots.txt の Crawl-delay）。
+SLOW = {'https://www.destatis.de': 30, 'https://www150.statcan.gc.ca': 2}
 
 
-def fetch(url, check_robots=True, agent=None):
+def robots_allow(text, url):
+    """robots.txt（RFC 9309）の判定。* と $ を解釈し、いちばん長く合う行に従う。同じ長さなら許可を優先する。"""
+    groups, agents, open_group = {}, [], False
+    for line in text.splitlines():
+        key, _, value = line.split('#')[0].partition(':')
+        key, value = key.strip().lower(), value.strip()
+        if key == 'user-agent':
+            agents = agents + [value.lower()] if open_group else [value.lower()]
+            open_group = True
+            for a in agents:
+                groups.setdefault(a, [])
+        elif key in ('allow', 'disallow'):
+            open_group = False
+            for a in agents:
+                if value:
+                    groups[a].append((key == 'allow', value))
+        elif key:
+            open_group = False
+    name = AGENT.split('/')[0].lower()
+    rules = groups.get(name, groups.get('*', []))
+    parts = urllib.parse.urlparse(url)
+    target = (parts.path or '/') + ('?' + parts.query if parts.query else '')
+    hits = [(len(rule), allow) for allow, rule in rules
+            if re.match(re.escape(rule).replace(r'\*', '.*').replace(r'\$', '$') if rule.endswith('$')
+                        else re.escape(rule).replace(r'\*', '.*'), target)]
+    return max(hits)[1] if hits else True
+
+
+def fetch(url, check_robots=True, agent=None, payload=None):
     host = '{0.scheme}://{0.netloc}'.format(urllib.parse.urlparse(url))
     if check_robots:
         if host not in _robots:
-            parser = urllib.robotparser.RobotFileParser()
             try:
                 text = _get(host + '/robots.txt')
-                parser.parse([] if '<html' in text.lower() else text.splitlines())
-                _robots[host] = parser
+                _robots[host] = '' if '<html' in text.lower() else text
             except urllib.error.HTTPError as error:
                 # 404 は制限なし。403 などは断られたとみなす。
-                _robots[host] = None if error.code != 404 else parser
-                if error.code == 404:
-                    parser.parse([])
-        if _robots[host] is None or not _robots[host].can_fetch(AGENT, url):
+                _robots[host] = '' if error.code == 404 else None
+        if _robots[host] is None or not robots_allow(_robots[host], url):
             raise SourceError('robots.txt で自動取得が認められていない')
-        time.sleep(1)
+        time.sleep(SLOW.get(host, 1))
     try:
-        return _get(url, agent)
+        return _get(url, agent, payload)
     except urllib.error.HTTPError as error:
         raise SourceError(f'HTTP {error.code}') from error
 
 
-def _get(url, agent=None):
-    request = urllib.request.Request(url, headers={'User-Agent': agent or AGENT, 'Accept': '*/*'})
+def _get(url, agent=None, payload=None):
+    headers = {'User-Agent': agent or AGENT, 'Accept': '*/*'} | ({'Content-Type': 'application/json'} if payload else {})
+    request = urllib.request.Request(url, headers=headers, data=json.dumps(payload).encode() if payload else None)
     with urllib.request.urlopen(request, timeout=30) as response:
         body = response.read()
         charset = response.headers.get_content_charset()
@@ -210,6 +239,164 @@ def parse_jp_gdp(text):
     return out
 
 
+def squash(page):
+    return re.sub(r'\s+', ' ', plain(page))
+
+
+def parse_census(page, pattern):
+    """米国勢調査局の一覧表。1 行が 1 回の公表。"""
+    out = []
+    for body in re.findall(r'(?s)<tr[^>]*>(.*?)</tr>', page):
+        cells = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', c))).strip()
+                 for c in re.findall(r'(?s)<td[^>]*>(.*?)</td>', body)]
+        if len(cells) < 3 or not re.match(pattern, cells[0]):
+            continue
+        day = re.match(r'([A-Z][a-z]+) (\d{1,2}), (20\d\d)', cells[1])
+        clock = re.match(r'(\d{1,2}):(\d\d) (AM|PM)', cells[2])
+        if day and clock:
+            hour = int(clock[1]) % 12 + (12 if clock[3] == 'PM' else 0)
+            out.append({'date': D.date(int(day[3]), MONTHS[day[1]], int(day[2])), 'time': f'{hour}:{clock[2]}'})
+    return out
+
+
+def parse_g17(text):
+    return [{'date': D.date(int(y), MONTHS[m], int(d))}
+            for d, m, y in re.findall(r'[A-Z][a-z]+ 20\d\d\s+(\d{1,2})-([A-Z][a-z]+)-(20\d\d)', text)]
+
+
+def parse_empire(text):
+    """年ごとに、月名 4 つと日付 4 つが交互に並ぶ。公表済みの日付の後ろには report と付く。"""
+    out = []
+    short = {k[:3].upper(): v for k, v in MONTHS.items()}
+    for section in re.finditer(r'\|(20\d\d)\|(JAN\|.*?)(?=\|20\d\d\|JAN|\|Historical|\Z)', text, re.S):
+        words = [w for w in section[2].split('|') if w != 'report']
+        months = [short[w] for w in words if w in short]
+        days = [int(w) for w in words if re.fullmatch(r'\d{1,2}', w)]
+        if len(months) == len(days) == 12:
+            out += [{'date': D.date(int(section[1]), m, d)} for m, d in zip(months, days)]
+    return out
+
+
+def parse_philly(text):
+    """直近の公表日だけが載っている。"""
+    short = {k[:3]: v for k, v in MONTHS.items()}
+    return [{'date': D.date(int(y), short[m], int(d))} for m, d, y in
+            re.findall(r'\|([A-Z][a-z]{2})\|(\d{1,2})\|(20\d\d)\|[A-Z][a-z]+ Manufacturing Business Outlook Survey\|', text)]
+
+
+def parse_eia(text, today=None):
+    """石油在庫統計。ふだんは水曜 10:30。祝日のある週だけ、別の日時が表にある。"""
+    out, moved = [], {}
+    date = r'([A-Z][a-z]+) (\d{1,2}), (20\d\d)'
+    for a, b, c, d, e, f, h, m, half in re.findall(date + r'\|' + date + r'\|[A-Z][a-z]+day\|(\d{1,2}):(\d\d) ([ap])\.m\.', text):
+        friday = D.date(int(c), MONTHS[a], int(b))
+        moved[friday + D.timedelta(days=5)] = {'date': D.date(int(f), MONTHS[d], int(e)),
+                                               'time': f'{int(h) % 12 + (12 if half == "p" else 0)}:{m}'}
+    if not moved:
+        return []
+    day = today or TODAY
+    day += D.timedelta(days=(2 - day.weekday()) % 7)
+    while day <= max(moved):
+        out.append(moved.get(day, {'date': day, 'time': '10:30'}))
+        day += D.timedelta(days=7)
+    return out
+
+
+def parse_estat(text, pattern):
+    """e-Stat の公表予定一覧。日が決まっていない「下旬」などは入れない。"""
+    return [{'date': D.date.fromisoformat(day), 'time': f'{int(h)}:{m}'} for label, day, h, m in
+            re.findall(r'([^|]*)\|公表日\|(20\d\d-\d\d-\d\d) (\d\d):(\d\d)', text) if re.search(pattern, label)]
+
+
+def parse_trade(text):
+    """財務省の貿易統計。1 行に 4 つ並ぶ日付の 3 つ目が、速報（月分）の公表日。"""
+    day = r'(?:令和(\d+)年)?(\d{1,2})月(\d{1,2})日'
+    head = text.split('普通貿易統計（確々報')[0]
+    rows = [(int(m[8]) + 2018 if m[8] else None, int(m[9]), int(m[10]))
+            for m in re.finditer(r'(\d{1,2})月分\|' + r'\|'.join([day] * 4), head)]
+    # 年は変わったところから付く。付いていない行は、その前の年。
+    first = next((y for y, _, _ in rows if y), None)
+    return [{'date': D.date(y or first - 1, m, d)} for y, m, d in rows] if first else []
+
+
+def parse_wareki(text, pattern):
+    """「令和9年1月12日…」と、そのすぐ後ろの内容が pattern に合うもの。"""
+    out = []
+    for m in re.finditer(r'令和(\d+)年(\d{1,2})月(\d{1,2})日(?=[ （）月火水木金土午])', text):
+        if re.search(pattern, text[m.start():m.end() + 45]):
+            out.append({'date': D.date(int(m[1]) + 2018, int(m[2]), int(m[3]))})
+    return out
+
+
+def parse_watcher(text):
+    return [{'date': D.date(int(y) + 2018, int(m), int(d)), 'time': '' if clock == '未定' else clock,
+             'note': '公表時刻は未定です。' if clock == '未定' else ''} for y, m, d, clock in
+            re.findall(r'月調査\|令和(\d+)年(\d{1,2})月(\d{1,2})日\|(未定|\d{1,2}:\d\d)', text)]
+
+
+def parse_boj_calendar(text, pattern):
+    """日本銀行の公表予定（およそ 1 か月先まで）。月は変わるときだけ書いてある。"""
+    stated = re.search(r'（(20\d\d)年(\d{1,2})月(\d{1,2})日更新）', text)
+    if not stated:
+        return []
+    year, month, when, clock, last, out = int(stated[1]), int(stated[2]), None, '', int(stated[2]), []
+    for part in text[text.find('表 公表予定'):].split('|'):
+        day = re.fullmatch(r'(?:(\d{1,2})月 ?)?(\d{1,2})日（.）', part.strip())
+        if day:
+            month = int(day[1] or month)
+            if month < last:
+                year += 1
+            last = month
+            when, clock = D.date(year, month, int(day[2])), ''
+        elif re.fullmatch(r'\d{1,2}:\d\d(?:頃)?', part):
+            clock = part.rstrip('頃')
+        elif when and re.match(pattern, part):
+            out.append({'date': when, 'time': clock} if clock else {'date': when})
+    return out
+
+
+def parse_eurostat(payload, pattern):
+    """Euro indicators の一覧。時刻は 11:00（欧州中央時間）で、末尾の Z は使わない。"""
+    return [{'date': D.date.fromisoformat(x['start'][:10])} for x in json.loads(payload) if re.fullmatch(pattern, x['title'])]
+
+
+def parse_destatis(text, pattern):
+    """見出しは「統計名」か「統計名|段階」。pattern は両方をつないだものに当てる。"""
+    return [{'date': D.date(int(y), int(m), int(d))} for title, y, m, d in
+            re.findall(r'\|([^|]+(?:\|[^|]+)?)\|Reporting period\|: [^|]*\|Date of issue\|: (20\d\d)\.(\d\d)\.(\d\d)', text)
+            if re.search(pattern, title)]
+
+
+def parse_snb(text):
+    return [{'date': D.date(int(y), int(m), int(d)), 'time': f'{int(h)}:{n}'} for d, m, y, h, n in
+            re.findall(r'(\d\d)\.(\d\d)\.(20\d\d)\|(\d\d):(\d\d)\|Monetary policy assessment of [^|]*\(press release\)', text)]
+
+
+def parse_boc(text):
+    out = []
+    for section in re.finditer(r'\|Schedule for (20\d\d)\|(.*?)(?=\|Schedule for|\|See\||\Z)', text, re.S):
+        out += [{'date': D.date(int(section[1]), MONTHS[m], int(d))} for m, d in
+                re.findall(r'(?:^|\|)([A-Z][a-z]+) (\d{1,2})\|Interest rate announcement', section[2])]
+    return out
+
+
+def parse_statcan(text, pattern):
+    """およそ 2 週間先までの公表予定。"""
+    head = re.search(r'Upcoming releases\|([A-Z][a-z]+) \d{1,2}\|to\|(?:([A-Z][a-z]+) )?\d{1,2}, (20\d\d)', text)
+    if not head:
+        return []
+    out, when = [], None
+    for part in text[head.end():].split('|'):
+        day = re.fullmatch(r'([A-Z][a-z]+) (\d{1,2})', part.strip())
+        if day and day[1] in MONTHS:
+            month = MONTHS[day[1]]
+            # 年またぎの週は、見出しの年が後ろの日付のもの。
+            when = D.date(int(head[3]) - (month == 12 and head[2] == 'January'), month, int(day[2]))
+        elif when and re.match(pattern, part):
+            out.append({'date': when})
+    return out
+
+
 def ons_url(query):
     return ('https://api.beta.ons.gov.uk/v1/search/releases?limit=50&release-type=type-upcoming&sort=release_date_asc&query='
             + urllib.parse.quote(query))
@@ -219,6 +406,118 @@ FOMC = 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'
 BOJ = 'https://www.boj.or.jp/mopo/mpmsche_minu/index.htm'
 BEA = 'https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics'
 CPI = 'https://www.stat.go.jp/english/data/cpi/1582.html'
+CENSUS = 'https://www.census.gov/economic-indicators/calendar-listview.html'
+BOJ_ALL = 'https://www.boj.or.jp/about/calendar/index.htm'
+EUROSTAT = 'https://ec.europa.eu/eurostat/news/release-calendar'
+EURO_JSON = ('https://ec.europa.eu/eurostat/o/calendars/eventsJson?isEuroindicator=true'
+             f'&start={TODAY.isoformat()}T00:00:00Z&end={TODAY.year + 1}-12-31T00:00:00Z')
+STATCAN = 'https://www150.statcan.gc.ca/n1/dai-quo/cal2-eng.htm'
+
+
+def estat(code):
+    return f'https://www.e-stat.go.jp/release-calendar/statistics/{code}'
+
+
+def destatis(query):
+    return ('https://www.destatis.de/SiteGlobals/Forms/Suche/Termine/EN/Terminsuche_Formular.html?nn=263386&resourceId=2376'
+            f'&input_=263386&pageLocale=en&templateQueryString={query}&resultsPerPage=100')
+
+
+def census(prefix, pattern):
+    return ('us', prefix, CENSUS, lambda s: parse_census(s, pattern), 'U.S. Census Bureau', None, 6, 14)
+
+
+def japan(prefix, code, pattern, name, minimum=1):
+    return ('jp', prefix, estat(code), lambda s: parse_estat(squash(s), pattern), name, None, minimum, 14)
+
+
+def bank_of_japan(prefix, pattern):
+    # 先の 1 か月分しか載らないので、見つからない週もある。
+    return ('jp', prefix, BOJ_ALL, lambda s: parse_boj_calendar(squash(s), pattern), '日本銀行', None, 0, 10)
+
+
+def euro(prefix, pattern, minimum=3):
+    return ('eu', prefix, EURO_JSON, lambda s: parse_eurostat(s, pattern), 'Eurostat', EUROSTAT, minimum, 14)
+
+
+def germany(prefix, query, pattern, minimum=3):
+    return ('de', prefix, destatis(query), lambda s: parse_destatis(squash(s), pattern), 'Destatis',
+            'https://www.destatis.de/EN/Press/Dates/_node.html', minimum, 10)
+
+
+def canada(prefix, pattern):
+    return ('ca', prefix, STATCAN, lambda s: parse_statcan(squash(s), pattern), 'Statistics Canada', None, 0, 10)
+
+
+# 自動で読む指標の、はじめの 1 件を作るときの内容。
+# id の頭: (国, 分類, 名前, 短い名前, 現地時刻, 時間帯, 重要度)
+NY, TK, BE, LN = 'America/New_York', 'Asia/Tokyo', 'Europe/Berlin', 'Europe/London'
+KINDS = {
+    'us-retail-': ('US', 'activity', '米国小売売上高', '米小売', '8:30', NY, 4),
+    'us-durable-': ('US', 'activity', '米国耐久財受注', '耐久財', '8:30', NY, 3),
+    'us-housing-': ('US', 'activity', '米国住宅着工件数・建設許可件数', '米住宅着工', '8:30', NY, 3),
+    'us-newhome-': ('US', 'activity', '米国新築住宅販売件数', '新築住宅', '10:00', NY, 3),
+    'us-trade-': ('US', 'activity', '米国貿易収支', '米貿易', '8:30', NY, 3),
+    'us-factory-': ('US', 'activity', '米国製造業新規受注', '製造受注', '10:00', NY, 2),
+    'us-construction-': ('US', 'activity', '米国建設支出', '建設支出', '10:00', NY, 2),
+    'us-wholesale-': ('US', 'activity', '米国卸売在庫', '卸売在庫', '10:00', NY, 2),
+    'us-businv-': ('US', 'activity', '米国企業在庫', '企業在庫', '10:00', NY, 2),
+    'us-advance-': ('US', 'activity', '米国財の貿易収支・在庫（速報）', '財の貿易', '8:30', NY, 2),
+    'us-ip-': ('US', 'activity', '米国鉱工業生産・設備稼働率', '米鉱工業', '9:15', NY, 3),
+    'us-empire-': ('US', 'activity', 'NY連銀製造業景気指数', 'NY連銀', '8:30', NY, 3),
+    'us-philly-': ('US', 'activity', 'フィラデルフィア連銀製造業景気指数', 'フィラ連銀', '8:30', NY, 3),
+    'us-oil-': ('US', 'activity', '米国週間石油在庫統計（EIA）', '原油在庫', '10:30', NY, 2),
+    'jp-ip-': ('JP', 'activity', '日本 鉱工業生産指数（速報）', '鉱工業', '8:50', TK, 4),
+    'jp-ipfinal-': ('JP', 'activity', '日本 鉱工業生産指数（確報）', '鉱工業確', '13:30', TK, 2),
+    'jp-retail-': ('JP', 'activity', '日本 商業動態統計・小売業販売額（速報）', '小売', '8:50', TK, 3),
+    'jp-unemployment-': ('JP', 'employment', '日本 完全失業率（労働力調査）', '失業率', '8:30', TK, 3),
+    'jp-jobratio-': ('JP', 'employment', '日本 有効求人倍率', '求人倍率', '8:30', TK, 3),
+    'jp-household-': ('JP', 'activity', '日本 家計調査（二人以上の世帯）', '家計調査', '8:30', TK, 3),
+    'jp-wages-': ('JP', 'employment', '毎月勤労統計・実質賃金（速報）', '賃金', '8:30', TK, 4),
+    'jp-wagesfinal-': ('JP', 'employment', '毎月勤労統計（確報）', '賃金確', '8:30', TK, 2),
+    'jp-machinery-': ('JP', 'activity', '日本 機械受注統計', '機械受注', '8:50', TK, 3),
+    'jp-confidence-': ('JP', 'activity', '消費動向調査（消費者態度指数）', '消費動向', '14:00', TK, 3),
+    'jp-coincident-': ('JP', 'activity', '景気動向指数（速報）', '景気動向', '14:00', TK, 3),
+    'jp-trade-': ('JP', 'activity', '日本 貿易統計（速報）', '貿易', '8:50', TK, 4),
+    'jp-bop-': ('JP', 'activity', '日本 国際収支（速報）', '国際収支', '8:50', TK, 3),
+    'jp-watcher-': ('JP', 'activity', '景気ウォッチャー調査', '街角景気', '14:00', TK, 3),
+    'jp-corporate-': ('JP', 'activity', '法人企業統計（四半期）', '法人統計', '8:50', TK, 4),
+    'jp-cgpi-': ('JP', 'inflation', '企業物価指数', '企業物価', '8:50', TK, 3),
+    'jp-sppi-': ('JP', 'inflation', '企業向けサービス価格指数', '企業サ価格', '8:50', TK, 2),
+    'jp-money-': ('JP', 'central_bank', 'マネーストック', 'Mストック', '8:50', TK, 2),
+    'jp-base-': ('JP', 'central_bank', 'マネタリーベース', 'Mベース', '8:50', TK, 2),
+    'jp-sakura-': ('JP', 'central_bank', '日銀 地域経済報告（さくらレポート）', 'さくら', '14:00', TK, 3),
+    'eu-ip-': ('EU', 'activity', 'ユーロ圏鉱工業生産', 'ユ鉱工業', '11:00', BE, 3),
+    'eu-retail-': ('EU', 'activity', 'ユーロ圏小売売上高', 'ユ小売', '11:00', BE, 3),
+    'eu-ppi-': ('EU', 'inflation', 'ユーロ圏生産者物価指数（PPI）', 'ユPPI', '11:00', BE, 2),
+    'eu-trade-': ('EU', 'activity', 'ユーロ圏貿易収支', 'ユ貿易', '11:00', BE, 2),
+    'eu-gdpemp-': ('EU', 'gdp', 'ユーロ圏GDP・雇用（改定）', 'ユGDP改', '11:00', BE, 3),
+    'eu-labourcost-': ('EU', 'employment', 'ユーロ圏労働コスト指数', 'ユ労働費', '11:00', BE, 2),
+    'eu-esi-': ('EU', 'activity', 'ユーロ圏景況感指数（ESI）', 'ユ景況感', '11:00', BE, 2),
+    'de-cpi-': ('DE', 'inflation', 'ドイツCPI（速報）', '独CPI', '14:00', BE, 4),
+    'de-cpifinal-': ('DE', 'inflation', 'ドイツCPI（確定）', '独CPI確', '8:00', BE, 2),
+    'de-gdp-': ('DE', 'gdp', 'ドイツGDP（速報）', '独GDP', '', BE, 4),
+    'de-ip-': ('DE', 'activity', 'ドイツ鉱工業生産', '独鉱工業', '8:00', BE, 3),
+    'de-orders-': ('DE', 'activity', 'ドイツ製造業受注', '独受注', '8:00', BE, 3),
+    'gb-retail-': ('GB', 'activity', '英国小売売上高', '英小売', '7:00', LN, 3),
+    'gb-psf-': ('GB', 'activity', '英国公的部門財政収支', '英財政', '7:00', LN, 2),
+    'ch-snb-': ('CH', 'central_bank', 'スイス国立銀行 政策金利発表', 'SNB', '9:30', 'Europe/Zurich', 4),
+    'ca-boc-': ('CA', 'central_bank', 'カナダ銀行 政策金利発表', 'BOC', '9:45', 'America/Toronto', 4),
+    'ca-lfs-': ('CA', 'employment', 'カナダ雇用統計', '加雇用', '8:30', 'America/Toronto', 3),
+    'ca-cpi-': ('CA', 'inflation', 'カナダCPI', '加CPI', '8:30', 'America/Toronto', 3),
+    'ca-gdp-': ('CA', 'gdp', 'カナダGDP', '加GDP', '8:30', 'America/Toronto', 3),
+    'ca-retail-': ('CA', 'activity', 'カナダ小売売上高', '加小売', '8:30', 'America/Toronto', 2),
+}
+
+
+def new_row(prefix):
+    country, category, title, short, clock, zone, importance = KINDS[prefix]
+    return dict.fromkeys(BASE, '') | dict(country=country, category=category, title=title, shortTitle=short, time=clock, timeZone=zone,
+                                          timeStatus='fixed' if clock else 'undecided', importance=str(importance))
+
+
+BASE = ('id country category title shortTitle date time endDate timeZone timeStatus importance status sourceName sourceUrl '
+        'checkedAt note companyName ticker fiscalPeriod earningsTiming isSample').split()
 
 # (CSV, id の頭, 取得元, 読み取り, 出典名, 日程の画面, 最低件数, 日付を対応づける幅)
 SERIES = [
@@ -242,7 +541,147 @@ SERIES = [
     ('jp', 'jp-tokyo-cpi-', CPI, lambda s: parse_jp_cpi(plain(s), 'tokyo'), '総務省統計局', CPI, 8, 14),
     ('jp', 'jp-gdp-', 'https://www.esri.cao.go.jp/jp/sna/kouhyou/kouhyou_top.html', lambda s: parse_jp_gdp(plain(s)),
      '内閣府', None, 1, 20),
+    census('us-retail-', r'Advance Monthly Sales for Retail'),
+    census('us-durable-', r'Advance Report on Durable Goods'),
+    census('us-housing-', r'New Residential Construction'),
+    census('us-newhome-', r'New Residential Sales'),
+    census('us-trade-', r'U\.S\. International Trade in Goods and Services'),
+    census('us-factory-', r"Full Report - Manufacturers' Shipments"),
+    census('us-construction-', r'Construction Spending'),
+    census('us-wholesale-', r'Monthly Wholesale Trade'),
+    census('us-businv-', r'Manufacturing and Trade: Inventories'),
+    census('us-advance-', r'Advance Economic Indicators Report'),
+    ('us', 'us-ip-', 'https://www.federalreserve.gov/releases/g17/release_dates.htm', lambda s: parse_g17(plain(s)),
+     'Federal Reserve', None, 6, 14),
+    ('us', 'us-empire-', 'https://www.newyorkfed.org/survey/empire/empiresurvey_overview', lambda s: parse_empire(squash(s)),
+     'New York Fed', None, 12, 10),
+    ('us', 'us-philly-', 'https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey',
+     lambda s: parse_philly(squash(s)), 'Philadelphia Fed', None, 1, 10),
+    ('us', 'us-oil-', 'https://www.eia.gov/petroleum/supply/weekly/schedule.php', lambda s: parse_eia(squash(s)), 'EIA', None, 20, 2),
+    japan('jp-ip-', '00550300', r'月分 速報', '経済産業省', 3),
+    japan('jp-ipfinal-', '00550300', r'月分 確報', '経済産業省', 3),
+    japan('jp-retail-', '00550030', r'^速報', '経済産業省', 3),
+    japan('jp-unemployment-', '00200531', r'^基本集計（20\d\d年[\d１-９]+月分）', '総務省統計局'),
+    japan('jp-jobratio-', '00450222', r'^令和\d+年\d+月分', '厚生労働省'),
+    japan('jp-household-', '00200561', r'年\d+月分 二人以上の世帯', '総務省統計局'),
+    japan('jp-wages-', '00450071', r'月分 速報', '厚生労働省'),
+    japan('jp-wagesfinal-', '00450071', r'月分 確報', '厚生労働省'),
+    japan('jp-machinery-', '00100401', r'月実績', '内閣府'),
+    japan('jp-confidence-', '00100405', r'月調査', '内閣府'),
+    japan('jp-coincident-', '00100406', r'月分 速報$', '内閣府'),
+    ('jp', 'jp-trade-', 'https://www.customs.go.jp/toukei/calendar/calend.htm', lambda s: parse_trade(squash(s)), '財務省', None, 1, 10),
+    ('jp', 'jp-bop-', 'https://www.mof.go.jp/policy/international_policy/reference/balance_of_payments/index.htm',
+     lambda s: parse_wareki(squash(s), r'午前8時50分\|令和\d+年\d+月中（速報）'), '財務省', None, 1, 14),
+    ('jp', 'jp-corporate-', 'https://www.mof.go.jp/pri/reference/ssc/results/release_info.htm',
+     lambda s: parse_wareki(re.sub(r'年次別調査.*', '', squash(s)), r'8時50分'), '財務省', None, 1, 20),
+    ('jp', 'jp-watcher-', 'https://www5.cao.go.jp/keizai3/watcher/watcher-yotei.html', lambda s: parse_watcher(squash(s)),
+     '内閣府', None, 1, 10),
+    bank_of_japan('jp-cgpi-', r'企業物価指数（\d'),
+    bank_of_japan('jp-sppi-', r'企業向けサービス価格指数（\d'),
+    bank_of_japan('jp-money-', r'マネーストック（\d'),
+    bank_of_japan('jp-base-', r'マネタリーベース（\d'),
+    bank_of_japan('jp-sakura-', r'地域経済報告（\d'),
+    euro('eu-hicp-flash-', r'Flash estimate inflation euro area'),
+    euro('eu-hicp-final-', r'Inflation \(HICP\)'),
+    euro('eu-unemployment-', r'Unemployment'),
+    euro('eu-gdp-flash-', r'Preliminary flash estimate GDP - EU and euro area', 1),
+    euro('eu-gdpemp-', r'Flash estimate GDP and employment - EU and euro area', 1),
+    euro('eu-ip-', r'Industrial production'),
+    euro('eu-retail-', r'Retail trade'),
+    euro('eu-ppi-', r'Industrial producer prices, domestic market'),
+    euro('eu-trade-', r'International trade in goods'),
+    euro('eu-esi-', r'Economic Sentiment Indicator.*'),
+    euro('eu-labourcost-', r'Labour cost index', 1),
+    germany('de-cpi-', 'consumer+price+index', r'\|?Preliminary consumer price index'),
+    germany('de-cpifinal-', 'consumer+price+index', r'(?:^|\|)Consumer price index'),
+    germany('de-gdp-', 'gross+domestic+product', r'Gross domestic product\|First release', 1),
+    germany('de-ip-', 'production+index', r'Production index'),
+    germany('de-orders-', 'orders+received', r'Manufacturing . Indices of orders received'),
+    ('gb', 'gb-retail-', ons_url('Retail sales, Great Britain'), lambda s: parse_ons(s, r'Retail sales[;,:] Great Britain:'),
+     'ONS', 'https://www.ons.gov.uk/releasecalendar', 1, 14),
+    ('gb', 'gb-psf-', ons_url('Public sector finances, UK'), lambda s: parse_ons(s, r'Public sector finances, UK:'),
+     'ONS', 'https://www.ons.gov.uk/releasecalendar', 1, 14),
+    ('ch', 'ch-snb-', 'https://www.snb.ch/en/services-events/digital-services/event-schedule', lambda s: parse_snb(squash(s)),
+     'Swiss National Bank', None, 2, 14),
+    ('ca', 'ca-boc-', 'https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/', lambda s: parse_boc(squash(s)),
+     'Bank of Canada', None, 1, 14),
+    canada('ca-lfs-', r'Labour Force Survey,'),
+    canada('ca-cpi-', r'Consumer Price Index,'),
+    canada('ca-gdp-', r'Gross domestic product'),
+    canada('ca-retail-', r'Retail trade,'),
 ]
+
+
+# ---------------------------------------------------------------- 決まった曜日に出る指標
+
+FEDERAL_HOLIDAYS_ON_THURSDAY = {'11-11'}   # 退役軍人の日。感謝祭は下で求める。
+
+
+def last_weekday(year, month, weekday):
+    day = D.date(year + month // 12, month % 12 + 1, 1) - D.timedelta(days=1)
+    return day - D.timedelta(days=(day.weekday() - weekday) % 7)
+
+
+def nth_weekday(year, month, weekday, n):
+    day = D.date(year, month, 1)
+    return day + D.timedelta(days=(weekday - day.weekday()) % 7 + 7 * (n - 1))
+
+
+def ruled_dates(us, start, end):
+    """公式の日程表を自動で読めない指標の推定日。{id の頭: (日付の一覧, 決め方)}"""
+    months = [(y, m) for y in range(start.year, end.year + 1) for m in range(1, 13)]
+    claims, day = [], start + D.timedelta(days=(3 - start.weekday()) % 7)
+    while day <= end:
+        closed = day.strftime('%m-%d') in FEDERAL_HOLIDAYS_ON_THURSDAY or day == nth_weekday(day.year, 11, 3, 4)
+        claims.append(day - D.timedelta(days=closed))
+        day += D.timedelta(days=7)
+    jobs = [anchor(r) for r in us if r['id'].startswith('us-employment-') and r['status'] != 'cancelled']
+    fomc = [anchor(r) for r in us if re.match(r'us-fomc-2', r['id']) and r['status'] != 'cancelled']
+    tuesdays = [last_weekday(y, m, 1) for y, m in months]
+    return {
+        'us-claims-': (claims, '毎週木曜日（祝日の週は前日）として計算した推定日です。'),
+        'us-adp-': ([d - D.timedelta(days=(d.weekday() - 2) % 7) for d in jobs], '雇用統計の週の水曜日として計算した推定日です。'),
+        'us-beige-': ([d - D.timedelta(days=14) for d in fomc], 'FOMCの2週間前として計算した推定日です。'),
+        'us-confidence-': (tuesdays, '毎月の最終火曜日として計算した推定日です。'),
+        'us-caseshiller-': (tuesdays, '毎月の最終火曜日として計算した推定日です。'),
+        'us-philly-': ([nth_weekday(y, m, 3, 3) for y, m in months], '毎月の第3木曜日として計算した推定日です。'),
+    }
+
+
+RULED = {
+    'us-claims-': ('US', 'employment', '米国新規失業保険申請件数', '失業保険', '8:30', NY, 3, 'U.S. Department of Labor', 'https://www.dol.gov/ui/data.pdf'),
+    'us-adp-': ('US', 'employment', '米国ADP雇用報告', 'ADP', '8:15', NY, 3, 'ADP', 'https://adpemploymentreport.com/'),
+    'us-beige-': ('US', 'central_bank', '米地区連銀経済報告（ベージュブック）', 'ベージュ', '14:00', NY, 3, 'Federal Reserve',
+                  'https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm'),
+    'us-confidence-': ('US', 'activity', '米国消費者信頼感指数（コンファレンスボード）', '消費者信頼', '10:00', NY, 4, 'The Conference Board',
+                       'https://www.conference-board.org/topics/consumer-confidence'),
+    'us-caseshiller-': ('US', 'activity', 'ケース・シラー住宅価格指数', 'ケースS', '9:00', NY, 2, 'S&P Dow Jones Indices',
+                        'https://www.spglobal.com/spdji/en/index-family/indicators/sp-cotality-case-shiller/'),
+    'us-philly-': KINDS['us-philly-'] + ('Philadelphia Fed', 'https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/'
+                                         'manufacturing-business-outlook-survey'),
+}
+
+
+def fill_ruled(us, end, today=None):
+    """曜日の決まりから推定日を足す。同じ回がすでにあれば何もしない。"""
+    today = today or TODAY
+    for prefix, (days, reason) in ruled_dates(us, today, end).items():
+        weekly = prefix == 'us-claims-'
+        # 「次回の公表日」が公式に出ていれば、それより前の推定は置かない。
+        known = min((anchor(r) for r in us if r['id'].startswith(prefix) and r['status'] in ('confirmed', 'changed')
+                     and anchor(r) >= today), default=today)
+        for day in days:
+            near = 2 if weekly else 12
+            if day < known:
+                continue
+            if not today <= day <= end or any(r['id'].startswith(prefix) and abs((anchor(r) - day).days) <= near for r in us):
+                continue
+            KIND = RULED[prefix]
+            us.append(dict.fromkeys(BASE, '') | dict(
+                id=prefix + day.isoformat(), country=KIND[0], category=KIND[1], title=KIND[2],
+                shortTitle=KIND[3], date=day.isoformat(), time=KIND[4], timeZone=KIND[5], timeStatus='fixed', importance=str(KIND[6]),
+                status='estimated', sourceName=KIND[7], sourceUrl=KIND[8], checkedAt=STAMP, note=reason))
+            log.append(f'{prefix}{day} {KIND[2]}: 推定日を追加')
 
 
 def anchor(row):
@@ -272,8 +711,8 @@ def reconcile(rows, prefix, official, name, url, window, today=None):
 
     def apply(row, o):
         row.update(sourceName=name, sourceUrl=url, checkedAt=STAMP)
-        if o.get('time') and row['time']:
-            row['time'] = o['time']
+        if 'time' in o:
+            row.update(time=o['time'], timeStatus='fixed' if o['time'] else 'undecided')
         if o.get('title'):
             row['title'] = o['title']
 
@@ -308,6 +747,8 @@ def reconcile(rows, prefix, official, name, url, window, today=None):
                 changes.append(f'{row["id"]} {row["title"]}: 日程変更 {before} → {o["date"]}')
         else:
             template = max((r for r in rows if r['id'].startswith(prefix)), key=anchor, default=None)
+            if not template and prefix in KINDS:
+                template = new_row(prefix)
             key = template and new_id(rows, prefix, o['date'])
             if not key:
                 continue
@@ -356,6 +797,7 @@ def update_calendars(tables):
         if template and due >= TODAY and key not in known and not near:
             us.append(dict(template, id=key, date=due.isoformat(), status='estimated', checkedAt=STAMP,
                            note='会合の3週間後として計算した推定日です。'))
+    fill_ruled(us, D.date.fromisoformat(json.loads((DATA / 'coverage.json').read_text(encoding='utf-8'))['end']))
 
 
 # ---------------------------------------------------------------- 米国の決算（SEC）
@@ -599,11 +1041,261 @@ def list_checks(tables):
     if (TODAY.month, TODAY.day) >= (11, 15):
         by_hand = [('us', 'us-employment-', 'BLS 雇用統計・CPI・PPI', 'https://www.bls.gov/schedule/'),
                    ('us', 'us-ism-', 'ISM 景況指数', 'https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar'),
-                   ('eu', 'eu-hicp-', 'Eurostat', 'https://ec.europa.eu/eurostat/news/release-calendar'),
+                   ('us', 'us-eci-', '米国の主要指標の一覧（ホワイトハウス OMB の PDF。雇用コスト・輸入物価・労働生産性・消費者信用）',
+                    'https://www.whitehouse.gov/omb/'),
+                   ('us', 'us-jolts-', 'BLS 求人労働異動調査（JOLTS）', 'https://www.bls.gov/schedule/news_release/jolts.htm'),
+                   ('us', 'us-umich-', 'ミシガン大学消費者態度指数', 'https://data.sca.isr.umich.edu/survey-info.php'),
+                   ('us', 'us-existinghome-', 'NAR 中古住宅販売件数', 'https://www.nar.realtor/press-releases/nar-statistical-news-release-schedule'),
+                   ('eu', 'eu-flashconf-', '欧州委員会 消費者信頼感', 'https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en'),
+                   ('de', 'de-ifo-', 'ifo 景況感指数', 'https://www.ifo.de/en/survey/ifo-business-climate-index'),
+                   ('de', 'de-zew-', 'ZEW 景気期待指数', 'https://www.zew.de/en/'),
+                   ('au', 'au-rba-', '豪準備銀行', 'https://www.rba.gov.au/schedules-events/board-meeting-schedules.html'),
+                   ('nz', 'nz-ocr-', 'ニュージーランド準備銀行', 'https://www.rbnz.govt.nz/news-and-events/how-we-release-information'),
                    ('cn', 'cn-', '中国国家統計局', 'https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/')]
         for table, prefix, name, url in by_hand:
             if not any(r['id'].startswith(prefix) and r['date'] > f'{TODAY.year + 1}-01-31' for r in tables[table]):
                 review.append(f'{name}の{TODAY.year + 1}年の日程が入っていません。自動では読めないため、CSV に足してください。 {url}')
+
+
+# ---------------------------------------------------------------- 発表結果
+
+BLS_API = 'https://api.bls.gov/publicAPI/v1/timeseries/data/'
+DASHBOARD = 'https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=JP&RegionalRank=2'
+BEA_PAGES = {'gdp': 'https://www.bea.gov/data/gdp/gross-domestic-product',
+             'pce': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index',
+             'core': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy'}
+BLS_NAME, DASH_NAME = '米国労働統計局（BLS）', '統計ダッシュボード（総務省）'
+KEEP = 16   # 残す回数
+PCT, PEOPLE = '%', '万人'
+
+
+def shift(period, back):
+    """'2026-11' や '2026-Q3' を back 回ぶん前に戻す。"""
+    year, rest = period.split('-')
+    size = 4 if rest[0] == 'Q' else 12
+    n = int(year) * size + int(rest.lstrip('Q')) - 1 - back
+    return f'{n // size}-Q{n % size + 1}' if size == 4 else f'{n // size}-{n % size + 1:02d}'
+
+
+def month_series(raw, how, digits, scale='1'):
+    """指数や実数から、発表で使われる形の数値を作る。比べる回が欠けていれば、その回は作らない。"""
+    out, places = {}, decimal.Decimal(1).scaleb(-digits)
+    for period, value in raw.items():
+        back = {'yoy': 4 if 'Q' in period else 12, 'mom': 1, 'diff': 1}.get(how)
+        if back is None:
+            result = value
+        else:
+            base = raw.get(shift(period, back))
+            if base is None or (how != 'diff' and base == 0):
+                continue
+            result = value - base if how == 'diff' else (value / base - 1) * 100
+        result = (result * decimal.Decimal(scale)).quantize(places, decimal.ROUND_HALF_UP)
+        out[period] = str(abs(result) if result == 0 else result)
+    return out
+
+
+def number(text):
+    try:
+        return decimal.Decimal(str(text).replace(',', ''))
+    except decimal.InvalidOperation:
+        return None
+
+
+def parse_bls(text):
+    """{系列: {期間: 値}}。値のない月（'-'）は飛ばす。"""
+    data = json.loads(text)
+    if data.get('status') != 'REQUEST_SUCCEEDED':
+        raise SourceError('BLS: ' + ' '.join(data.get('message', []))[:200])
+    out = {}
+    for series in data['Results']['series']:
+        rows = {}
+        for x in series['data']:
+            value, kind = number(x['value']), x['period']
+            if value is None or not re.fullmatch(r'M(0[1-9]|1[0-2])|Q0[1-4]', kind):
+                continue
+            rows[f"{x['year']}-Q{int(kind[1:])}" if kind[0] == 'Q' else f"{x['year']}-{kind[1:]}"] = value
+        out[series['seriesID']] = rows
+    return out
+
+
+def parse_dashboard(text):
+    """{(系列, 季節調整の区分): {期間: 値}}"""
+    data = json.loads(text)['GET_STATS']
+    out = {}
+    for item in data.get('STATISTICAL_DATA', {}).get('DATA_INF', {}).get('DATA_OBJ', []):
+        v = item['VALUE']
+        value, when = number(v.get('$')), v['@time']
+        if value is None or v['@cycle'] not in '12' or v['@regionCode'] != '00000':
+            continue
+        period = f'{when[:4]}-Q{when[4]}' if v['@cycle'] == '2' else f'{when[:4]}-{when[4:6]}'
+        out.setdefault((v['@indicator'] + ('q' if v['@cycle'] == '2' else ''), v['@isSeasonal']), {})[period] = value
+    return out
+
+
+def parse_bea_gdp(text):
+    """ページの上に出る「Q3 2026 (3rd) +4.3%」。"""
+    text = text.replace('−', '-').replace('–', '-').replace('|', ' ').replace('  ', ' ')
+    rows = re.findall(r'\bQ([1-4]) (20\d\d)(?: \([^)]*\))? ([+-]?\d+\.\d)%', text)
+    return {f'{y}-Q{q}': decimal.Decimal(v) for q, y, v in reversed(rows)}
+
+
+def parse_bea_prices(text):
+    """「Change From Month One Year Ago」の表。"""
+    text = text.replace('−', '-').replace('–', '-').replace('|', ' ').replace('  ', ' ')
+    _, found, table = text.partition('Change From Month One Year Ago')
+    rows = re.findall(r'(' + '|'.join(MONTHS) + r') (20\d\d) ([+-]?\d+\.\d)%', table[:400]) if found else []
+    return {f'{y}-{MONTHS[m]:02d}': decimal.Decimal(v) for m, y, v in rows}
+
+
+# 指標: (id の頭, 出典の種類, 戻る日数, [(名前, 単位, 小数, 符号を付けるか, 系列, 計算, 倍率)])
+# 発表日から「戻る日数」だけ戻った日を含む月（四半期の指標は四半期）の結果とみなす。月で数えると、月末と月初の間で発表がずれたときに誤る。
+SA, NSA = '2', '1'
+RESULTS = [
+    ('us-cpi-', 'bls', 25, [('前年同月比', PCT, 1, 1, 'CUUR0000SA0', 'yoy', '1'), ('前月比', PCT, 1, 1, 'CUSR0000SA0', 'mom', '1'),
+                           ('コア 前年同月比', PCT, 1, 1, 'CUUR0000SA0L1E', 'yoy', '1'), ('コア 前月比', PCT, 1, 1, 'CUSR0000SA0L1E', 'mom', '1')]),
+    ('us-employment-', 'bls', 15, [('非農業部門の雇用者数（前月差）', PEOPLE, 1, 1, 'CES0000000001', 'diff', '0.1'),
+                                  ('失業率', PCT, 1, 0, 'LNS14000000', '', '1'),
+                                  ('平均時給 前年同月比', PCT, 1, 1, 'CES0500000003', 'yoy', '1'),
+                                  ('平均時給 前月比', PCT, 1, 1, 'CES0500000003', 'mom', '1')]),
+    ('us-ppi-', 'bls', 25, [('前年同月比', PCT, 1, 1, 'WPUFD4', 'yoy', '1'), ('前月比', PCT, 1, 1, 'WPSFD4', 'mom', '1')]),
+    ('us-jolts-', 'bls', 50, [('求人件数', '万件', 1, 0, 'JTS000000000000000JOL', '', '0.1')]),
+    ('us-eci-', 'bls', 60, [('前期比', PCT, 1, 1, 'CIS1010000000000Q', '', '1'), ('前年同期比', PCT, 1, 1, 'CIU1010000000000A', '', '1')]),
+    ('us-importprice-', 'bls', 25, [('輸入物価 前月比', PCT, 1, 1, 'EIUIR', 'mom', '1'), ('輸入物価 前年同月比', PCT, 1, 1, 'EIUIR', 'yoy', '1'),
+                                   ('輸出物価 前月比', PCT, 1, 1, 'EIUIQ', 'mom', '1')]),
+    ('us-productivity-', 'bls', 80, [('労働生産性 前期比年率', PCT, 1, 1, 'PRS85006092', '', '1'),
+                                    ('単位労働コスト 前期比年率', PCT, 1, 1, 'PRS85006112', '', '1')]),
+    ('us-gdp-', 'gdp', 60, [('実質GDP 前期比年率', PCT, 1, 1, 'gdp', '', '1')]),
+    ('us-pce-', 'pce', 40, [('PCE価格指数 前年同月比', PCT, 1, 1, 'pce', '', '1'), ('コアPCE 前年同月比', PCT, 1, 1, 'core', '', '1')]),
+    ('jp-cpi-', 'dash', 35, [('総合 前年同月比', PCT, 1, 1, ('0703010601010030000', NSA), '', '1'),
+                            ('生鮮食品を除く 前年同月比', PCT, 1, 1, ('0703010601010030010', NSA), '', '1'),
+                            ('生鮮・エネルギーを除く 前年同月比', PCT, 1, 1, ('0703010601010030040', NSA), '', '1')]),
+    ('jp-unemployment-', 'dash', 35, [('完全失業率', PCT, 1, 0, ('0301010000020020010', SA), '', '1')]),
+    ('jp-jobratio-', 'dash', 35, [('有効求人倍率', '倍', 2, 0, ('0301020001000010010', SA), '', '1')]),
+    ('jp-ip-', 'dash', 35, [('生産 前月比', PCT, 1, 1, ('0502070301000090010', SA), 'mom', '1'),
+                           ('生産 前年同月比', PCT, 1, 1, ('0502070301000090010', NSA), 'yoy', '1')]),
+    ('jp-retail-', 'dash', 35, [('小売業販売額 前年同月比', PCT, 1, 1, ('0601010201010010000', NSA), 'yoy', '1')]),
+    ('jp-wages-', 'dash', 50, [('名目賃金 前年同月比', PCT, 1, 1, ('0302030202010030010', NSA), '', '1'),
+                              ('実質賃金 前年同月比', PCT, 1, 1, ('0302030201010030010', NSA), '', '1')]),
+    ('jp-machinery-', 'dash', 60, [('船舶・電力を除く民需 前月比', PCT, 1, 1, ('0701030000000010010', SA), 'mom', '1'),
+                                  ('同 前年同月比', PCT, 1, 1, ('0701030000000030010', NSA), '', '1')]),
+    ('jp-coincident-', 'dash', 50, [('一致指数', '', 1, 0, ('0706010500000090010', NSA), '', '1'),
+                                   ('先行指数', '', 1, 0, ('0706010500000090020', NSA), '', '1')]),
+    ('jp-cgpi-', 'dash', 25, [('国内企業物価 前年同月比', PCT, 1, 1, ('0703040400000030010', NSA), '', '1'),
+                             ('国内企業物価 前月比', PCT, 1, 1, ('0703040400000040010', NSA), '', '1')]),
+    ('jp-gdp-', 'dash', 60, [('実質GDP 前期比', PCT, 1, 1, ('0705020501000040000q', SA), '', '1'),
+                            ('実質GDP 前期比年率', PCT, 1, 1, ('0705020501000060000q', SA), '', '1')]),
+]
+RESULT_SOURCE = {'bls': (BLS_NAME, 'https://www.bls.gov/data/'), 'dash': (DASH_NAME, 'https://dashboard.e-stat.go.jp/'),
+                 'gdp': ('米国商務省経済分析局（BEA）', BEA_PAGES['gdp']), 'pce': ('米国商務省経済分析局（BEA）', BEA_PAGES['pce'])}
+QUARTERLY = {'us-gdp-', 'jp-gdp-', 'us-eci-', 'us-productivity-'}
+# 2025年秋の政府閉鎖で米国の発表月がずれていたため、対応づけるのはこの日以降の発表だけにする。
+RESULTS_FROM = '2026-07-01'
+
+
+def period_of(row, prefix, lag):
+    """その発表が、どの期間の結果か。題名に期間があれば、それを使う。"""
+    named = re.search(r'(20\d\d)年(\d+)〜\d+月期', row['title'])
+    if named:
+        return f'{named[1]}-Q{(int(named[2]) + 2) // 3}'
+    month = (D.date.fromisoformat(row['date']) - D.timedelta(days=lag)).strftime('%Y-%m')
+    return f'{month[:4]}-Q{(int(month[5:]) + 2) // 3}' if prefix in QUARTERLY else month
+
+
+def released_at(row):
+    h, m = map(int, (row['time'] or '23:59').split(':'))
+    return D.datetime.combine(D.date.fromisoformat(row['date']), D.time(h, m), ZoneInfo(row['timeZone']))
+
+
+def result_rows(tables, prefix):
+    return [r for r in tables[prefix[:2]] if r['id'].startswith(prefix) and r['status'] != 'cancelled' and r['date'] >= RESULTS_FROM]
+
+
+def due_results(tables, stored, now=None):
+    """発表が済んだのに、結果がまだない指標。発表から10日を過ぎたら、ふだんの週1回の確認に任せる。"""
+    now, out = now or NOW, []
+    for prefix, _, lag, measures in RESULTS:
+        have = stored.get(prefix, {}).get('measures', [])
+        for r in result_rows(tables, prefix):
+            out_at = released_at(r)
+            # 改定値は同じ期間の数値が変わるので、発表のあとに一度も読んでいなければ読む。
+            fresh = stored.get(prefix, {}).get('checkedAt', '') >= out_at.astimezone(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            if D.timedelta(0) <= now - out_at <= D.timedelta(days=10) and not (
+                    fresh and len(have) == len(measures) and all(period_of(r, prefix, lag) in m['values'] for m in have)):
+                out.append(prefix)
+                break
+    return out
+
+
+def read_results(prefixes):
+    """必要な取得元だけを読む。{出典の種類: {系列: {期間: 値}}}"""
+    wanted = [x for x in RESULTS if x[0] in prefixes]
+    raw = {}
+
+    def attempt(kind, name, read):
+        try:
+            raw.setdefault(kind, {}).update(read())
+        except (SourceError, OSError, ValueError, KeyError) as error:
+            review.append(f'{name}の結果を読めませんでした: {error}')
+
+    codes = sorted({m[4] for x in wanted if x[1] == 'bls' for m in x[3]})
+    if codes:
+        # 登録なしの API は、1 回に25系列、1日25回まで。robots.txt は API を対象から外しているが、これは自動利用のための公式の窓口。
+        attempt('bls', 'BLS', lambda: parse_bls(fetch(BLS_API, check_robots=False, payload={
+            'seriesid': codes, 'startyear': str(TODAY.year - 2), 'endyear': str(TODAY.year)})))
+    for _, _, _, measures in (x for x in wanted if x[1] == 'dash'):
+        names = ','.join(sorted({m[4][0] for m in measures}))
+        quarterly = names.endswith('q')
+        start = f'{TODAY.year - 2}' + ('1Q00' if quarterly else '0100')
+        attempt('dash', '統計ダッシュボード',
+                lambda: parse_dashboard(fetch(f'{DASHBOARD}&IndicatorCode={names.replace("q", "")}&TimeFrom={start}')))
+    for kind, page, parse in (('gdp', 'gdp', parse_bea_gdp), ('pce', 'pce', parse_bea_prices), ('pce', 'core', parse_bea_prices)):
+        if any(x[1] == kind for x in wanted):
+            attempt(kind, 'BEA', lambda: {page: parse(squash(fetch(BEA_PAGES[page])))})
+    return raw
+
+
+def merge_results(stored, raw, prefixes, stamp=None):
+    """読めた分だけ書き換える。読めない指標は、前の内容を残す。"""
+    for prefix, kind, _, measures in RESULTS:
+        if prefix not in prefixes or kind not in raw:
+            continue
+        old = {m['name']: m['values'] for m in stored.get(prefix, {}).get('measures', [])}
+        new = []
+        for name, unit, digits, signed, code, how, scale in measures:
+            read = month_series(raw[kind].get(code, {}), how, digits, scale)
+            values = dict(sorted((old.get(name, {}) | read).items())[-KEEP:])
+            if read:
+                new.append({'name': name, 'unit': unit, 'signed': bool(signed), 'values': values})
+        if len(new) != len(measures):
+            review.append(f'結果の一部が読めませんでした（{prefix.rstrip("-")}）')
+            continue
+        entry = stored.get(prefix, {})
+        if entry.get('measures') != new:
+            latest = max(new[0]['values'])
+            log.append(f'{prefix.rstrip("-")}: 結果を更新（{latest} {new[0]["name"]} {new[0]["values"][latest]}{new[0]["unit"]}）')
+        stored[prefix] = {'measures': new, 'checkedAt': stamp or STAMP}
+    return stored
+
+
+def update_results(tables, stored, everything):
+    prefixes = [x[0] for x in RESULTS] if everything else due_results(tables, stored)
+    if prefixes:
+        merge_results(stored, read_results(prefixes), prefixes)
+
+
+def indicators(tables, stored, guides):
+    """アプリに渡す、指標ごとの説明と結果。"""
+    kinds = {x[0]: x for x in RESULTS}
+    out = []
+    for prefix in sorted(set(guides) | set(stored)):
+        item = {'prefix': prefix} | {k: guides.get(prefix, {}).get(k) for k in ('what', 'why', 'tip') if guides.get(prefix, {}).get(k)}
+        if prefix in stored and prefix in kinds:
+            _, kind, lag, _ = kinds[prefix]
+            name, url = RESULT_SOURCE[kind]
+            item |= stored[prefix] | {'sourceName': name, 'sourceUrl': url,
+                                      'releases': {r['id']: period_of(r, prefix, lag) for r in result_rows(tables, prefix)}}
+        out.append(item)
+    return out
 
 
 # ---------------------------------------------------------------- CSV と JSON
@@ -687,7 +1379,7 @@ def extend_coverage(tables, coverage, today=None):
     return dict(coverage, end=f'{year}-12-31', note=(coverage.get('note', '') + note))
 
 
-def build(tables):
+def build(tables, stored=None):
     path = DATA / 'coverage.json'
     coverage = json.loads(path.read_text(encoding='utf-8'))
     extended = extend_coverage(tables, coverage)
@@ -701,7 +1393,9 @@ def build(tables):
     problems = problems_of(events)
     if problems:
         sys.exit('検証エラー（出力していません）:\n' + '\n'.join(problems))
-    return {'schemaVersion': 1, 'generatedAt': STAMP, 'coverage': coverage, 'events': events}
+    guides = json.loads((DATA / 'guides.json').read_text(encoding='utf-8')) if (DATA / 'guides.json').exists() else {}
+    return {'schemaVersion': 1, 'generatedAt': STAMP, 'coverage': coverage, 'events': events,
+            'indicators': indicators(tables, stored or {}, guides)}
 
 
 def main(args):
@@ -711,7 +1405,11 @@ def main(args):
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     last = D.date.fromisoformat(state.get('calendars', '2000-01-01'))
     weekly = '--all' in args or (TODAY - last).days >= 7
+    path = DATA / 'results.json'
+    stored = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     if '--offline' not in args:
+        update_results(tables, stored, '--all' in args or (weekly and '--results' not in args))
+    if '--offline' not in args and '--results' not in args:
         update_sec(tables['earnings_us'], '--all' in args)
         if weekly:
             update_calendars(tables)
@@ -723,12 +1421,13 @@ def main(args):
             REVIEW.write_text('\n'.join('- ' + x for x in lines) + ('\n' if lines else ''), encoding='utf-8')
     if sum(map(len, tables.values())) < count:
         sys.exit('行が減ったため中止しました')
-    result = build(tables)
+    result = build(tables, stored)
     published = json.loads(OUTPUT.read_text(encoding='utf-8')) if OUTPUT.exists() else {}
-    if json.dumps(tables, sort_keys=True) != before or any(published.get(k) != result[k] for k in ('events', 'coverage')):
+    if json.dumps(tables, sort_keys=True) != before or any(published.get(k) != result[k] for k in ('events', 'coverage', 'indicators')):
         write_tables(tables, formats)
+        path.write_text(json.dumps(stored, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
         OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
-    if '--offline' not in args:
+    if '--offline' not in args and '--results' not in args:
         STATE.write_text(json.dumps(state) + '\n')
     print(f'{len(result["events"])}件')
     print('\n'.join(log) or '日程の変更なし')
