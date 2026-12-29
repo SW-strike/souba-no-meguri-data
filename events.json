@@ -3601,7 +3601,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2026-12",
    "importance": 2,
@@ -3632,7 +3632,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2026-12",
    "importance": 2,
@@ -3663,7 +3663,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-01",
    "importance": 2,
@@ -3694,7 +3694,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01",
    "importance": 2,
@@ -3709,7 +3709,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-base-2027-01",
    "importance": 2,
@@ -3724,7 +3724,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-01",
    "importance": 4,
@@ -3756,7 +3756,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-confidence-2027-01",
    "importance": 3,
@@ -3771,7 +3771,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-01",
    "importance": 4,
@@ -3818,7 +3818,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-01",
    "importance": 2,
@@ -3833,7 +3833,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-06",
    "importance": 2,
@@ -3848,7 +3848,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-01",
    "importance": 4,
@@ -3863,7 +3863,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-01",
    "importance": 2,
@@ -3878,7 +3878,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-sakura-2027-01",
    "importance": 3,
@@ -3893,7 +3893,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-01",
    "importance": 2,
@@ -3908,7 +3908,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-01",
    "importance": 3,
@@ -3939,7 +3939,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-01",
    "importance": 3,
@@ -3954,7 +3954,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-01",
    "importance": 2,
@@ -3969,7 +3969,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-household-2027-01",
    "importance": 3,
@@ -3984,7 +3984,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-coincident-2027-01",
    "importance": 3,
@@ -3999,7 +3999,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-01",
    "importance": 3,
@@ -4014,7 +4014,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-01",
    "importance": 2,
@@ -4029,7 +4029,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-01",
    "importance": 3,
@@ -4044,7 +4044,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-lfs-2027-01",
    "importance": 3,
@@ -4089,7 +4089,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-01",
    "importance": 2,
@@ -4119,7 +4119,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-08",
    "importance": 2,
@@ -4150,7 +4150,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-01",
    "importance": 3,
@@ -4165,7 +4165,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-bop-2027-01",
    "importance": 3,
@@ -4180,7 +4180,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-watcher-2027-01",
    "importance": 3,
@@ -4210,7 +4210,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-money-2027-01",
    "importance": 2,
@@ -4240,7 +4240,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-01-13",
    "importance": 2,
@@ -4271,7 +4271,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-13",
    "importance": 2,
@@ -4286,7 +4286,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-cgpi-2027-01",
    "importance": 3,
@@ -4301,7 +4301,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-gdp-2027-01",
    "importance": 4,
@@ -4361,7 +4361,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-01",
    "importance": 3,
@@ -4407,7 +4407,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-01-15",
    "importance": 2,
@@ -4467,7 +4467,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-01",
    "importance": 2,
@@ -4482,7 +4482,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-01",
    "importance": 3,
@@ -4497,7 +4497,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-01",
    "importance": 2,
@@ -4512,7 +4512,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-01",
    "importance": 3,
@@ -4542,7 +4542,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-01",
    "importance": 4,
@@ -4557,7 +4557,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-01",
    "importance": 3,
@@ -4572,7 +4572,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-01",
    "importance": 2,
@@ -4587,7 +4587,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-15",
    "importance": 2,
@@ -4602,7 +4602,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-machinery-2027-01",
    "importance": 3,
@@ -4649,7 +4649,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-01",
    "importance": 2,
@@ -4664,7 +4664,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-labour-2027-01",
    "importance": 4,
@@ -4679,7 +4679,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-01",
    "importance": 3,
@@ -4725,7 +4725,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-cpi-2027-01",
    "importance": 4,
@@ -4740,7 +4740,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-01",
    "importance": 3,
@@ -4755,7 +4755,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-20",
    "importance": 2,
@@ -4770,7 +4770,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-01-21",
    "importance": 2,
@@ -4785,7 +4785,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-trade-2027-01",
    "importance": 4,
@@ -4800,7 +4800,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-01-22",
    "id": "jp-boj-mpm-2027-01",
@@ -4858,7 +4858,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-philly-2027-01",
    "importance": 3,
@@ -4888,7 +4888,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-01-21",
    "importance": 2,
@@ -4903,7 +4903,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-cpi-2027-01",
    "importance": 5,
@@ -4918,7 +4918,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-01",
    "importance": 2,
@@ -4958,7 +4958,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-psf-2027-01",
    "importance": 2,
@@ -4973,7 +4973,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-01",
    "importance": 3,
@@ -5003,7 +5003,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-22",
    "importance": 2,
@@ -5089,7 +5089,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-01-27",
    "importance": 4,
@@ -5179,7 +5179,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "信越化学工業",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -5204,7 +5204,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "アドバンテスト",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -5229,7 +5229,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-01",
    "importance": 2,
@@ -5244,7 +5244,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-01",
    "importance": 3,
@@ -5259,7 +5259,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-01",
    "importance": 4,
@@ -5274,7 +5274,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-01",
    "importance": 3,
@@ -5289,7 +5289,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-01-27",
    "importance": 2,
@@ -5304,7 +5304,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-01",
    "importance": 5,
@@ -5320,7 +5320,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-27",
    "importance": 2,
@@ -5335,7 +5335,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-01-28",
    "importance": 2,
@@ -5350,7 +5350,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "武田薬品工業",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -5500,7 +5500,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-01-28",
    "importance": 2,
@@ -5531,7 +5531,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-01-28",
    "importance": 5,
@@ -5546,7 +5546,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-01-28",
    "importance": 5,
@@ -5561,7 +5561,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-jobratio-2027-01",
    "importance": 3,
@@ -5576,7 +5576,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-tokyo-cpi-2027-01",
    "importance": 4,
@@ -5591,7 +5591,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-unemployment-2027-01",
    "importance": 3,
@@ -5606,7 +5606,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-01",
    "importance": 4,
@@ -5621,7 +5621,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-01",
    "importance": 3,
@@ -5636,7 +5636,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-gdp-2027-01-29",
    "importance": 4,
@@ -5751,7 +5751,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-confidence-2027-01-29",
    "importance": 3,
@@ -5766,7 +5766,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdp-flash-2027-01",
    "importance": 4,
@@ -5781,7 +5781,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-01-29",
    "importance": 4,
@@ -5812,7 +5812,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-01-29",
    "importance": 2,
@@ -5843,7 +5843,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-02-01",
    "importance": 4,
@@ -5883,7 +5883,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-02",
    "importance": 3,
@@ -5898,7 +5898,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-02",
    "importance": 2,
@@ -6004,7 +6004,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "村田製作所",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -6029,7 +6029,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-02",
    "importance": 4,
@@ -6251,7 +6251,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-02",
    "importance": 2,
@@ -6282,7 +6282,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-02",
    "importance": 2,
@@ -6297,7 +6297,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02",
    "importance": 2,
@@ -6312,7 +6312,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-02",
    "importance": 2,
@@ -6352,7 +6352,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "任天堂",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -6402,7 +6402,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "NTT",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -6452,7 +6452,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "伊藤忠商事",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -6477,7 +6477,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-02",
    "importance": 2,
@@ -6492,7 +6492,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-02",
    "importance": 5,
@@ -6508,7 +6508,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-02",
    "importance": 5,
@@ -6555,7 +6555,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-02",
    "importance": 3,
@@ -6570,7 +6570,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-household-2027-02",
    "importance": 3,
@@ -6610,7 +6610,7 @@
   },
   {
    "category": "earnings",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "companyName": "東京エレクトロン",
    "country": "JP",
    "earningsTiming": "undecided",
@@ -6660,7 +6660,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-coincident-2027-02",
    "importance": 3,
@@ -6675,7 +6675,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-02",
    "importance": 3,
@@ -6690,7 +6690,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-02",
    "importance": 3,
@@ -6751,7 +6751,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-05",
    "importance": 2,
@@ -6766,7 +6766,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-bop-2027-02",
    "importance": 3,
@@ -6856,7 +6856,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-watcher-2027-02",
    "importance": 3,
@@ -6871,7 +6871,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-02",
    "importance": 4,
@@ -6942,7 +6942,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-02",
    "importance": 3,
@@ -6957,7 +6957,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-02",
    "importance": 2,
@@ -7098,7 +7098,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-02-10",
    "importance": 2,
@@ -7113,7 +7113,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-10",
    "importance": 2,
@@ -7159,7 +7159,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-02-12",
    "importance": 2,
@@ -7199,7 +7199,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-02",
    "importance": 2,
@@ -7214,7 +7214,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-02",
    "importance": 3,
@@ -7229,7 +7229,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-02",
    "importance": 3,
@@ -7274,7 +7274,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-12",
    "importance": 2,
@@ -7289,7 +7289,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-gdp-2027-02-15",
    "importance": 5,
@@ -7304,7 +7304,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-02",
    "importance": 2,
@@ -7319,7 +7319,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdpemp-2027-02",
    "importance": 3,
@@ -7334,7 +7334,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-02",
    "importance": 2,
@@ -7349,7 +7349,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-labour-2027-02",
    "importance": 4,
@@ -7379,7 +7379,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-02",
    "importance": 3,
@@ -7394,7 +7394,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-trade-2027-02",
    "importance": 4,
@@ -7440,7 +7440,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-02",
    "importance": 4,
@@ -7455,7 +7455,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-02",
    "importance": 3,
@@ -7470,7 +7470,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-02",
    "importance": 2,
@@ -7501,7 +7501,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-17",
    "importance": 2,
@@ -7516,7 +7516,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-machinery-2027-02",
    "importance": 3,
@@ -7531,7 +7531,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-02-18",
    "importance": 2,
@@ -7587,7 +7587,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-02",
    "importance": 3,
@@ -7618,7 +7618,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-02-18",
    "importance": 2,
@@ -7633,7 +7633,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-cpi-2027-02",
    "importance": 5,
@@ -7648,7 +7648,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-02",
    "importance": 3,
@@ -7678,7 +7678,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-19",
    "importance": 2,
@@ -7831,7 +7831,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-02",
    "importance": 3,
@@ -7846,7 +7846,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-02",
    "importance": 3,
@@ -7861,7 +7861,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-02-24",
    "importance": 2,
@@ -7876,7 +7876,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-24",
    "importance": 2,
@@ -7891,7 +7891,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-02",
    "importance": 2,
@@ -7922,7 +7922,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-02",
    "importance": 3,
@@ -7937,7 +7937,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-02-25",
    "importance": 5,
@@ -7952,7 +7952,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-02-25",
    "importance": 5,
@@ -7967,7 +7967,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-tokyo-cpi-2027-02",
    "importance": 4,
@@ -7982,7 +7982,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-02",
    "importance": 2,
@@ -7997,7 +7997,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-02",
    "importance": 4,
@@ -8012,7 +8012,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-02",
    "importance": 3,
@@ -8027,7 +8027,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-02-26",
    "importance": 2,
@@ -8042,7 +8042,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-02",
    "importance": 4,
@@ -8058,7 +8058,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-02",
    "importance": 2,
@@ -8088,7 +8088,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-02-26",
    "importance": 2,
@@ -8139,7 +8139,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-03",
    "importance": 2,
@@ -8170,7 +8170,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-jobratio-2027-03",
    "importance": 3,
@@ -8185,7 +8185,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-unemployment-2027-03",
    "importance": 3,
@@ -8200,7 +8200,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-corporate-2027-03",
    "importance": 4,
@@ -8215,7 +8215,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-03",
    "importance": 4,
@@ -8271,7 +8271,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-03",
    "importance": 4,
@@ -8302,7 +8302,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-03",
    "importance": 2,
@@ -8333,7 +8333,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03",
    "importance": 2,
@@ -8348,7 +8348,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-03",
    "importance": 2,
@@ -8388,7 +8388,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-confidence-2027-03",
    "importance": 3,
@@ -8403,7 +8403,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-03",
    "importance": 2,
@@ -8418,7 +8418,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-03",
    "importance": 3,
@@ -8464,7 +8464,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-03",
    "importance": 2,
@@ -8479,7 +8479,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-03",
    "importance": 3,
@@ -8494,7 +8494,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-03",
    "importance": 3,
@@ -8539,7 +8539,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-05",
    "importance": 2,
@@ -8554,7 +8554,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-bop-2027-03",
    "importance": 3,
@@ -8569,7 +8569,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-watcher-2027-03",
    "importance": 3,
@@ -8585,7 +8585,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-coincident-2027-03",
    "importance": 3,
@@ -8600,7 +8600,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-03",
    "importance": 3,
@@ -8615,7 +8615,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-household-2027-03",
    "importance": 3,
@@ -8630,7 +8630,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-03",
    "importance": 4,
@@ -8645,7 +8645,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-gdp-2027-03-09",
    "importance": 5,
@@ -8701,7 +8701,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-03",
    "importance": 3,
@@ -8762,7 +8762,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-03",
    "importance": 2,
@@ -8777,7 +8777,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-03-10",
    "importance": 2,
@@ -8792,7 +8792,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-10",
    "importance": 2,
@@ -8807,7 +8807,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-03-11",
    "importance": 2,
@@ -8822,7 +8822,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-03",
    "importance": 2,
@@ -8837,7 +8837,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-03",
    "importance": 3,
@@ -8930,7 +8930,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-12",
    "importance": 2,
@@ -8961,7 +8961,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-03",
    "importance": 3,
@@ -8976,7 +8976,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-03",
    "importance": 3,
@@ -8991,7 +8991,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-03",
    "importance": 3,
@@ -9021,7 +9021,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-03",
    "importance": 4,
@@ -9036,7 +9036,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-03",
    "importance": 2,
@@ -9051,7 +9051,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-trade-2027-03",
    "importance": 4,
@@ -9066,7 +9066,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-03-18",
    "id": "jp-boj-mpm-2027-02",
@@ -9115,7 +9115,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-03",
    "importance": 3,
@@ -9130,7 +9130,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-03",
    "importance": 3,
@@ -9160,7 +9160,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-03-17",
    "importance": 2,
@@ -9175,7 +9175,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-03",
    "importance": 5,
@@ -9191,7 +9191,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-17",
    "importance": 2,
@@ -9206,7 +9206,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-machinery-2027-03",
    "importance": 3,
@@ -9221,7 +9221,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-03-18",
    "importance": 2,
@@ -9236,7 +9236,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CH",
    "id": "ch-snb-2027-03",
    "importance": 4,
@@ -9251,7 +9251,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-03",
    "importance": 2,
@@ -9266,7 +9266,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-03",
    "importance": 5,
@@ -9313,7 +9313,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-03",
    "importance": 5,
@@ -9329,7 +9329,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-cpi-2027-03",
    "importance": 5,
@@ -9344,7 +9344,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-03",
    "importance": 2,
@@ -9359,7 +9359,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-labourcost-2027-03",
    "importance": 2,
@@ -9389,7 +9389,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-19",
    "importance": 2,
@@ -9450,7 +9450,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-03",
    "importance": 3,
@@ -9465,7 +9465,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-03-24",
    "importance": 4,
@@ -9480,7 +9480,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-03-24",
    "importance": 2,
@@ -9495,7 +9495,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-24",
    "importance": 2,
@@ -9510,7 +9510,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-03",
    "importance": 3,
@@ -9541,7 +9541,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-03",
    "importance": 3,
@@ -9571,7 +9571,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-tokyo-cpi-2027-03",
    "importance": 4,
@@ -9586,7 +9586,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-03-26",
    "importance": 2,
@@ -9601,7 +9601,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-03",
    "importance": 2,
@@ -9616,7 +9616,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-26",
    "importance": 2,
@@ -9631,7 +9631,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-03-29",
    "importance": 4,
@@ -9646,7 +9646,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-jobratio-2027-03-30",
    "importance": 3,
@@ -9661,7 +9661,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-unemployment-2027-03-30",
    "importance": 3,
@@ -9676,7 +9676,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-03",
    "importance": 2,
@@ -9739,7 +9739,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-03",
    "importance": 4,
@@ -9754,7 +9754,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-03",
    "importance": 3,
@@ -9785,7 +9785,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-03",
    "importance": 4,
@@ -9817,7 +9817,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-03-31",
    "importance": 5,
@@ -9832,7 +9832,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-03-31",
    "importance": 5,
@@ -9847,7 +9847,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-03-31",
    "importance": 2,
@@ -9862,7 +9862,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-03-31",
    "importance": 2,
@@ -9877,7 +9877,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-04",
    "importance": 2,
@@ -9908,7 +9908,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-04",
    "importance": 4,
@@ -9939,7 +9939,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-04",
    "importance": 2,
@@ -9970,7 +9970,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-04",
    "importance": 3,
@@ -10000,7 +10000,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-04",
    "importance": 2,
@@ -10015,7 +10015,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04",
    "importance": 2,
@@ -10030,7 +10030,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-04",
    "importance": 2,
@@ -10061,7 +10061,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-household-2027-04",
    "importance": 3,
@@ -10076,7 +10076,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-04",
    "importance": 3,
@@ -10091,7 +10091,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-04",
    "importance": 3,
@@ -10106,7 +10106,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-coincident-2027-04",
    "importance": 3,
@@ -10121,7 +10121,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-04",
    "importance": 3,
@@ -10136,7 +10136,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-04",
    "importance": 2,
@@ -10182,7 +10182,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-07",
    "importance": 2,
@@ -10197,7 +10197,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-bop-2027-04",
    "importance": 3,
@@ -10212,7 +10212,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-04-08",
    "importance": 2,
@@ -10252,7 +10252,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-watcher-2027-04",
    "importance": 3,
@@ -10268,7 +10268,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-04",
    "importance": 3,
@@ -10299,7 +10299,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-04",
    "importance": 2,
@@ -10314,7 +10314,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-04",
    "importance": 4,
@@ -10329,7 +10329,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-04",
    "importance": 2,
@@ -10360,7 +10360,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-confidence-2027-04",
    "importance": 3,
@@ -10406,7 +10406,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-09",
    "importance": 2,
@@ -10497,7 +10497,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-04",
    "importance": 2,
@@ -10542,7 +10542,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-machinery-2027-04",
    "importance": 3,
@@ -10577,7 +10577,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-04",
    "importance": 2,
@@ -10592,7 +10592,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-04",
    "importance": 3,
@@ -10622,7 +10622,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-04-14",
    "importance": 2,
@@ -10653,7 +10653,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-14",
    "importance": 2,
@@ -10668,7 +10668,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-04-15",
    "importance": 2,
@@ -10728,7 +10728,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-04",
    "importance": 3,
@@ -10759,7 +10759,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-04",
    "importance": 3,
@@ -10790,7 +10790,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-04",
    "importance": 3,
@@ -10837,7 +10837,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-04",
    "importance": 2,
@@ -10867,7 +10867,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-04",
    "importance": 4,
@@ -10882,7 +10882,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-04",
    "importance": 2,
@@ -10897,7 +10897,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-16",
    "importance": 2,
@@ -10928,7 +10928,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-04",
    "importance": 3,
@@ -10984,7 +10984,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-04",
    "importance": 3,
@@ -10999,7 +10999,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-trade-2027-04",
    "importance": 4,
@@ -11039,7 +11039,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-04-21",
    "importance": 2,
@@ -11054,7 +11054,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-21",
    "importance": 2,
@@ -11069,7 +11069,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-04-22",
    "importance": 2,
@@ -11084,7 +11084,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-04-22",
    "importance": 2,
@@ -11196,7 +11196,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-04",
    "importance": 3,
@@ -11211,7 +11211,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-04",
    "importance": 3,
@@ -11241,7 +11241,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-23",
    "importance": 2,
@@ -11321,7 +11321,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-04-28",
    "id": "jp-boj-mpm-2027-03",
@@ -11438,7 +11438,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-04",
    "importance": 3,
@@ -11685,7 +11685,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-04",
    "importance": 2,
@@ -11700,7 +11700,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-04",
    "importance": 4,
@@ -11715,7 +11715,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-04-28",
    "importance": 2,
@@ -11730,7 +11730,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-04",
    "importance": 5,
@@ -11746,7 +11746,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-28",
    "importance": 2,
@@ -11836,7 +11836,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-04",
    "importance": 2,
@@ -11851,7 +11851,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-04",
    "importance": 5,
@@ -11867,7 +11867,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-04",
    "importance": 5,
@@ -11899,7 +11899,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-04-29",
    "importance": 5,
@@ -11914,7 +11914,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-04-29",
    "importance": 5,
@@ -11945,7 +11945,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-04",
    "importance": 4,
@@ -11960,7 +11960,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-04",
    "importance": 3,
@@ -11975,7 +11975,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-04-30",
    "importance": 2,
@@ -11990,7 +11990,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-gdp-2027-04",
    "importance": 4,
@@ -12171,7 +12171,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdp-flash-2027-04",
    "importance": 4,
@@ -12186,7 +12186,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-05",
    "importance": 3,
@@ -12201,7 +12201,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-04",
    "importance": 4,
@@ -12232,7 +12232,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-04-30",
    "importance": 2,
@@ -12247,7 +12247,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-05",
    "importance": 4,
@@ -12262,7 +12262,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-05",
    "importance": 2,
@@ -12333,7 +12333,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-05",
    "importance": 2,
@@ -12380,7 +12380,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-05",
    "importance": 3,
@@ -12395,7 +12395,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-05",
    "importance": 2,
@@ -12426,7 +12426,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-05",
    "importance": 3,
@@ -12457,7 +12457,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-05",
    "importance": 2,
@@ -12472,7 +12472,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05",
    "importance": 2,
@@ -12563,7 +12563,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-05",
    "importance": 4,
@@ -12578,7 +12578,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-05-07",
    "importance": 4,
@@ -12718,7 +12718,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-05",
    "importance": 3,
@@ -12794,7 +12794,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-07",
    "importance": 2,
@@ -12850,7 +12850,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-05",
    "importance": 3,
@@ -12865,7 +12865,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-05",
    "importance": 2,
@@ -12985,7 +12985,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-05-12",
    "importance": 4,
@@ -13106,7 +13106,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-05-12",
    "importance": 2,
@@ -13121,7 +13121,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-12",
    "importance": 2,
@@ -13136,7 +13136,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-bop-2027-05",
    "importance": 3,
@@ -13151,7 +13151,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-05",
    "importance": 2,
@@ -13191,7 +13191,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-watcher-2027-05",
    "importance": 3,
@@ -13207,7 +13207,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-05",
    "importance": 3,
@@ -13328,7 +13328,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-05",
    "importance": 2,
@@ -13343,7 +13343,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-05",
    "importance": 3,
@@ -13358,7 +13358,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdpemp-2027-05",
    "importance": 3,
@@ -13388,7 +13388,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-05",
    "importance": 4,
@@ -13403,7 +13403,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-05",
    "importance": 2,
@@ -13418,7 +13418,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-14",
    "importance": 2,
@@ -13465,7 +13465,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-05",
    "importance": 3,
@@ -13480,7 +13480,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-05",
    "importance": 3,
@@ -13536,7 +13536,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-05",
    "importance": 2,
@@ -13551,7 +13551,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-05",
    "importance": 3,
@@ -13616,7 +13616,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-05",
    "importance": 2,
@@ -13631,7 +13631,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-05-19",
    "importance": 2,
@@ -13662,7 +13662,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-19",
    "importance": 2,
@@ -13677,7 +13677,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-05-20",
    "importance": 2,
@@ -13733,7 +13733,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-05",
    "importance": 3,
@@ -13796,7 +13796,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-05",
    "importance": 3,
@@ -13841,7 +13841,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-21",
    "importance": 2,
@@ -13856,7 +13856,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-05",
    "importance": 2,
@@ -13918,7 +13918,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-05",
    "importance": 3,
@@ -13958,7 +13958,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-05-26",
    "importance": 2,
@@ -13989,7 +13989,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-26",
    "importance": 2,
@@ -14004,7 +14004,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-05-27",
    "importance": 2,
@@ -14060,7 +14060,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-05",
    "importance": 3,
@@ -14075,7 +14075,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-05-27",
    "importance": 5,
@@ -14090,7 +14090,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-05-27",
    "importance": 5,
@@ -14121,7 +14121,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-05",
    "importance": 2,
@@ -14136,7 +14136,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-05",
    "importance": 2,
@@ -14151,7 +14151,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-05-28",
    "importance": 2,
@@ -14166,7 +14166,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-05",
    "importance": 4,
@@ -14181,7 +14181,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-05",
    "importance": 3,
@@ -14212,7 +14212,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-05",
    "importance": 4,
@@ -14228,7 +14228,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-corporate-2027-06",
    "importance": 4,
@@ -14243,7 +14243,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-06",
    "importance": 4,
@@ -14258,7 +14258,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-06",
    "importance": 3,
@@ -14273,7 +14273,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-06",
    "importance": 2,
@@ -14345,7 +14345,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-06",
    "importance": 4,
@@ -14376,7 +14376,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06",
    "importance": 2,
@@ -14391,7 +14391,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-06",
    "importance": 2,
@@ -14406,7 +14406,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-06",
    "importance": 2,
@@ -14452,7 +14452,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-06",
    "importance": 2,
@@ -14483,7 +14483,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-06",
    "importance": 2,
@@ -14498,7 +14498,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-06",
    "importance": 3,
@@ -14544,7 +14544,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-04",
    "importance": 2,
@@ -14574,7 +14574,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-06",
    "importance": 4,
@@ -14589,7 +14589,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-gdp-2027-06-08",
    "importance": 5,
@@ -14604,7 +14604,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-06",
    "importance": 3,
@@ -14675,7 +14675,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-06",
    "importance": 3,
@@ -14690,7 +14690,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-06",
    "importance": 3,
@@ -14705,7 +14705,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-06",
    "importance": 2,
@@ -14720,7 +14720,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-06-09",
    "importance": 2,
@@ -14735,7 +14735,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-06",
    "importance": 5,
@@ -14751,7 +14751,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-09",
    "importance": 2,
@@ -14766,7 +14766,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-06-10",
    "importance": 2,
@@ -14781,7 +14781,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-06-11",
    "id": "jp-boj-mpm-2027-04",
@@ -14798,7 +14798,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-06",
    "importance": 5,
@@ -14845,7 +14845,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-06",
    "importance": 2,
@@ -14890,7 +14890,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-11",
    "importance": 2,
@@ -14905,7 +14905,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-06",
    "importance": 2,
@@ -14936,7 +14936,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-06",
    "importance": 3,
@@ -14951,7 +14951,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-06",
    "importance": 2,
@@ -14981,7 +14981,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-06",
    "importance": 3,
@@ -14996,7 +14996,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-06-16",
    "importance": 4,
@@ -15058,7 +15058,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-06",
    "importance": 4,
@@ -15073,7 +15073,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-06",
    "importance": 3,
@@ -15088,7 +15088,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-06",
    "importance": 2,
@@ -15103,7 +15103,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-06-16",
    "importance": 2,
@@ -15118,7 +15118,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-16",
    "importance": 2,
@@ -15133,7 +15133,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-06-17",
    "importance": 2,
@@ -15164,7 +15164,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-06",
    "importance": 3,
@@ -15179,7 +15179,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-06",
    "importance": 3,
@@ -15194,7 +15194,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-labourcost-2027-06",
    "importance": 2,
@@ -15209,7 +15209,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-06",
    "importance": 5,
@@ -15240,7 +15240,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-06",
    "importance": 3,
@@ -15287,7 +15287,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-06",
    "importance": 3,
@@ -15302,7 +15302,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-06-21",
    "importance": 4,
@@ -15333,7 +15333,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-21",
    "importance": 2,
@@ -15378,7 +15378,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-06",
    "importance": 2,
@@ -15393,7 +15393,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-06-23",
    "importance": 2,
@@ -15408,7 +15408,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-23",
    "importance": 2,
@@ -15423,7 +15423,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-06-24",
    "importance": 2,
@@ -15438,7 +15438,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CH",
    "id": "ch-snb-2027-06",
    "importance": 4,
@@ -15484,7 +15484,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-06",
    "importance": 3,
@@ -15515,7 +15515,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-06",
    "importance": 3,
@@ -15530,7 +15530,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-06-25",
    "importance": 5,
@@ -15545,7 +15545,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-06-25",
    "importance": 5,
@@ -15575,7 +15575,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-25",
    "importance": 2,
@@ -15590,7 +15590,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-06",
    "importance": 2,
@@ -15605,7 +15605,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-06",
    "importance": 3,
@@ -15620,7 +15620,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-06",
    "importance": 2,
@@ -15683,7 +15683,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-06",
    "importance": 4,
@@ -15714,7 +15714,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-06",
    "importance": 4,
@@ -15746,7 +15746,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-06-30",
    "importance": 2,
@@ -15777,7 +15777,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-06-30",
    "importance": 2,
@@ -15792,7 +15792,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-07",
    "importance": 2,
@@ -15823,7 +15823,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-07",
    "importance": 4,
@@ -15838,7 +15838,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-07",
    "importance": 3,
@@ -15869,7 +15869,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-07",
    "importance": 2,
@@ -15915,7 +15915,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-07",
    "importance": 2,
@@ -15930,7 +15930,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07",
    "importance": 2,
@@ -15945,7 +15945,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-07",
    "importance": 2,
@@ -15960,7 +15960,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-07",
    "importance": 3,
@@ -16011,7 +16011,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-07",
    "importance": 3,
@@ -16026,7 +16026,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-07",
    "importance": 3,
@@ -16041,7 +16041,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-07",
    "importance": 2,
@@ -16056,7 +16056,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-securities-2027-07-08",
    "importance": 2,
@@ -16071,7 +16071,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-07",
    "importance": 3,
@@ -16102,7 +16102,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-07",
    "importance": 2,
@@ -16132,7 +16132,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-07",
    "importance": 4,
@@ -16163,7 +16163,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-07",
    "importance": 2,
@@ -16178,7 +16178,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-09",
    "importance": 2,
@@ -16274,7 +16274,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-07",
    "importance": 2,
@@ -16314,7 +16314,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-07",
    "importance": 2,
@@ -16329,7 +16329,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-07",
    "importance": 3,
@@ -16359,7 +16359,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-07-14",
    "importance": 2,
@@ -16390,7 +16390,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-14",
    "importance": 2,
@@ -16487,7 +16487,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-07",
    "importance": 3,
@@ -16518,7 +16518,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-07",
    "importance": 3,
@@ -16564,7 +16564,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-07",
    "importance": 2,
@@ -16594,7 +16594,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-07",
    "importance": 4,
@@ -16609,7 +16609,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-07",
    "importance": 3,
@@ -16624,7 +16624,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-07",
    "importance": 2,
@@ -16654,7 +16654,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-16",
    "importance": 2,
@@ -16685,7 +16685,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-07",
    "importance": 3,
@@ -16731,7 +16731,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-07",
    "importance": 3,
@@ -16746,7 +16746,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-07-22",
    "id": "jp-boj-mpm-2027-05",
@@ -16813,7 +16813,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-07",
    "importance": 4,
@@ -16828,7 +16828,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-07-21",
    "importance": 2,
@@ -16843,7 +16843,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-21",
    "importance": 2,
@@ -16858,7 +16858,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-07",
    "importance": 5,
@@ -16921,7 +16921,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-07",
    "importance": 2,
@@ -16936,7 +16936,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-07",
    "importance": 3,
@@ -16951,7 +16951,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-23",
    "importance": 2,
@@ -16981,7 +16981,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-07",
    "importance": 3,
@@ -16996,7 +16996,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-07-27",
    "importance": 4,
@@ -17168,7 +17168,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-07",
    "importance": 2,
@@ -17183,7 +17183,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-07",
    "importance": 3,
@@ -17198,7 +17198,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-07-28",
    "importance": 2,
@@ -17213,7 +17213,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-07",
    "importance": 5,
@@ -17229,7 +17229,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-28",
    "importance": 2,
@@ -17319,7 +17319,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-07",
    "importance": 2,
@@ -17334,7 +17334,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-07",
    "importance": 5,
@@ -17366,7 +17366,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-07-29",
    "importance": 5,
@@ -17381,7 +17381,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-07-29",
    "importance": 5,
@@ -17412,7 +17412,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-07-30",
    "importance": 4,
@@ -17427,7 +17427,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-07",
    "importance": 4,
@@ -17442,7 +17442,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-07",
    "importance": 3,
@@ -17457,7 +17457,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-gdp-2027-07",
    "importance": 4,
@@ -17522,7 +17522,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdp-flash-2027-07",
    "importance": 4,
@@ -17537,7 +17537,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-08",
    "importance": 3,
@@ -17552,7 +17552,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-07",
    "importance": 4,
@@ -17598,7 +17598,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-07-30",
    "importance": 2,
@@ -17629,7 +17629,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-08",
    "importance": 2,
@@ -17710,7 +17710,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-08",
    "importance": 4,
@@ -17725,7 +17725,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-08",
    "importance": 2,
@@ -17829,7 +17829,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-08",
    "importance": 2,
@@ -17844,7 +17844,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08",
    "importance": 2,
@@ -17859,7 +17859,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-08",
    "importance": 2,
@@ -17905,7 +17905,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-08",
    "importance": 3,
@@ -17920,7 +17920,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-08",
    "importance": 4,
@@ -17935,7 +17935,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-08",
    "importance": 3,
@@ -17950,7 +17950,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-08",
    "importance": 3,
@@ -17995,7 +17995,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-06",
    "importance": 2,
@@ -18026,7 +18026,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-08",
    "importance": 3,
@@ -18041,7 +18041,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-08",
    "importance": 2,
@@ -18136,7 +18136,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-08-11",
    "importance": 2,
@@ -18151,7 +18151,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-11",
    "importance": 2,
@@ -18166,7 +18166,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-08",
    "importance": 2,
@@ -18197,7 +18197,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-08",
    "importance": 3,
@@ -18228,7 +18228,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-gdp-2027-08",
    "importance": 3,
@@ -18243,7 +18243,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdpemp-2027-08",
    "importance": 3,
@@ -18258,7 +18258,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-08",
    "importance": 2,
@@ -18303,7 +18303,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-13",
    "importance": 2,
@@ -18350,7 +18350,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-08",
    "importance": 2,
@@ -18365,7 +18365,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-08",
    "importance": 3,
@@ -18380,7 +18380,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-08",
    "importance": 4,
@@ -18395,7 +18395,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-08",
    "importance": 2,
@@ -18466,7 +18466,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-08",
    "importance": 3,
@@ -18481,7 +18481,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-08",
    "importance": 3,
@@ -18496,7 +18496,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-08",
    "importance": 3,
@@ -18511,7 +18511,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-08-18",
    "importance": 2,
@@ -18542,7 +18542,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-18",
    "importance": 2,
@@ -18646,7 +18646,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-08",
    "importance": 3,
@@ -18661,7 +18661,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-20",
    "importance": 2,
@@ -18691,7 +18691,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-08",
    "importance": 2,
@@ -18706,7 +18706,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-08",
    "importance": 3,
@@ -18786,7 +18786,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-08",
    "importance": 3,
@@ -18801,7 +18801,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-08-25",
    "importance": 5,
@@ -18816,7 +18816,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-08-25",
    "importance": 5,
@@ -18831,7 +18831,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-08-25",
    "importance": 2,
@@ -18846,7 +18846,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-25",
    "importance": 2,
@@ -18893,7 +18893,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-08",
    "importance": 2,
@@ -18923,7 +18923,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-08-27",
    "importance": 2,
@@ -18938,7 +18938,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-08",
    "importance": 2,
@@ -18953,7 +18953,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-08",
    "importance": 4,
@@ -18968,7 +18968,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-08",
    "importance": 3,
@@ -18999,7 +18999,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-08",
    "importance": 4,
@@ -19063,7 +19063,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-corporate-2027-09",
    "importance": 4,
@@ -19103,7 +19103,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-09",
    "importance": 4,
@@ -19118,7 +19118,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-09",
    "importance": 3,
@@ -19149,7 +19149,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-09",
    "importance": 2,
@@ -19180,7 +19180,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-09",
    "importance": 2,
@@ -19211,7 +19211,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09",
    "importance": 2,
@@ -19257,7 +19257,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-09",
    "importance": 2,
@@ -19272,7 +19272,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-09",
    "importance": 2,
@@ -19318,7 +19318,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-03",
    "importance": 2,
@@ -19333,7 +19333,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-09",
    "importance": 3,
@@ -19348,7 +19348,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-09",
    "importance": 4,
@@ -19363,7 +19363,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-09",
    "importance": 3,
@@ -19394,7 +19394,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-09",
    "importance": 3,
@@ -19409,7 +19409,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-09",
    "importance": 3,
@@ -19424,7 +19424,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-09",
    "importance": 4,
@@ -19454,7 +19454,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-08",
    "importance": 2,
@@ -19510,7 +19510,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-09",
    "importance": 5,
@@ -19557,7 +19557,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-09-09",
    "importance": 2,
@@ -19572,7 +19572,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-09",
    "importance": 2,
@@ -19617,7 +19617,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-09",
    "importance": 2,
@@ -19632,7 +19632,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-10",
    "importance": 2,
@@ -19679,7 +19679,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-09",
    "importance": 2,
@@ -19694,7 +19694,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-09",
    "importance": 3,
@@ -19771,7 +19771,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-09",
    "importance": 2,
@@ -19786,7 +19786,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-09",
    "importance": 3,
@@ -19801,7 +19801,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-09-15",
    "importance": 2,
@@ -19816,7 +19816,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-09",
    "importance": 5,
@@ -19832,7 +19832,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-15",
    "importance": 2,
@@ -19847,7 +19847,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-labourcost-2027-09",
    "importance": 2,
@@ -19862,7 +19862,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-09",
    "importance": 5,
@@ -19909,7 +19909,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-09",
    "importance": 4,
@@ -19924,7 +19924,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-09",
    "importance": 3,
@@ -19939,7 +19939,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-09",
    "importance": 2,
@@ -19970,7 +19970,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-09",
    "importance": 3,
@@ -19985,7 +19985,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-09",
    "importance": 3,
@@ -20015,7 +20015,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-17",
    "importance": 2,
@@ -20046,7 +20046,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-09-22",
    "id": "jp-boj-mpm-2027-06",
@@ -20063,7 +20063,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-09",
    "importance": 3,
@@ -20093,7 +20093,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-09-22",
    "importance": 2,
@@ -20108,7 +20108,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-22",
    "importance": 2,
@@ -20148,7 +20148,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CH",
    "id": "ch-snb-2027-09",
    "importance": 4,
@@ -20226,7 +20226,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-09",
    "importance": 3,
@@ -20256,7 +20256,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-24",
    "importance": 2,
@@ -20271,7 +20271,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-09",
    "importance": 2,
@@ -20286,7 +20286,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-09",
    "importance": 3,
@@ -20301,7 +20301,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-09-28",
    "importance": 4,
@@ -20363,7 +20363,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-09",
    "importance": 2,
@@ -20378,7 +20378,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-09-29",
    "importance": 2,
@@ -20393,7 +20393,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-09-29",
    "importance": 2,
@@ -20408,7 +20408,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-09",
    "importance": 4,
@@ -20423,7 +20423,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-09",
    "importance": 3,
@@ -20454,7 +20454,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-10",
    "importance": 3,
@@ -20469,7 +20469,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-09",
    "importance": 4,
@@ -20485,7 +20485,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-09",
    "importance": 2,
@@ -20516,7 +20516,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-09-30",
    "importance": 5,
@@ -20531,7 +20531,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-09-30",
    "importance": 5,
@@ -20546,7 +20546,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-10-01",
    "importance": 4,
@@ -20577,7 +20577,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-10",
    "importance": 4,
@@ -20592,7 +20592,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-10",
    "importance": 2,
@@ -20623,7 +20623,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10",
    "importance": 2,
@@ -20638,7 +20638,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-10",
    "importance": 2,
@@ -20653,7 +20653,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-10",
    "importance": 2,
@@ -20720,7 +20720,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-10",
    "importance": 3,
@@ -20751,7 +20751,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-10",
    "importance": 3,
@@ -20766,7 +20766,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-10",
    "importance": 2,
@@ -20797,7 +20797,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-06",
    "importance": 2,
@@ -20812,7 +20812,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-10",
    "importance": 3,
@@ -20843,7 +20843,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-10",
    "importance": 2,
@@ -20873,7 +20873,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-10",
    "importance": 4,
@@ -20888,7 +20888,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-10",
    "importance": 3,
@@ -20933,7 +20933,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-08",
    "importance": 2,
@@ -21111,7 +21111,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-10",
    "importance": 2,
@@ -21142,7 +21142,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-13",
    "importance": 2,
@@ -21157,7 +21157,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-10",
    "importance": 3,
@@ -21203,7 +21203,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-10-14",
    "importance": 2,
@@ -21218,7 +21218,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-10",
    "importance": 2,
@@ -21233,7 +21233,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-10",
    "importance": 2,
@@ -21248,7 +21248,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-10",
    "importance": 3,
@@ -21278,7 +21278,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-10",
    "importance": 4,
@@ -21293,7 +21293,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-10",
    "importance": 2,
@@ -21308,7 +21308,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-15",
    "importance": 2,
@@ -21371,7 +21371,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-10",
    "importance": 3,
@@ -21411,7 +21411,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-10",
    "importance": 3,
@@ -21441,7 +21441,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-10",
    "importance": 3,
@@ -21537,7 +21537,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-10-20",
    "importance": 2,
@@ -21552,7 +21552,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-20",
    "importance": 2,
@@ -21655,7 +21655,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-10",
    "importance": 2,
@@ -21670,7 +21670,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-10",
    "importance": 3,
@@ -21700,7 +21700,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-22",
    "importance": 2,
@@ -21812,7 +21812,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-10",
    "importance": 3,
@@ -21893,7 +21893,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-10",
    "importance": 2,
@@ -21908,7 +21908,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-10",
    "importance": 3,
@@ -21923,7 +21923,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-10",
    "importance": 4,
@@ -21938,7 +21938,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-10-27",
    "importance": 2,
@@ -21953,7 +21953,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-10",
    "importance": 5,
@@ -21969,7 +21969,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-27",
    "importance": 2,
@@ -21984,7 +21984,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-10-29",
    "id": "jp-boj-mpm-2027-07",
@@ -22076,7 +22076,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-10",
    "importance": 2,
@@ -22091,7 +22091,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-10",
    "importance": 5,
@@ -22123,7 +22123,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-10-28",
    "importance": 5,
@@ -22138,7 +22138,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-10-28",
    "importance": 5,
@@ -22169,7 +22169,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-10",
    "importance": 4,
@@ -22184,7 +22184,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-10",
    "importance": 3,
@@ -22199,7 +22199,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-gdp-2027-10",
    "importance": 4,
@@ -22264,7 +22264,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdp-flash-2027-10",
    "importance": 4,
@@ -22279,7 +22279,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-10",
    "importance": 4,
@@ -22310,7 +22310,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-10-29",
    "importance": 2,
@@ -22366,7 +22366,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-11",
    "importance": 2,
@@ -22478,7 +22478,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-11",
    "importance": 3,
@@ -22509,7 +22509,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-11",
    "importance": 2,
@@ -22540,7 +22540,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-11",
    "importance": 2,
@@ -22571,7 +22571,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11",
    "importance": 2,
@@ -22586,7 +22586,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-11-04",
    "importance": 4,
@@ -22601,7 +22601,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-11",
    "importance": 4,
@@ -22616,7 +22616,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-11",
    "importance": 5,
@@ -22663,7 +22663,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-11",
    "importance": 3,
@@ -22678,7 +22678,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-11",
    "importance": 3,
@@ -22738,7 +22738,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-05",
    "importance": 2,
@@ -22773,7 +22773,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-11",
    "importance": 3,
@@ -22788,7 +22788,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-11",
    "importance": 2,
@@ -22803,7 +22803,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-11",
    "importance": 2,
@@ -22818,7 +22818,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-11",
    "importance": 4,
@@ -22833,7 +22833,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-11-09",
    "importance": 4,
@@ -22864,7 +22864,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-11",
    "importance": 3,
@@ -22925,7 +22925,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-11-10",
    "importance": 2,
@@ -22940,7 +22940,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-10",
    "importance": 2,
@@ -22955,7 +22955,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-11",
    "importance": 2,
@@ -23002,7 +23002,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-11",
    "importance": 3,
@@ -23064,7 +23064,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-11",
    "importance": 2,
@@ -23079,7 +23079,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-gdpemp-2027-11",
    "importance": 3,
@@ -23094,7 +23094,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-11",
    "importance": 2,
@@ -23109,7 +23109,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-11",
    "importance": 3,
@@ -23124,7 +23124,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-15",
    "importance": 2,
@@ -23219,7 +23219,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-11",
    "importance": 4,
@@ -23234,7 +23234,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-11",
    "importance": 2,
@@ -23265,7 +23265,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-11",
    "importance": 3,
@@ -23280,7 +23280,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-11",
    "importance": 3,
@@ -23295,7 +23295,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-11",
    "importance": 3,
@@ -23310,7 +23310,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-11-17",
    "importance": 2,
@@ -23325,7 +23325,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-fomc-2027-11",
    "importance": 5,
@@ -23357,7 +23357,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-17",
    "importance": 2,
@@ -23445,7 +23445,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-retail-2027-11",
    "importance": 3,
@@ -23476,7 +23476,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-19",
    "importance": 2,
@@ -23553,7 +23553,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-11",
    "importance": 3,
@@ -23568,7 +23568,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-11-24",
    "importance": 5,
@@ -23583,7 +23583,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-11-24",
    "importance": 5,
@@ -23598,7 +23598,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-11",
    "importance": 3,
@@ -23613,7 +23613,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-11-24",
    "importance": 2,
@@ -23628,7 +23628,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-24",
    "importance": 2,
@@ -23643,7 +23643,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-11",
    "importance": 2,
@@ -23674,7 +23674,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-11",
    "importance": 2,
@@ -23689,7 +23689,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-esi-2027-11",
    "importance": 2,
@@ -23704,7 +23704,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-11-29",
    "importance": 2,
@@ -23719,7 +23719,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-11",
    "importance": 4,
@@ -23734,7 +23734,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-11",
    "importance": 3,
@@ -23765,7 +23765,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpi-2027-11",
    "importance": 4,
@@ -23813,7 +23813,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-corporate-2027-12",
    "importance": 4,
@@ -23853,7 +23853,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-flash-2027-12",
    "importance": 4,
@@ -23884,7 +23884,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-construction-2027-12",
    "importance": 2,
@@ -23931,7 +23931,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-12",
    "importance": 2,
@@ -23946,7 +23946,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12",
    "importance": 2,
@@ -23961,7 +23961,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-unemployment-2027-12",
    "importance": 3,
@@ -23992,7 +23992,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-factory-2027-12",
    "importance": 2,
@@ -24007,7 +24007,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ppi-2027-12",
    "importance": 2,
@@ -24068,7 +24068,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-03",
    "importance": 2,
@@ -24083,7 +24083,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-retail-2027-12",
    "importance": 3,
@@ -24098,7 +24098,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wages-2027-12",
    "importance": 4,
@@ -24113,7 +24113,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-orders-2027-12",
    "importance": 3,
@@ -24143,7 +24143,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-trade-2027-12",
    "importance": 3,
@@ -24230,7 +24230,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-ip-2027-12",
    "importance": 3,
@@ -24245,7 +24245,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CA",
    "id": "ca-boc-2027-12",
    "importance": 4,
@@ -24260,7 +24260,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-wholesale-2027-12",
    "importance": 2,
@@ -24275,7 +24275,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-12-08",
    "importance": 2,
@@ -24306,7 +24306,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-08",
    "importance": 2,
@@ -24393,7 +24393,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T04:21:15Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "DE",
    "id": "de-cpifinal-2027-12",
    "importance": 2,
@@ -24423,7 +24423,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-10",
    "importance": 2,
@@ -24526,7 +24526,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ipfinal-2027-12",
    "importance": 2,
@@ -24572,7 +24572,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ip-2027-12",
    "importance": 3,
@@ -24587,7 +24587,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-empire-2027-12",
    "importance": 3,
@@ -24617,7 +24617,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-retail-2027-12",
    "importance": 4,
@@ -24632,7 +24632,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-businv-2027-12",
    "importance": 2,
@@ -24647,7 +24647,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-12-15",
    "importance": 2,
@@ -24662,7 +24662,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-15",
    "importance": 2,
@@ -24677,7 +24677,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "endsAt": "2027-12-17",
    "id": "jp-boj-mpm-2027-08",
@@ -24694,7 +24694,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "CH",
    "id": "ch-snb-2027-12",
    "importance": 4,
@@ -24709,7 +24709,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-trade-2027-12",
    "importance": 2,
@@ -24724,7 +24724,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "GB",
    "id": "gb-boe-2027-12",
    "importance": 5,
@@ -24739,7 +24739,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-ecb-2027-12",
    "importance": 5,
@@ -24771,7 +24771,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-housing-2027-12",
    "importance": 3,
@@ -24817,7 +24817,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-ip-2027-12",
    "importance": 3,
@@ -24848,7 +24848,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-hicp-final-2027-12",
    "importance": 3,
@@ -24863,7 +24863,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "EU",
    "id": "eu-labourcost-2027-12",
    "importance": 2,
@@ -24893,7 +24893,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-17",
    "importance": 2,
@@ -24954,7 +24954,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-minutes-2027-12-22",
    "importance": 4,
@@ -24969,7 +24969,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-durable-2027-12",
    "importance": 3,
@@ -24984,7 +24984,7 @@
   },
   {
    "category": "gdp",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-gdp-2027-12-22",
    "importance": 5,
@@ -24999,7 +24999,7 @@
   },
   {
    "category": "inflation",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-pce-2027-12-22",
    "importance": 5,
@@ -25014,7 +25014,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-newhome-2027-12",
    "importance": 3,
@@ -25029,7 +25029,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-12-22",
    "importance": 2,
@@ -25044,7 +25044,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-22",
    "importance": 2,
@@ -25059,7 +25059,7 @@
   },
   {
    "category": "employment",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-wagesfinal-2027-12",
    "importance": 2,
@@ -25106,7 +25106,7 @@
   },
   {
    "category": "central_bank",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-boj-opinions-2027-12-27",
    "importance": 4,
@@ -25121,7 +25121,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-advance-2027-12",
    "importance": 2,
@@ -25136,7 +25136,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-27",
    "importance": 2,
@@ -25151,7 +25151,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-ip-2027-12",
    "importance": 4,
@@ -25166,7 +25166,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "JP",
    "id": "jp-retail-2027-12",
    "importance": 3,
@@ -25213,7 +25213,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-oil-2027-12-29",
    "importance": 2,
@@ -25228,7 +25228,7 @@
   },
   {
    "category": "activity",
-   "checkedAt": "2026-12-29T10:42:25Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "country": "US",
    "id": "us-cot-2027-12-29",
    "importance": 2,
@@ -25290,10 +25290,10 @@
    "title": "中国公式PMI（製造業・非製造業）"
   }
  ],
- "generatedAt": "2026-12-29T12:22:27Z",
+ "generatedAt": "2026-12-29T12:28:51Z",
  "indicators": [
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "雇用者数（前月差）",
@@ -25400,7 +25400,7 @@
    "why": "カナダドルの相場と、カナダ銀行の金融政策にかかわります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "HICP 前年同月比",
@@ -25470,7 +25470,7 @@
    "why": "ユーロ圏全体の速報の直前に出て、その目安になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "HICP 前年同月比",
@@ -25540,7 +25540,7 @@
    "why": "品目ごとの内訳がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "実質GDP 前期比",
@@ -25613,7 +25613,7 @@
    "why": "ユーロ圏でいちばん大きい経済の動きがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "政策金利（預金ファシリティ）",
@@ -25680,7 +25680,7 @@
    "why": "ユーロの相場と、欧州の金利の土台になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "景況感指数",
@@ -25749,7 +25749,7 @@
    "why": "GDPより早く、景気の方向がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "実質GDP 前期比",
@@ -25822,7 +25822,7 @@
    "why": "ユーロ圏の景気の全体像がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "実質GDP 前期比",
@@ -25894,7 +25894,7 @@
    "why": "速報の後に集まった国の分が加わります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "HICP 前年同月比",
@@ -26007,7 +26007,7 @@
    "why": "品目ごとの内訳がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "HICP 前年同月比",
@@ -26120,7 +26120,7 @@
    "why": "ECBの物価目標2%は、この指数の前年比で定められています。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "鉱工業生産 前月比",
@@ -26189,7 +26189,7 @@
    "why": "ドイツを中心とする製造業の景気がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "労働コスト 前年同期比",
@@ -26233,7 +26233,7 @@
    "why": "ECBが、賃金から物価への影響を見る材料になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "生産者物価 前月比",
@@ -26344,7 +26344,7 @@
    "why": "消費者物価に先立って動くことがあります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "小売売上高 前月比",
@@ -26411,7 +26411,7 @@
    "why": "個人消費の動きがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "財の貿易収支",
@@ -26480,7 +26480,7 @@
    "why": "ユーロの需給と、海外の景気の影響がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "失業率",
@@ -26548,7 +26548,7 @@
    "why": "ECBが賃金や物価の先行きを考える材料になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "政策金利（バンクレート）",
@@ -26616,7 +26616,7 @@
    "why": "ポンドの相場と、英国の金利の土台になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "CPI 前年同月比",
@@ -26733,7 +26733,7 @@
    "why": "イングランド銀行の物価目標2%は、この指数の前年比で定められています。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "月次GDP 前月比",
@@ -26808,7 +26808,7 @@
    "why": "四半期のGDPより早く、景気の動きがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "失業率（3か月平均）",
@@ -26926,7 +26926,7 @@
    "why": "賃金の伸びは、イングランド銀行が物価の先行きを見る材料になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "財政収支",
@@ -26984,7 +26984,7 @@
    "why": "国債の発行額や、財政政策の余地にかかわります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "小売売上高 前月比",
@@ -27101,7 +27101,7 @@
    "why": "「主な意見」より詳しく、議論の流れがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "政策金利（翌日物の誘導目標）",
@@ -27158,7 +27158,7 @@
    "why": "次の政策変更に向けた議論の方向がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "経常収支",
@@ -27264,7 +27264,7 @@
    "why": "円の需給の大きな流れがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "国内企業物価 前年同月比",
@@ -27365,7 +27365,7 @@
    "why": "原材料や円相場の変化が、消費者物価に及ぶ前の段階を示します。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "一致指数",
@@ -27475,7 +27475,7 @@
    "why": "設備投資の結果は、GDPの2次速報に反映されます。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "総合 前年同月比",
@@ -27638,7 +27638,7 @@
    "why": "日本銀行の物価目標2%は、この指数の前年比で定められています。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "実質GDP 前期比",
@@ -27717,7 +27717,7 @@
    "why": "景気の全体像を表す、いちばん範囲の広い統計です。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "実質消費支出 前年同月比",
@@ -27822,7 +27822,7 @@
    "why": "GDPの約半分を占める個人消費の動きを示します。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "生産 前月比",
@@ -27938,7 +27938,7 @@
    "why": "景気の波に敏感で、景気動向指数の計算にも使われます。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "生産 前月比",
@@ -28054,7 +28054,7 @@
    "why": "速報からの改定の幅がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "有効求人倍率",
@@ -28114,7 +28114,7 @@
    "why": "人手不足の度合いがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "船舶・電力を除く民需 前月比",
@@ -28219,7 +28219,7 @@
    "why": "「船舶・電力を除く民需」は、企業の設備投資の先行指標として使われます。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "M2 前年同月比",
@@ -28276,7 +28276,7 @@
    "why": "金融政策がお金の量に与える影響を見る材料です。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "小売業販売額 前年同月比",
@@ -28360,7 +28360,7 @@
    "why": "対象の企業が多く回答率も高いため、日本の景気を見る代表的な調査です。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "生鮮食品を除く 前年同月比",
@@ -28522,7 +28522,7 @@
    "why": "全国の指数より約3週間早く、全国の動きの目安になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "貿易収支",
@@ -28627,7 +28627,7 @@
    "why": "円の需給や、海外の景気の影響がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "完全失業率",
@@ -28687,7 +28687,7 @@
    "why": "雇用の状況を示す基本の統計です。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "名目賃金 前年同月比",
@@ -28802,7 +28802,7 @@
    "why": "賃金と物価がともに上がっているかは、日本銀行が政策を決めるときの重要な材料です。"
   },
   {
-   "checkedAt": "2026-12-29T12:21:55Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "名目賃金 前年同月比",
@@ -28923,7 +28923,7 @@
    "why": "政府の雇用統計の直前に発表されます。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "財の貿易収支",
@@ -29086,7 +29086,7 @@
    "why": "FOMCの約2週間前に公表され、会合の材料になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "企業在庫 前月比",
@@ -29166,7 +29166,7 @@
    "why": "個人消費の先行きを考える材料になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "建設支出 前月比",
@@ -29241,7 +29241,7 @@
    "why": "円や金などの持ち高が片方に大きく偏ると、それを解消する売買で相場が急に動くことがあります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "前年同月比",
@@ -29448,7 +29448,7 @@
    "why": "物価の勢いを早くつかめる統計で、金融政策の見通しに影響します。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "消費者信用残高 前月比年率",
@@ -29517,7 +29517,7 @@
    "why": "個人消費の勢いと、家計の借り入れへの頼り方がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "耐久財受注 前月比",
@@ -29586,7 +29586,7 @@
    "why": "企業の設備投資の先行きを示します。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "前期比",
@@ -29658,7 +29658,7 @@
    "why": "働く人の構成の変化に左右されにくく、賃金の基調を見る統計としてFRBも重視します。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "非農業部門の雇用者数（前月差）",
@@ -29865,7 +29865,7 @@
    "why": "FRBが目標とする「雇用の最大化」を直接測る統計で、毎月の指標の中でも特に注目されます。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "製造業新規受注 前月比",
@@ -29934,7 +29934,7 @@
    "why": "製造業の生産の先行きを示します。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "政策金利（誘導目標の上限）",
@@ -30000,7 +30000,7 @@
    "why": "決定の背景や、参加者の意見の分かれ方がわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "実質GDP 前期比年率",
@@ -30040,7 +30040,7 @@
    "why": "景気の全体像を表す、いちばん範囲の広い統計です。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "住宅着工件数（年率）",
@@ -30153,7 +30153,7 @@
    "why": "金利の動きが早く表れる分野で、景気の先行きの目安になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "輸入物価 前月比",
@@ -30310,7 +30310,7 @@
    "why": "為替や資源価格の変化が、国内の物価に及ぶ前の段階を示します。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "鉱工業生産 前月比",
@@ -30479,7 +30479,7 @@
    "why": "米国経済の多くを占めるサービス業の動きがわかります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "求人件数",
@@ -30548,7 +30548,7 @@
    "why": "人手不足の度合いがわかり、賃金の先行きを考える材料になります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "新築住宅の販売件数（年率）",
@@ -30661,7 +30661,7 @@
    "why": "契約の時点で数えるため、中古住宅より早く動きが表れます。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "PCE価格指数 前年同月比",
@@ -30714,7 +30714,7 @@
    "why": "FRBの物価目標2%は、このPCE価格指数の前年比で定められています。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "前年同月比",
@@ -30832,7 +30832,7 @@
    "why": "仕入れ段階の価格の変化がわかります。一部の項目はPCE価格指数の計算に使われます。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "労働生産性 前期比年率",
@@ -30909,7 +30909,7 @@
    "why": "賃金が上がっても生産性が伸びれば、物価への圧力は小さくなります。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "小売売上高 前月比",
@@ -30978,7 +30978,7 @@
    "why": "米国経済の約7割を占める個人消費の動きを、早い時期に示します。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "貿易収支（財・サービス）",
@@ -31053,7 +31053,7 @@
    "why": "消費者が予想する物価上昇率が、金融政策との関係で注目されます。"
   },
   {
-   "checkedAt": "2026-12-29T12:20:45Z",
+   "checkedAt": "2026-12-29T12:28:51Z",
    "measures": [
     {
      "name": "卸売在庫 前月比",
