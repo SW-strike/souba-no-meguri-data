@@ -69,6 +69,67 @@ class Results(unittest.TestCase):
         new['us-cpi-']['checkedAt'] = '2027-01-13T13:00:00Z'
         self.assertEqual(U.due_results(tables, new, at(13, 14)), ['us-cpi-'], '数値があっても、発表後に読んでいなければ読む')
 
+    def test_census_rss(self):
+        item = lambda key, body: f'<item><title>x</title><description><![CDATA[{body}]]></description><guid isPermaLink="false">{key}</guid></item>'
+        raw = U.parse_census_rss(
+            item('housing_starts', "starts in November 2026 were at a seasonally adjusted annual rate of 1,191,000. This is 7.1 percent (+/- 12.6%)* below "
+                 'the revised October 2026 estimate of 1,282,000.<p><br>November 2026: -7.1* % Change<br>October 2026 (r): +7.1* % Change<br></p>')
+            + item('intl_trade', 'The deficit increased to $120.3 billion in January from $104.5 billion in December (revised), as x.'
+                   '<p><br>January 2027: 15.0° % Change<br>December 2026 (r): -0.8° % Change</p>')
+            + item('rental', '3rd Qtr 2026: +0.5 Percentage Points'))
+        show = lambda key: {k: str(v) for k, v in raw[key].items()}
+        self.assertEqual(show(('housing_starts', 'pct')), {'2026-11': '-7.1', '2026-10': '7.1'})
+        self.assertEqual(show(('housing_starts', 'level')), {'2026-11': '1191000', '2026-10': '1282000'})
+        self.assertEqual(show(('intl_trade', 'level')), {'2027-01': '-120.3', '2026-12': '-104.5'}, '赤字はマイナス、年は一覧から')
+        self.assertEqual(len(raw), 4)
+
+    def test_fed_tables(self):
+        months = '|'.join(m + '|[r]' for m in ('Sept.', 'Oct.', 'Nov.', 'Dec.', 'Jan.', 'Feb.'))
+        text = (f"|Percent change|2026|2027|Feb.|'26 to|Feb.|'27|{months}|{months}|Total index|102.0|102.3|102.2|102.8|102.4|102.3|.2|.3|.0|.6|-.4|-.1|1.8"
+                '|Previous estimates|1|x|Total industry|79.4|85.2|78.7|85.1|66.4|76.4|77.0|77.1|77.0|77.3|76.9|76.7|1.4|Previous estimates|')
+        raw = U.parse_g17_results(text)
+        self.assertEqual((sorted(raw['ip'])[0], str(raw['ip']['2027-02']), str(raw['ip']['2027-01']), str(raw['use']['2027-02']), str(raw['yoy']['2027-02'])),
+                         ('2026-09', '-0.1', '-0.4', '76.7', '1.8'))
+        with self.assertRaises(U.SourceError):
+            U.parse_g17_results('|Total index|1|')
+        text = 'Release Date|*|: December 7, 2026|October 2026|In October|Total percent change|(annual rate)|2|5.7|6.0|1.4|Revolving|'
+        self.assertEqual({k: str(v) for k, v in U.parse_g19(text)['credit'].items()}, {'2026-10': '1.4'})
+
+    def test_series_apis(self):
+        euro = {'id': ['geo', 'time'], 'size': [1, 2], 'value': {'0': 2.5, '1': -0.1}, 'dimension': {'time': {'category': {'index': {'2026-10': 0, '2026-11': 1, '2026-12': 2}}}}}
+        self.assertEqual({k: str(v) for k, v in U.parse_euro_series(json.dumps(euro)).items()}, {'2026-10': '2.5', '2026-11': '-0.1'})
+        with self.assertRaises(U.SourceError):
+            U.parse_euro_series(json.dumps(euro | {'size': [2, 2]}))
+        self.assertEqual({k: str(v) for k, v in U.parse_ons_series('{"months": [{"date": "2026 NOV", "value": "3.6"}, {"date": "2026 DEC", "value": ""}]}').items()},
+                         {'2026-11': '3.6'})
+        self.assertEqual(U.month_series({'2026-12': U.number('4.7')}, 'ahead', 1), {'2027-01': '4.7'})
+        raw = U.parse_customs('2026/11,300 ,500 \n2026/12,0 ,0 \n')
+        self.assertEqual((raw['balance'], raw['export']), ({'2026-11': -200}, {'2026-11': 300}))
+
+    def test_policy_rates(self):
+        for text, rate in (('the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in', '4.25'),
+                           ('the target range for the federal funds rate at 3‑1/2 to 3‑3/4 percent. In', '3.75'),
+                           ('preferred to lower the target range for the federal funds rate by 1/4 percentage point at this meeting. '
+                            'x target range for the federal funds rate at 0 to 1/4 percent.', '0.25')):
+            self.assertEqual(U.parse_fed_target(text), U.number(rate))
+        self.assertEqual(U.parse_ecb_rate('the interest rates on the deposit facility, the main refinancing operations and the marginal lending facility '
+                                          'will remain unchanged at 2.50%, 2.65% and 2.90% respectively'), U.number('2.50'))
+        self.assertEqual(U.parse_bank_rate('|Rate|05 Nov 26|4.00|18 Dec 25|3.75|')[DAY(2025, 12, 18)], U.number('3.75'))
+        self.assertEqual(U.parse_boj_target('無担保コールレート（O/N物）：1.5％程度で推移'), U.number('1.5'))
+        for parse in (U.parse_fed_target, U.parse_ecb_rate, U.parse_boj_target):
+            self.assertRaises(U.SourceError, parse, 'x')
+        # 日銀は、決定が載るまで待ち、今の値を過去の会合に入れない。
+        make = lambda i, a, b: dict.fromkeys(U.BASE, '') | dict(id=i, date=a, endDate=b, timeZone='Asia/Tokyo', status='confirmed')
+        tables = {'jp': [make('jp-boj-mpm-2026-10', '2026-10-29', '2026-10-30'), make('jp-boj-mpm-2026-12', '2026-12-17', '2026-12-18')]}
+        real, U.fetch = U.fetch, lambda *a, **k: '無担保コールレート（O/N物）：1.5％程度'
+        try:
+            at = lambda day: D.datetime(2026, 12, day, 0, tzinfo=D.timezone.utc)
+            self.assertEqual(U.read_rates('jp-boj-mpm-', tables, {}, at(24)), {'2026-12': U.number('1.5')})
+            self.assertEqual(U.read_rates('jp-boj-mpm-', tables, {}, at(20)), {}, '決定の直後は読まない')
+        finally:
+            U.fetch = real
+        self.assertFalse(U.meets(make('us-fomc-minutes-2026-12', '', ''), 'us-fomc-'))
+
     def test_merge_keeps_old(self):
         stored = {'jp-unemployment-': {'measures': [{'name': '完全失業率', 'unit': '%', 'signed': False, 'values': {'2026-10': '2.4'}}], 'checkedAt': 'a'}}
         U.merge_results(stored, {'dash': {}}, ['jp-unemployment-'], 'b')

@@ -1060,7 +1060,7 @@ def list_checks(tables):
 # ---------------------------------------------------------------- 発表結果
 
 BLS_API = 'https://api.bls.gov/publicAPI/v1/timeseries/data/'
-DASHBOARD = 'https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=JP&RegionalRank=2'
+DASHBOARD = 'https://dashboard.e-stat.go.jp/api/1.0/Json/getData?Lang=JP'
 BEA_PAGES = {'gdp': 'https://www.bea.gov/data/gdp/gross-domestic-product',
              'pce': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index',
              'core': 'https://www.bea.gov/data/personal-consumption-expenditures-price-index-excluding-food-and-energy'}
@@ -1082,7 +1082,9 @@ def month_series(raw, how, digits, scale='1'):
     out, places = {}, decimal.Decimal(1).scaleb(-digits)
     for period, value in raw.items():
         back = {'yoy': 4 if 'Q' in period else 12, 'mom': 1, 'diff': 1}.get(how)
-        if back is None:
+        if how == 'ahead':   # 3か月平均の真ん中の月を、最後の月に直す
+            period, result = shift(period, -1), value
+        elif back is None:
             result = value
         else:
             base = raw.get(shift(period, back))
@@ -1125,10 +1127,11 @@ def parse_dashboard(text):
     for item in data.get('STATISTICAL_DATA', {}).get('DATA_INF', {}).get('DATA_OBJ', []):
         v = item['VALUE']
         value, when = number(v.get('$')), v['@time']
-        if value is None or v['@cycle'] not in '12' or v['@regionCode'] != '00000':
+        if value is None or v['@cycle'] not in '12' or v['@regionCode'] not in ('00000', '13100'):
             continue
+        area = '' if v['@regionCode'] == '00000' else '@' + v['@regionCode']
         period = f'{when[:4]}-Q{when[4]}' if v['@cycle'] == '2' else f'{when[:4]}-{when[4:6]}'
-        out.setdefault((v['@indicator'] + ('q' if v['@cycle'] == '2' else ''), v['@isSeasonal']), {})[period] = value
+        out.setdefault((v['@indicator'] + ('q' if v['@cycle'] == '2' else '') + area, v['@isSeasonal']), {})[period] = value
     return out
 
 
@@ -1147,9 +1150,193 @@ def parse_bea_prices(text):
     return {f'{y}-{MONTHS[m]:02d}': decimal.Decimal(v) for m, y, v in rows}
 
 
+CENSUS_RSS = 'https://www.census.gov/economic-indicators/indicator.xml'
+G17 = 'https://www.federalreserve.gov/releases/g17/current/default.htm'
+G19 = 'https://www.federalreserve.gov/releases/g19/current/default.htm'
+EURO_API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/'
+ONS_SERIES = 'https://www.ons.gov.uk/'
+STATCAN_API = 'https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods'
+CUSTOMS = 'https://www.customs.go.jp/toukei/suii/html/data/d41ma.csv'
+FED_STATEMENT = 'https://www.federalreserve.gov/newsevents/pressreleases/monetary{:%Y%m%d}a.htm'
+ECB_LIST = 'https://www.ecb.europa.eu/press/govcdec/mopo/{}/html/index_include.en.html'
+BANK_RATE = 'https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp'
+BOJ_TOP = 'https://www.boj.or.jp/'
+
+
+def month_of(name, year):
+    return f'{int(year)}-{MONTHS[name]:02d}'
+
+
+def parse_census_rss(text):
+    """国勢調査局の指標の RSS。{(種類, 'pct' か 'level'): {期間: 値}}。前月比は末尾の一覧、件数と収支は本文から読む。"""
+    out = {}
+    name = '(' + '|'.join(MONTHS) + ')'
+    for item in re.findall(r'(?s)<item>(.*?)</item>', text):
+        key = re.search(r'<guid[^>]*>([^<]+)</guid>', item)
+        body = re.search(r'(?s)<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>', item)
+        if not key or not body:
+            continue
+        lines = re.sub(r'\s+', ' ', plain(html.unescape(body[1])))
+        listed = re.findall(name + r' (20\d\d)(?: \(r\))?: ([+-]?\d+\.\d)[*°]* % Change', lines)
+        if not listed:
+            continue
+        out[key[1], 'pct'] = {month_of(m, y): decimal.Decimal(v) for m, y, v in listed}
+        years = {m: y for m, y, _ in listed}
+        level = {}
+        # 「annual rate of 1,191,000」「revised October 2026 estimate of 1,282,000」
+        for m, y, v in re.findall(r'in ' + name + r' (20\d\d) were at a seasonally adjusted annual rate of ([\d,]{5,})', lines)[:1] \
+                + re.findall(r'revised ' + name + r' (20\d\d) (?:estimate|rate) of ([\d,]{5,})', lines)[:1]:
+            level[month_of(m, y)] = number(v)
+        # 「deficit ... to $120.3 billion in October from $104.5 billion in September」
+        if 'deficit' in lines:
+            for v, m in re.findall(r'\$([\d,.]+) billion in ' + name, lines)[:2]:
+                if m in years:
+                    level[month_of(m, years[m])] = -number(v)
+        if level:
+            out[key[1], 'level'] = level
+    return out
+
+
+def parse_g17_results(text):
+    """要約表の「Total index」（前月比と前年同月比）と「Total industry」（設備稼働率）。"""
+    head = re.search(r"to\|[A-Z][a-z]+\.?\|'(\d\d)\|(.{40,400}?)\|Total index\|([^A-Z]+)\|Previous", text)
+    rate = re.search(r'\|Total industry\|([^A-Z]+)\|Previous', text)
+    if not head or not rate:
+        raise SourceError('G.17 の表の形が変わっています')
+    short = {m[:3]: n for m, n in MONTHS.items()}
+    months = [short[m[:3]] for m in re.findall(r'\b([A-Z][a-z]{2,8})\b', head[2]) if m[:3] in short]
+    values, use = [[number(x) for x in row.split('|')] for row in (head[3], rate[1])]
+    if len(months) != 12 or months[:6] != months[6:] or len(values) != 13 or len(use) != 13:
+        raise SourceError('G.17 の表の形が変わっています')
+    last = f'20{head[1]}-{months[-1]:02d}'
+    periods = [shift(last, 5 - i) for i in range(6)]
+    return {'ip': dict(zip(periods, values[6:12])), 'yoy': {last: values[12]}, 'use': dict(zip(periods, use[6:12]))}
+
+
+def parse_g19(text):
+    """消費者信用残高の、前月比年率（表のいちばん右の月）。"""
+    when = re.search(r'Release Date\|[^A-Z]*[A-Z][a-z]+ \d+, 20\d\d\|(' + '|'.join(MONTHS) + r') (20\d\d)\|', text)
+    row = re.search(r'Total percent change\|\(annual rate\)\|2\|([^A-Z]+)\|Revolving', text)
+    if not when or not row:
+        raise SourceError('G.19 の表の形が変わっています')
+    return {'credit': {month_of(when[1], when[2]): number(row[1].split('|')[-1])}}
+
+
+def parse_euro_series(text):
+    """Eurostat の API。1 系列だけを頼んでいるので、時間のほかに広がりがあれば読み違いとみなす。"""
+    data = json.loads(text)
+    if [n for k, n in zip(data['id'], data['size']) if k != 'time' and n != 1]:
+        raise SourceError('Eurostat: 系列が1つに決まらない')
+    times = data['dimension']['time']['category']['index']
+    return {t: number(data['value'][str(i)]) for t, i in times.items() if str(i) in data['value']}
+
+
+def parse_ons_series(text):
+    short = {m[:3].upper(): n for m, n in MONTHS.items()}
+    rows = (x['date'].split() + [number(x['value'])] for x in json.loads(text)['months'])
+    return {f'{y}-{short[m[:3].upper()]:02d}': v for y, m, v in rows if v is not None}
+
+
+def parse_statcan_series(text):
+    return {x['object']['vectorId']: {p['refPer'][:7]: number(p['value']) for p in x['object']['vectorDataPoint'] if p['value'] is not None}
+            for x in json.loads(text) if x['status'] == 'SUCCESS'}
+
+
+def parse_customs(text):
+    """輸出入の総額（千円）。まだ出ていない月は 0 で入っている。"""
+    rows = {f'{y}-{m}': (number(a), number(b)) for y, m, a, b in re.findall(r'(20\d\d)/(\d\d),(\d+) *,(\d+)', text) if int(a) and int(b)}
+    return {'balance': {k: a - b for k, (a, b) in rows.items()}, 'export': {k: a for k, (a, _) in rows.items()}}
+
+
+def parse_fed_target(text):
+    """声明の「target range for the federal funds rate ... to 4 to 4-1/4 percent」の上限。"""
+    text = re.sub('[\u2010-\u2015\u2212]', '-', text)
+    size = r'(\d+(?:-\d/\d)?|\d/\d)'
+    found = re.search(r'target range for the federal funds rate (?:at|(?:by [^.]{3,40} )?to) ' + size + ' to ' + size + r' percent(?!age)', text)
+    if not found:
+        raise SourceError('FOMC の声明から金利を読めない')
+    whole, _, part = found[2].partition('-')
+    if '/' in whole:
+        whole, part = '0', whole
+    top, _, bottom = part.partition('/')
+    return decimal.Decimal(whole) + (decimal.Decimal(top) / decimal.Decimal(bottom) if part else 0)
+
+
+def parse_ecb_rate(text):
+    found = re.search(r'interest rates? on the deposit facility[^%]{0,200}?(?:to|at) (-?\d+\.\d\d)%', text)
+    if not found:
+        raise SourceError('ECB の発表から金利を読めない')
+    return decimal.Decimal(found[1])
+
+
+def parse_bank_rate(text):
+    """変更のあった日と金利。"""
+    short = {m[:3]: n for m, n in MONTHS.items()}
+    return {D.date(2000 + int(y), short[m], int(d)): decimal.Decimal(v) for d, m, y, v in
+            re.findall(r'\|(\d\d) ([A-Z][a-z]{2}) ([0-4]\d)\|(\d+\.\d+)(?=\|)', text)}
+
+
+def parse_boj_target(text):
+    found = re.search(r'無担保コールレート（O/N物）：([\d.]+)％程度', text)
+    if not found:
+        raise SourceError('日銀のページから誘導目標を読めない')
+    return decimal.Decimal(found[1])
+
+
+# 決定がページに載るまで待つ日数。日銀は、新しい誘導目標が次の営業日から始まる。
+SETTLE = {'gb-boe-': 1, 'jp-boj-mpm-': 4}
+
+
+def ends_at(row):
+    """その発表や会合が終わる時刻。"""
+    return released_at(row | {'date': row['endDate']}) if row.get('endDate') else released_at(row)
+
+
+def meets(row, prefix):
+    """us-fomc-minutes- のような、頭が同じ別の発表を除く。"""
+    return row['id'].startswith(prefix) and row['id'][len(prefix)].isdigit() and row['status'] != 'cancelled'
+
+
+def read_rates(prefix, tables, stored, now=None):
+    """会合の月ごとの政策金利。変更がなかった会合にも値を入れる。すでに値のある会合は読み直さない。"""
+    now = now or NOW
+    have = next((m['values'] for m in stored.get(prefix, {}).get('measures', [])), {})
+    done = sorted((ends_at(r), r['date'][:7]) for r in tables[prefix[:2]] if meets(r, prefix)
+                  and ends_at(r) + D.timedelta(days=SETTLE.get(prefix, 0)) <= now)
+    missing = [(at.date(), month) for at, month in done if month not in have][-10:]
+    out = {k: decimal.Decimal(v) for k, v in have.items()}
+    if prefix == 'jp-boj-mpm-':
+        # 今の値しか載らないので、直近の会合だけに入れる。次の会合が済んだ直後は、どちらの値か決められないので読まない。
+        unsettled = any(meets(r, prefix) and ends_at(r) - D.timedelta(days=1) <= now < ends_at(r) + D.timedelta(days=SETTLE[prefix])
+                        for r in tables['jp'])
+        missing = [] if unsettled else [x for x in missing if x[1] == done[-1][1]]
+    if not missing:
+        return out
+    if prefix == 'us-fomc-':
+        for day, month in missing:
+            out[month] = parse_fed_target(squash(fetch(FED_STATEMENT.format(day))).replace('|', ' '))
+    elif prefix == 'eu-ecb-':
+        links = {}
+        for year in sorted({day.year for day, _ in missing}):
+            for path, day in re.findall(r'href="(/press/pr/date/[^"]*/ecb\.mp(\d{6})~[^"]*\.en\.html)"', fetch(ECB_LIST.format(year))):
+                links[day] = 'https://www.ecb.europa.eu' + path
+        for day, month in missing:
+            if f'{day:%y%m%d}' in links:
+                out[month] = parse_ecb_rate(squash(fetch(links[f'{day:%y%m%d}'])).replace('|', ' '))
+    elif prefix == 'gb-boe-':
+        changes = parse_bank_rate(squash(fetch(BANK_RATE)))
+        for day, month in missing:
+            out[month] = changes[max(d for d in changes if d <= day)]
+    elif prefix == 'jp-boj-mpm-':
+        out[missing[-1][1]] = parse_boj_target(squash(fetch(BOJ_TOP)))
+    return out
+
+
 # 指標: (id の頭, 出典の種類, 戻る日数, [(名前, 単位, 小数, 符号を付けるか, 系列, 計算, 倍率)])
 # 発表日から「戻る日数」だけ戻った日を含む月（四半期の指標は四半期）の結果とみなす。月で数えると、月末と月初の間で発表がずれたときに誤る。
 SA, NSA = '2', '1'
+# Eurostat の「ユーロ圏」。加盟国が増えて番号が変わると、確認の一覧で知らせが出る。
+EA = 'EA21'
 RESULTS = [
     ('us-cpi-', 'bls', 25, [('前年同月比', PCT, 1, 1, 'CUUR0000SA0', 'yoy', '1'), ('前月比', PCT, 1, 1, 'CUSR0000SA0', 'mom', '1'),
                            ('コア 前年同月比', PCT, 1, 1, 'CUUR0000SA0L1E', 'yoy', '1'), ('コア 前月比', PCT, 1, 1, 'CUSR0000SA0L1E', 'mom', '1')]),
@@ -1184,10 +1371,82 @@ RESULTS = [
                              ('国内企業物価 前月比', PCT, 1, 1, ('0703040400000040010', NSA), '', '1')]),
     ('jp-gdp-', 'dash', 60, [('実質GDP 前期比', PCT, 1, 1, ('0705020501000040000q', SA), '', '1'),
                             ('実質GDP 前期比年率', PCT, 1, 1, ('0705020501000060000q', SA), '', '1')]),
+    # 米国勢調査局と FRB
+    ('us-retail-', 'census', 25, [('小売売上高 前月比', PCT, 1, 1, ('retail_sales', 'pct'), '', '1')]),
+    ('us-housing-', 'census', 25, [('住宅着工件数（年率）', '万戸', 1, 0, ('housing_starts', 'level'), '', '0.0001'),
+                                  ('着工件数 前月比', PCT, 1, 1, ('housing_starts', 'pct'), '', '1')]),
+    ('us-newhome-', 'census', 35, [('新築住宅の販売件数（年率）', '万戸', 1, 0, ('home_sales', 'level'), '', '0.0001'),
+                                  ('販売件数 前月比', PCT, 1, 1, ('home_sales', 'pct'), '', '1')]),
+    ('us-durable-', 'census', 35, [('耐久財受注 前月比', PCT, 1, 1, ('durable_goods', 'pct'), '', '1')]),
+    ('us-factory-', 'census', 45, [('製造業新規受注 前月比', PCT, 1, 1, ('mfg_orders', 'pct'), '', '1')]),
+    ('us-construction-', 'census', 45, [('建設支出 前月比', PCT, 1, 1, ('construction_value', 'pct'), '', '1')]),
+    ('us-wholesale-', 'census', 45, [('卸売在庫 前月比', PCT, 1, 1, ('wholesale', 'pct'), '', '1')]),
+    ('us-businv-', 'census', 55, [('企業在庫 前月比', PCT, 1, 1, ('business_sales', 'pct'), '', '1')]),
+    ('us-trade-', 'census', 45, [('貿易収支（財・サービス）', '億ドル', 0, 1, ('intl_trade', 'level'), '', '10')]),
+    ('us-advance-', 'census', 35, [('財の貿易収支', '億ドル', 0, 1, ('adv_intl_trade', 'level'), '', '10'),
+                                  ('小売在庫 前月比', PCT, 1, 1, ('adv_mrts', 'pct'), '', '1'),
+                                  ('卸売在庫 前月比', PCT, 1, 1, ('adv_mwts', 'pct'), '', '1')]),
+    ('us-ip-', 'g17', 25, [('鉱工業生産 前月比', PCT, 1, 1, 'ip', '', '1'), ('鉱工業生産 前年同月比', PCT, 1, 1, 'yoy', '', '1'),
+                          ('設備稼働率', PCT, 1, 0, 'use', '', '1')]),
+    ('us-credit-', 'g19', 45, [('消費者信用残高 前月比年率', PCT, 1, 1, 'credit', '', '1')]),
+    # 日本
+    ('jp-tokyo-cpi-', 'dash', 10, [('生鮮食品を除く 前年同月比', PCT, 1, 1, ('0703010601010030010@13100', NSA), '', '1'),
+                                  ('総合 前年同月比', PCT, 1, 1, ('0703010601010030000@13100', NSA), '', '1'),
+                                  ('生鮮・エネルギーを除く 前年同月比', PCT, 1, 1, ('0703010601010030040@13100', NSA), '', '1')]),
+    ('jp-household-', 'dash', 50, [('実質消費支出 前年同月比', PCT, 1, 1, ('0704010101000230000', NSA), '', '1'),
+                                  ('実質消費支出 前月比', PCT, 1, 1, ('0704010101000240000', SA), '', '1')]),
+    ('jp-bop-', 'dash', 55, [('経常収支', '兆円', 2, 1, ('1601010100000010000', NSA), '', '0.0001'),
+                            ('経常収支（季節調整済み）', '兆円', 2, 1, ('1601010100000010000', SA), '', '0.0001')]),
+    ('jp-money-', 'dash', 25, [('M2 前年同月比', PCT, 1, 1, ('0702010200000030010', NSA), '', '1')]),
+    ('jp-ipfinal-', 'dash', 55, [('生産 前月比', PCT, 1, 1, ('0502070301000090010', SA), 'mom', '1'),
+                                ('生産 前年同月比', PCT, 1, 1, ('0502070301000090010', NSA), 'yoy', '1')]),
+    ('jp-wagesfinal-', 'dash', 68, [('名目賃金 前年同月比', PCT, 1, 1, ('0302030202010030010', NSA), '', '1'),
+                                   ('実質賃金 前年同月比', PCT, 1, 1, ('0302030201010030010', NSA), '', '1')]),
+    ('jp-trade-', 'customs', 25, [('貿易収支', '兆円', 2, 1, 'balance', '', '0.000000001'), ('輸出額 前年同月比', PCT, 1, 1, 'export', 'yoy', '1')]),
+    # ユーロ圏とドイツ
+    *[(prefix, 'euro', lag, [('HICP 前年同月比', PCT, 1, 1, f'prc_hicp_minr?geo={geo}&unit=RCH_A&coicop18=TOTAL', '', '1'),
+                            ('エネルギー・食品などを除く 前年同月比', PCT, 1, 1, f'prc_hicp_minr?geo={geo}&unit=RCH_A&coicop18=TOT_X_NRG_FOOD', '', '1')][:n])
+      for prefix, lag, geo, n in (('eu-hicp-flash-', 15, 'EA', 2), ('eu-hicp-final-', 25, 'EA', 2), ('de-cpi-', 15, 'DE', 1), ('de-cpifinal-', 25, 'DE', 1))],
+    *[(prefix, 'euro', 60, [('実質GDP 前期比', PCT, 1, 1, f'namq_10_gdp?geo={geo}&unit=CLV_PCH_PRE&s_adj=SCA&na_item=B1GQ', '', '1'),
+                           ('実質GDP 前年同期比', PCT, 1, 1, f'namq_10_gdp?geo={geo}&unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ', '', '1')])
+      for prefix, geo in (('eu-gdp-flash-', EA), ('eu-gdpemp-', EA), ('de-gdp-', 'DE'))],
+    ('eu-unemployment-', 'euro', 45, [('失業率', PCT, 1, 0, f'une_rt_m?geo={EA}&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT', '', '1')]),
+    ('eu-retail-', 'euro', 45, [('小売売上高 前月比', PCT, 1, 1, f'sts_trtu_m?geo={EA}&indic_bt=VOL_SLS&nace_r2=G47&s_adj=SCA&unit=PCH_PRE', '', '1')]),
+    ('eu-ip-', 'euro', 55, [('鉱工業生産 前月比', PCT, 1, 1, f'sts_inpr_m?geo={EA}&nace_r2=B-D&s_adj=SCA&unit=PCH_PRE', '', '1')]),
+    ('eu-ppi-', 'euro', 45, [('生産者物価 前月比', PCT, 1, 1, f'sts_inppd_m?geo={EA}&nace_r2=B-E36&s_adj=NSA&unit=PCH_PRE', '', '1'),
+                            ('生産者物価 前年同月比', PCT, 1, 1, f'sts_inppd_m?geo={EA}&nace_r2=B-E36&s_adj=NSA&unit=PCH_SM', '', '1')]),
+    ('eu-trade-', 'euro', 55, [('財の貿易収支', '億ユーロ', 0, 1,
+                               f'ext_st_easitc?partner=EXT_{EA}&sitc06=TOTAL&stk_flow=BAL_RT&indic_et=TRD_VAL', '', '0.01')]),
+    ('eu-labourcost-', 'euro', 85, [('労働コスト 前年同期比', PCT, 1, 1, f'lc_lci_r2_q?geo={EA}&unit=PCH_SM&s_adj=CA&lcstruct=D1_D4_MD5&nace_r2=B-S', '', '1')]),
+    ('eu-esi-', 'euro', 10, [('景況感指数', '', 1, 0, f'ei_bssi_m_r2?geo={EA}&indic=BS-ESI-I&s_adj=SA', '', '1')]),
+    # 英国とカナダ
+    ('gb-cpi-', 'ons', 25, [('CPI 前年同月比', PCT, 1, 1, 'economy/inflationandpriceindices/timeseries/d7g7/mm23', '', '1'),
+                           ('コア 前年同月比', PCT, 1, 1, 'economy/inflationandpriceindices/timeseries/dko8/mm23', '', '1')]),
+    ('gb-gdp-', 'ons', 55, [('月次GDP 前月比', PCT, 1, 1, 'economy/grossdomesticproductgdp/timeseries/ecyx/mgdp', '', '1')]),
+    # 失業率は3か月の真ん中の月、賃金は最後の月で表されているので、最後の月にそろえる。
+    ('gb-labour-', 'ons', 60, [('失業率（3か月平均）', PCT, 1, 0, 'employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms', 'ahead', '1'),
+                              ('賃金・賞与除く 前年同期比', PCT, 1, 1, 'employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms', '', '1')]),
+    ('gb-retail-', 'ons', 25, [('小売売上高 前月比', PCT, 1, 1, 'businessindustryandtrade/retailindustry/timeseries/j5ec/drsi', '', '1'),
+                              ('小売売上高 前年同月比', PCT, 1, 1, 'businessindustryandtrade/retailindustry/timeseries/j5eb/drsi', '', '1')]),
+    ('gb-psf-', 'ons', 25, [('財政収支', '億ポンド', 0, 1, 'economy/governmentpublicsectorandtaxes/publicsectorfinance/timeseries/j5ii/pusf', '', '0.01')]),
+    ('ca-lfs-', 'statcan', 15, [('雇用者数（前月差）', PEOPLE, 1, 1, 2062811, 'diff', '0.1'), ('失業率', PCT, 1, 0, 2062815, '', '1')]),
+    # 政策金利。期間は会合の月。
+    ('us-fomc-', 'fomc', 0, [('政策金利（誘導目標の上限）', PCT, 2, 0, 'rate', '', '1')]),
+    ('eu-ecb-', 'ecb', 0, [('政策金利（預金ファシリティ）', PCT, 2, 0, 'rate', '', '1')]),
+    ('gb-boe-', 'boe', 0, [('政策金利（バンクレート）', PCT, 2, 0, 'rate', '', '1')]),
+    ('jp-boj-mpm-', 'boj', 0, [('政策金利（翌日物の誘導目標）', PCT, 2, 0, 'rate', '', '1')]),
 ]
+RATES = {'fomc', 'ecb', 'boe', 'boj'}
 RESULT_SOURCE = {'bls': (BLS_NAME, 'https://www.bls.gov/data/'), 'dash': (DASH_NAME, 'https://dashboard.e-stat.go.jp/'),
+                 'census': ('米国勢調査局', 'https://www.census.gov/economic-indicators/'), 'g17': ('FRB G.17', G17), 'g19': ('FRB G.19', G19),
+                 'customs': ('財務省貿易統計', 'https://www.customs.go.jp/toukei/info/index.htm'),
+                 'euro': ('Eurostat', 'https://ec.europa.eu/eurostat/data/database'), 'ons': ('英国国家統計局（ONS）', ONS_SERIES),
+                 'statcan': ('カナダ統計局', 'https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410028701'),
+                 'fomc': ('FRB', 'https://www.federalreserve.gov/monetarypolicy/openmarket.htm'),
+                 'ecb': ('ECB', 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html'),
+                 'boe': ('イングランド銀行', BANK_RATE), 'boj': ('日本銀行', BOJ_TOP),
                  'gdp': ('米国商務省経済分析局（BEA）', BEA_PAGES['gdp']), 'pce': ('米国商務省経済分析局（BEA）', BEA_PAGES['pce'])}
-QUARTERLY = {'us-gdp-', 'jp-gdp-', 'us-eci-', 'us-productivity-'}
+QUARTERLY = {'us-gdp-', 'jp-gdp-', 'us-eci-', 'us-productivity-', 'eu-gdp-flash-', 'eu-gdpemp-', 'eu-labourcost-', 'de-gdp-'}
 # 2025年秋の政府閉鎖で米国の発表月がずれていたため、対応づけるのはこの日以降の発表だけにする。
 RESULTS_FROM = '2026-07-01'
 
@@ -1207,7 +1466,9 @@ def released_at(row):
 
 
 def result_rows(tables, prefix):
-    return [r for r in tables[prefix[:2]] if r['id'].startswith(prefix) and r['status'] != 'cancelled' and r['date'] >= RESULTS_FROM]
+    # ドイツの1月中旬の GDP は前年1年分の発表で、四半期の値は月末に出る。
+    return [r for r in tables.get(prefix[:2], []) if meets(r, prefix) and r['date'] >= RESULTS_FROM
+            and not (prefix == 'de-gdp-' and r['date'][5:7] == '01' and r['date'][8:] < '20')]
 
 
 def due_results(tables, stored, now=None):
@@ -1216,7 +1477,7 @@ def due_results(tables, stored, now=None):
     for prefix, _, lag, measures in RESULTS:
         have = stored.get(prefix, {}).get('measures', [])
         for r in result_rows(tables, prefix):
-            out_at = released_at(r)
+            out_at = ends_at(r) + D.timedelta(days=SETTLE.get(prefix, 0))
             # 改定値は同じ期間の数値が変わるので、発表のあとに一度も読んでいなければ読む。
             fresh = stored.get(prefix, {}).get('checkedAt', '') >= out_at.astimezone(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
             if D.timedelta(0) <= now - out_at <= D.timedelta(days=10) and not (
@@ -1226,7 +1487,7 @@ def due_results(tables, stored, now=None):
     return out
 
 
-def read_results(prefixes):
+def read_results(prefixes, tables, stored):
     """必要な取得元だけを読む。{出典の種類: {系列: {期間: 値}}}"""
     wanted = [x for x in RESULTS if x[0] in prefixes]
     raw = {}
@@ -1243,14 +1504,35 @@ def read_results(prefixes):
         attempt('bls', 'BLS', lambda: parse_bls(fetch(BLS_API, check_robots=False, payload={
             'seriesid': codes, 'startyear': str(TODAY.year - 2), 'endyear': str(TODAY.year)})))
     for _, _, _, measures in (x for x in wanted if x[1] == 'dash'):
-        names = ','.join(sorted({m[4][0] for m in measures}))
+        names = ','.join(sorted({m[4][0].partition('@')[0] for m in measures}))
+        area = measures[0][4][0].partition('@')[2]
+        where = f'RegionCode={area}' if area else 'RegionalRank=2'
         quarterly = names.endswith('q')
         start = f'{TODAY.year - 2}' + ('1Q00' if quarterly else '0100')
         attempt('dash', '統計ダッシュボード',
-                lambda: parse_dashboard(fetch(f'{DASHBOARD}&IndicatorCode={names.replace("q", "")}&TimeFrom={start}')))
+                lambda: parse_dashboard(fetch(f'{DASHBOARD}&{where}&IndicatorCode={names.replace("q", "")}&TimeFrom={start}')))
     for kind, page, parse in (('gdp', 'gdp', parse_bea_gdp), ('pce', 'pce', parse_bea_prices), ('pce', 'core', parse_bea_prices)):
         if any(x[1] == kind for x in wanted):
             attempt(kind, 'BEA', lambda: {page: parse(squash(fetch(BEA_PAGES[page])))})
+    kinds = {x[1] for x in wanted}
+    if 'census' in kinds:
+        attempt('census', '国勢調査局', lambda: parse_census_rss(fetch(CENSUS_RSS)))
+    for kind, url, parse in (('g17', G17, parse_g17_results), ('g19', G19, parse_g19)):
+        if kind in kinds:
+            attempt(kind, 'FRB', lambda: parse(squash(fetch(url))))
+    if 'customs' in kinds:
+        attempt('customs', '税関', lambda: parse_customs(fetch(CUSTOMS, charset='cp932')))
+    if 'statcan' in kinds:
+        vectors = sorted({m[4] for x in wanted if x[1] == 'statcan' for m in x[3]})
+        attempt('statcan', 'カナダ統計局', lambda: parse_statcan_series(fetch(STATCAN_API, payload=[{'vectorId': v, 'latestN': 18} for v in vectors])))
+    for code in sorted({m[4] for x in wanted if x[1] == 'euro' for m in x[3]}):
+        attempt('euro', f'Eurostat（{code.partition("?")[0]}）',
+                lambda: {code: parse_euro_series(fetch(f'{EURO_API}{code}&format=JSON&lastTimePeriod=18'))})
+    for code in sorted({m[4] for x in wanted if x[1] == 'ons' for m in x[3]}):
+        attempt('ons', 'ONS', lambda: {code: parse_ons_series(fetch(f'{ONS_SERIES}{code}/data'))})
+    for prefix, kind, _, _ in wanted:
+        if kind in RATES:
+            attempt(kind, RESULT_SOURCE[kind][0], lambda: {'rate': read_rates(prefix, tables, stored)})
     return raw
 
 
@@ -1280,7 +1562,7 @@ def merge_results(stored, raw, prefixes, stamp=None):
 def update_results(tables, stored, everything):
     prefixes = [x[0] for x in RESULTS] if everything else due_results(tables, stored)
     if prefixes:
-        merge_results(stored, read_results(prefixes), prefixes)
+        merge_results(stored, read_results(prefixes, tables, stored), prefixes)
 
 
 def indicators(tables, stored, guides):
