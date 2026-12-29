@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: 試験
-        run: python3 -m unittest -q test_update
+        run: python3 -m unittest -q test_update test_markets
       - name: 更新
         env:
           ALL: ${{ inputs.all }}
@@ -40,11 +40,14 @@ jobs:
           if [ "$ALL" = "true" ]; then python3 update.py --all
           elif [ -n "$SCHEDULE" ] && [ "$SCHEDULE" != "17 21 * * *" ]; then python3 update.py --results
           else python3 update.py; fi
+      - name: 為替と金利
+        run: python3 markets.py
       - name: 保存
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Data events.json state.json review.md
+          if [ -f markets.json ]; then git add markets.json; fi
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -q -m "日程を更新"
           git push

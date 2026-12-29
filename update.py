@@ -74,7 +74,7 @@ def robots_allow(text, url):
     return max(hits)[1] if hits else True
 
 
-def fetch(url, check_robots=True, agent=None, payload=None):
+def fetch(url, check_robots=True, agent=None, payload=None, charset=None):
     host = '{0.scheme}://{0.netloc}'.format(urllib.parse.urlparse(url))
     if check_robots:
         if host not in _robots:
@@ -88,17 +88,17 @@ def fetch(url, check_robots=True, agent=None, payload=None):
             raise SourceError('robots.txt で自動取得が認められていない')
         time.sleep(SLOW.get(host, 1))
     try:
-        return _get(url, agent, payload)
+        return _get(url, agent, payload, charset)
     except urllib.error.HTTPError as error:
         raise SourceError(f'HTTP {error.code}') from error
 
 
-def _get(url, agent=None, payload=None):
+def _get(url, agent=None, payload=None, charset=None):
     headers = {'User-Agent': agent or AGENT, 'Accept': '*/*'} | ({'Content-Type': 'application/json'} if payload else {})
     request = urllib.request.Request(url, headers=headers, data=json.dumps(payload).encode() if payload else None)
     with urllib.request.urlopen(request, timeout=30) as response:
         body = response.read()
-        charset = response.headers.get_content_charset()
+        charset = charset or response.headers.get_content_charset()
     if not charset:
         found = re.search(rb'charset=["\']?([\w-]+)', body[:3000])
         charset = found[1].decode() if found else 'utf-8'
