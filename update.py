@@ -302,6 +302,21 @@ def parse_eia(text, today=None):
     return out
 
 
+def parse_cot(text):
+    """CFTC の公表日の一覧。年の見出しの下に、月と日が並ぶ。"""
+    out = []
+    for year, body in re.findall(r'(20\d\d) Release Schedule\|Month\|Dates\|(.*?)(?=20\d\d Release Schedule\||\*Delayed|$)', text):
+        for month, days in re.findall(r'(' + '|'.join(MONTHS) + r')((?:\|\d{1,2}\*?)+)', body):
+            out += [{'date': D.date(int(year), MONTHS[month], int(d))} for d in re.findall(r'\d+', days)]
+    return out
+
+
+def parse_securities(text):
+    """対外・対内証券売買の公表予定。週の分が入っている日だけ。"""
+    rows = re.findall(r'令和(\d+)年(\d{1,2})月(\d{1,2})日（.）\|(.*?)(?=\|令和\d+年\d{1,2}月\d{1,2}日（|\|\(注|$)', text)
+    return [{'date': D.date(int(y) + 2018, int(m), int(d))} for y, m, d, body in rows if '～' in body]
+
+
 def parse_estat(text, pattern):
     """e-Stat の公表予定一覧。日が決まっていない「下旬」などは入れない。"""
     return [{'date': D.date.fromisoformat(day), 'time': f'{int(h)}:{m}'} for label, day, h, m in
@@ -467,6 +482,8 @@ KINDS = {
     'us-empire-': ('US', 'activity', 'NY連銀製造業景気指数', 'NY連銀', '8:30', NY, 3),
     'us-philly-': ('US', 'activity', 'フィラデルフィア連銀製造業景気指数', 'フィラ連銀', '8:30', NY, 3),
     'us-oil-': ('US', 'activity', '米国週間石油在庫統計（EIA）', '原油在庫', '10:30', NY, 2),
+    'us-cot-': ('US', 'activity', '投機筋のポジション（米CFTC）', '投機筋', '15:30', NY, 2),
+    'jp-securities-': ('JP', 'activity', '日本 対外・対内証券投資（週次）', '証券投資', '8:50', TK, 2),
     'jp-ip-': ('JP', 'activity', '日本 鉱工業生産指数（速報）', '鉱工業', '8:50', TK, 4),
     'jp-ipfinal-': ('JP', 'activity', '日本 鉱工業生産指数（確報）', '鉱工業確', '13:30', TK, 2),
     'jp-retail-': ('JP', 'activity', '日本 商業動態統計・小売業販売額（速報）', '小売', '8:50', TK, 3),
@@ -558,6 +575,10 @@ SERIES = [
     ('us', 'us-philly-', 'https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/manufacturing-business-outlook-survey',
      lambda s: parse_philly(squash(s)), 'Philadelphia Fed', None, 1, 10),
     ('us', 'us-oil-', 'https://www.eia.gov/petroleum/supply/weekly/schedule.php', lambda s: parse_eia(squash(s)), 'EIA', None, 20, 2),
+    ('us', 'us-cot-', 'https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm', lambda s: parse_cot(squash(s)),
+     'CFTC', None, 20, 1),
+    ('jp', 'jp-securities-', 'https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm',
+     lambda s: parse_securities(squash(s)), '財務省', None, 4, 3),
     japan('jp-ip-', '00550300', r'月分 速報', '経済産業省', 3),
     japan('jp-ipfinal-', '00550300', r'月分 確報', '経済産業省', 3),
     japan('jp-retail-', '00550030', r'^速報', '経済産業省', 3),

@@ -69,6 +69,13 @@ class Results(unittest.TestCase):
         new['us-cpi-']['checkedAt'] = '2027-01-13T13:00:00Z'
         self.assertEqual(U.due_results(tables, new, at(13, 14)), ['us-cpi-'], '数値があっても、発表後に読んでいなければ読む')
 
+    def test_weekly_schedules(self):
+        text = ('|2026 Release Schedule|Month|Dates|December|04|30|2027 Release Schedule|Month|Dates|January|04*|06|February|03|05|*Delayed release date')
+        self.assertEqual([o['date'].isoformat() for o in U.parse_cot(text)], ['2026-12-04', '2026-12-30', '2027-01-04', '2027-01-06', '2027-02-03', '2027-02-05'])
+        text = ('|公表予定日|内容|令和9年1月7日（木）|令和8年12月20日～12月26日、|令和8年12月27日～令和9年1月2日|令和9年1月12日（火）|令和8年12月|'
+                '令和9年4月8日（木）|令和9年3月、令和9年3月28日～4月3日|(注1）現時点')
+        self.assertEqual([o['date'].isoformat() for o in U.parse_securities(text)], ['2027-01-07', '2027-04-08'])
+
     def test_census_rss(self):
         item = lambda key, body: f'<item><title>x</title><description><![CDATA[{body}]]></description><guid isPermaLink="false">{key}</guid></item>'
         raw = U.parse_census_rss(

@@ -3631,6 +3631,21 @@
    "title": "FOMC議事録"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2026-12",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2026-12-30T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T03:29:30Z",
    "country": "US",
@@ -3676,6 +3691,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ISM製造業PMI"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-04T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "central_bank",
@@ -3802,6 +3832,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-06",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-06T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -3815,6 +3860,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "毎月勤労統計・実質賃金（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-01",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-01-06T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "central_bank",
@@ -4058,6 +4118,21 @@
    "title": "米国消費者信用残高"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-08",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-08T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
@@ -4195,6 +4270,21 @@
    "title": "米地区連銀経済報告（ベージュブック）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-13",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-13T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -4314,6 +4404,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国PPI"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-01-15",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-01-14T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "earnings",
@@ -4482,6 +4587,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-15",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-15T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
    "id": "jp-machinery-2027-01",
@@ -4632,6 +4752,36 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国住宅着工件数・建設許可件数"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-20",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-20T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-01-21",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-01-20T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "activity",
@@ -4850,6 +5000,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-22",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-22T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -5152,6 +5317,36 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "FOMC政策金利発表"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-27",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-27T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-01-28",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-01-27T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "earnings",
@@ -5614,6 +5809,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国雇用コスト指数（ECI）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-01-29",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-01-29T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -6086,6 +6296,36 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-03T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-02",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-02-03T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-23T13:00:00Z",
    "companyName": "ソニーグループ",
@@ -6511,6 +6751,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-05",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-05T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
    "id": "jp-bop-2027-02",
@@ -6857,6 +7112,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-10",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-10T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T03:29:30Z",
    "country": "US",
@@ -6886,6 +7156,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国CPI"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-02-12",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-02-11T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "earnings",
@@ -6986,6 +7271,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-12",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-12T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "gdp",
@@ -7201,6 +7501,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-17",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-17T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
    "id": "jp-machinery-2027-02",
@@ -7213,6 +7528,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "日本 機械受注統計"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-02-18",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-02-17T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "earnings",
@@ -7345,6 +7675,21 @@
    "timeStatus": "fixed",
    "timeZone": "Europe/Berlin",
    "title": "ユーロ圏消費者信頼感（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-19",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-19T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "central_bank",
@@ -7531,6 +7876,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-24",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-24T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
    "id": "eu-esi-2027-02",
@@ -7666,6 +8026,21 @@
    "title": "日本 商業動態統計・小売業販売額（速報）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-02-26",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-02-25T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T04:21:15Z",
    "country": "DE",
@@ -7710,6 +8085,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-02-26",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-02-26T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -7942,6 +8332,36 @@
    "title": "米地区連銀経済報告（ベージュブック）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-03T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-03",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-03-03T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-23T13:00:00Z",
    "companyName": "Costco",
@@ -8116,6 +8536,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国消費者信用残高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-05",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-05T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -8356,6 +8791,36 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-10",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-10T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-03-11",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-03-10T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T04:21:15Z",
    "country": "DE",
@@ -8462,6 +8927,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-12",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-12T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -8711,6 +9191,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-17",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-17T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
    "id": "jp-machinery-2027-03",
@@ -8723,6 +9218,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "日本 機械受注統計"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-03-18",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-03-17T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "central_bank",
@@ -8878,6 +9388,21 @@
    "title": "ユーロ圏消費者信頼感（速報）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-19",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-19T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
@@ -8970,6 +9495,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-24",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-24T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "GB",
    "id": "gb-retail-2027-03",
@@ -9046,6 +9586,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-03-26",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-03-25T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "US",
    "id": "us-advance-2027-03",
@@ -9058,6 +9613,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国財の貿易収支・在庫（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-26",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-26T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "central_bank",
@@ -9292,6 +9862,36 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-03-31",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-03-31T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-04",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-03-31T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "JP",
    "id": "jp-tankan-2027-04",
@@ -9412,6 +10012,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国製造業新規受注"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-02T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "inflation",
@@ -9567,6 +10182,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-07",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-07T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
    "id": "jp-bop-2027-04",
@@ -9579,6 +10209,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "日本 国際収支（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-04-08",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-04-07T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "earnings",
@@ -9758,6 +10403,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-09",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-09T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "employment",
@@ -9992,6 +10652,36 @@
    "title": "米地区連銀経済報告（ベージュブック）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-14",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-14T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-04-15",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-04-14T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-23T13:00:00Z",
    "companyName": "Netflix",
@@ -10206,6 +10896,21 @@
    "title": "米国企業在庫"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-16",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-16T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "GB",
@@ -10348,6 +11053,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-21",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-21T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -10361,6 +11081,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "毎月勤労統計（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-04-22",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-04-21T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "employment",
@@ -10503,6 +11238,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-23",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-23T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -10995,6 +11745,21 @@
    "title": "FOMC政策金利発表"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-28",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-28T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-23T13:00:00Z",
    "companyName": "Apple",
@@ -11207,6 +11972,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "日本 商業動態統計・小売業販売額（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-04-30",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-04-29T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "gdp",
@@ -11451,6 +12231,21 @@
    "title": "米国雇用コスト指数（ECI）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-04-30",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-04-30T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -11674,6 +12469,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国週間石油在庫統計（EIA）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-05T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -11981,6 +12791,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国消費者信用残高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-07",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-07T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -12296,6 +13121,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-12",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-12T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
    "id": "jp-bop-2027-05",
@@ -12308,6 +13148,21 @@
    "timeStatus": "fixed",
    "timeZone": "Asia/Tokyo",
    "title": "日本 国際収支（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-05",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-05-12T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "earnings",
@@ -12563,6 +13418,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-14",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-14T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
    "id": "cn-activity-2027-05",
@@ -12791,6 +13661,36 @@
    "title": "FOMC議事録"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-19",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-19T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-05-20",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-05-19T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-23T13:00:00Z",
    "companyName": "Walmart",
@@ -12940,6 +13840,21 @@
    "title": "ミシガン大学消費者態度指数（確報）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-21",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-21T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -13073,6 +13988,36 @@
    "title": "米地区連銀経済報告（ベージュブック）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-26",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-26T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-05-27",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-05-26T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-23T13:00:00Z",
    "companyName": "Costco",
@@ -13203,6 +14148,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国財の貿易収支・在庫（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-05-28",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-05-28T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -13415,6 +14375,36 @@
    "title": "米国求人件数（JOLTS）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-02T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-06",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-06-02T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -13551,6 +14541,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国雇用統計"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-04",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-04T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -13745,6 +14750,36 @@
    "title": "FOMC政策金利発表"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-09",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-09T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-06-10",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-06-09T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -13852,6 +14887,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-11",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-11T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -14067,6 +15117,36 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-16",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-16T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-06-17",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-06-16T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "GB",
@@ -14252,6 +15332,21 @@
    "title": "中国LPR（最優遇貸出金利）発表"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-21",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-21T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-29T03:29:30Z",
    "country": "AU",
@@ -14310,6 +15405,36 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国週間石油在庫統計（EIA）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-23",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-23T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-06-24",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-06-23T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "central_bank",
@@ -14447,6 +15572,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-25",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-25T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -14637,6 +15777,36 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-06-30",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-06-30T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-07",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-06-30T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "JP",
    "id": "jp-tankan-2027-07",
@@ -14759,6 +15929,21 @@
    "title": "米国製造業新規受注"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-02T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -14853,6 +16038,36 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国貿易収支"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-07",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-07T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "JP",
+   "id": "jp-securities-2027-07-08",
+   "importance": 2,
+   "shortTitle": "証券投資",
+   "sourceName": "財務省",
+   "sourceUrl": "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/schedule.htm",
+   "startsAt": "2027-07-07T23:50:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "Asia/Tokyo",
+   "title": "日本 対外・対内証券投資（週次）"
   },
   {
    "category": "activity",
@@ -14960,6 +16175,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国卸売在庫"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-09",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-09T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "employment",
@@ -15157,6 +16387,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米地区連銀経済報告（ベージュブック）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-14",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-14T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -15408,6 +16653,21 @@
    "title": "ミシガン大学消費者態度指数（速報）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-16",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-16T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "GB",
@@ -15582,6 +16842,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-21",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-21T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -15673,6 +16948,21 @@
    "timeStatus": "fixed",
    "timeZone": "Europe/London",
    "title": "英国小売売上高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-23",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-23T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -15936,6 +17226,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "FOMC政策金利発表"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-28",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-28T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -16293,6 +17598,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-07-30",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-07-30T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
    "id": "cn-pmi-2027-07",
@@ -16523,6 +17843,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-04T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -16657,6 +17992,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国消費者信用残高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-06",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-06T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "inflation",
@@ -16800,6 +18150,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-11",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-11T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T04:21:15Z",
    "country": "DE",
@@ -16935,6 +18300,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-13",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-13T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "gdp",
@@ -17161,6 +18541,21 @@
    "title": "FOMC議事録"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-18",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-18T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-28T15:21:53Z",
    "companyName": "Walmart",
@@ -17263,6 +18658,21 @@
    "timeStatus": "fixed",
    "timeZone": "Europe/London",
    "title": "英国小売売上高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-20",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-20T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -17435,6 +18845,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-25",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-25T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T03:29:30Z",
    "country": "US",
@@ -17495,6 +18920,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-08-27",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-08-27T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -17770,6 +19210,21 @@
    "title": "米地区連銀経済報告（ベージュブック）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-01T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T03:29:30Z",
    "country": "US",
@@ -17860,6 +19315,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ISMサービス業PMI"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-03",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-03T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -17981,6 +19451,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国消費者信用残高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-08",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-08T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -18144,6 +19629,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国卸売在庫"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-10",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-10T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "gdp",
@@ -18331,6 +19831,21 @@
    "title": "FOMC政策金利発表"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-15",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-15T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -18499,6 +20014,21 @@
    "title": "米国輸入・輸出物価指数"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-17",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-17T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
@@ -18575,6 +20105,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国週間石油在庫統計（EIA）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-22",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-22T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -18710,6 +20255,21 @@
    "title": "ミシガン大学消費者態度指数（確報）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-24",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-24T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -18830,6 +20390,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国週間石油在庫統計（EIA）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-09-29",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-09-29T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -19048,6 +20623,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-01T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "US",
    "id": "us-factory-2027-10",
@@ -19207,6 +20797,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-06",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-06T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T04:21:15Z",
    "country": "DE",
    "id": "de-orders-2027-10",
@@ -19325,6 +20930,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-08",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-08T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "inflation",
@@ -19522,6 +21142,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-13",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-13T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
    "id": "eu-ip-2027-10",
@@ -19670,6 +21305,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国企業在庫"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-15",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-15T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -19901,6 +21551,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-20",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-20T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-28T15:21:53Z",
    "companyName": "Procter & Gamble",
@@ -20032,6 +21697,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-22",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-22T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -20286,6 +21966,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "FOMC政策金利発表"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-27",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-27T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "central_bank",
@@ -20615,6 +22310,21 @@
   },
   {
    "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-10-29",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-10-29T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
+   "category": "activity",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
    "id": "cn-pmi-2027-10",
@@ -20860,6 +22570,21 @@
    "title": "米地区連銀経済報告（ベージュブック）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-03T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -21010,6 +22735,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国消費者信用残高"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-05",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-05T19:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -21199,6 +22939,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-10",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-10T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "inflation",
    "checkedAt": "2026-12-29T04:21:15Z",
    "country": "DE",
@@ -21366,6 +23121,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "NY連銀製造業景気指数"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-15",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-15T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -21586,6 +23356,21 @@
    "title": "FOMC議事録"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-17",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-17T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-28T15:21:53Z",
    "companyName": "Walmart",
@@ -21688,6 +23473,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（確報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-19",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-19T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "central_bank",
@@ -21827,6 +23627,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-24",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-24T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -21886,6 +23701,21 @@
    "timeStatus": "fixed",
    "timeZone": "Europe/Berlin",
    "title": "ユーロ圏景況感指数（ESI）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-11-29",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-11-29T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -22115,6 +23945,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-01T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "EU",
@@ -22220,6 +24065,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "ミシガン大学消費者態度指数（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-03",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-03T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -22445,6 +24305,21 @@
    "title": "FOMC議事録"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-08",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-08T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "earnings",
    "checkedAt": "2026-12-28T15:21:53Z",
    "companyName": "Costco",
@@ -22545,6 +24420,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国CPI"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-10",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-10T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "earnings",
@@ -22771,6 +24661,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-15",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-15T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -22987,6 +24892,21 @@
    "title": "ミシガン大学消費者態度指数（確報）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-17",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-17T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "central_bank",
    "checkedAt": "2026-12-23T00:00:00Z",
    "country": "CN",
@@ -23123,6 +25043,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-22",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-22T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T08:34:09Z",
    "country": "JP",
@@ -23198,6 +25133,21 @@
    "timeStatus": "fixed",
    "timeZone": "America/New_York",
    "title": "米国財の貿易収支・在庫（速報）"
+  },
+  {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-27",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-27T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
   },
   {
    "category": "activity",
@@ -23277,6 +25227,21 @@
    "title": "米国週間石油在庫統計（EIA）"
   },
   {
+   "category": "activity",
+   "checkedAt": "2026-12-29T10:30:08Z",
+   "country": "US",
+   "id": "us-cot-2027-12-29",
+   "importance": 2,
+   "shortTitle": "投機筋",
+   "sourceName": "CFTC",
+   "sourceUrl": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+   "startsAt": "2027-12-29T20:30:00Z",
+   "status": "confirmed",
+   "timeStatus": "fixed",
+   "timeZone": "America/New_York",
+   "title": "投機筋のポジション（米CFTC）"
+  },
+  {
    "category": "employment",
    "checkedAt": "2026-12-29T03:29:30Z",
    "country": "US",
@@ -23325,7 +25290,7 @@
    "title": "中国公式PMI（製造業・非製造業）"
   }
  ],
- "generatedAt": "2026-12-29T08:34:09Z",
+ "generatedAt": "2026-12-29T10:42:00Z",
  "indicators": [
   {
    "checkedAt": "2026-12-29T08:34:09Z",
@@ -25371,6 +27336,12 @@
    "why": "個人消費の動きを早い時期に示します。"
   },
   {
+   "prefix": "jp-securities-",
+   "tip": "前の週の分が、原則として木曜の朝に出ます。数値とグラフは「今日」の「為替・金利・需給」で見られます。",
+   "what": "海外の投資家による日本の株や債券の売買と、日本の投資家による外国の株や債券の売買を、1週間ごとにまとめた統計です。財務省が発表します。",
+   "why": "日本株の売買の多くを占める海外勢の動きと、円の需給にかかわる国内勢の外国債券の売買がわかります。"
+  },
+  {
    "prefix": "jp-tankan-",
    "tip": "業況判断DIは「良い」の割合から「悪い」の割合を引いた値で、0が境目です。",
    "what": "日本銀行が全国の約9千社に、景気の見方や設備投資の計画を聞く調査です。年4回発表されます。",
@@ -25865,6 +27836,12 @@
    "tip": "物価の影響を除いていない金額です。",
    "what": "米国で、住宅や工場、道路などの建設に使われた金額です。",
    "why": "GDPの住宅投資や設備投資の計算に使われます。"
+  },
+  {
+   "prefix": "us-cot-",
+   "tip": "水曜に月曜時点、金曜に水曜時点の値が出ます（米国時間）。数値とグラフは「今日」の「為替・金利・需給」で見られます。",
+   "what": "米国の先物市場で、ヘッジファンドなどの投機筋が、買いと売りをどれだけ持っているかをまとめた報告です。米商品先物取引委員会（CFTC）が発表します。",
+   "why": "円や金などの持ち高が片方に大きく偏ると、それを解消する売買で相場が急に動くことがあります。"
   },
   {
    "checkedAt": "2026-12-29T08:34:09Z",

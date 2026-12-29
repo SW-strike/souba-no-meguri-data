@@ -1,9 +1,9 @@
-"""為替・金利・金利差の、日ごとの値を集める。
+"""為替・金利・金利差の日ごとの値と、投機筋のポジション、証券投資の週ごとの値を集める。
 
   python3 markets.py          まだ届いていない日があるものだけを読む
   python3 markets.py --all    3年分を読み直す
 
-どれも公的機関が公開している1日1回の値で、市場の終値やリアルタイムの値ではない。
+どれも公的機関が公開している値で、市場の終値やリアルタイムの値ではない。
 """
 import csv
 import datetime as D
@@ -13,6 +13,7 @@ import os
 import pathlib
 import re
 import sys
+import urllib.parse
 
 import update as U
 
@@ -22,6 +23,11 @@ ECB = 'https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY.EUR.SP00.A?form
 TREASURY = ('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{0}/all'
             '?type=daily_treasury_yield_curve&field_tdr_date_value={0}&page&_format=csv')
 MOF = 'https://www.mof.go.jp/jgbs/reference/interest_rate/'
+REAL = TREASURY.replace('daily_treasury_yield_curve', 'daily_treasury_real_yield_curve')
+SECURITIES = 'https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/'
+# CFTC の先物だけの集計（Legacy、Futures Only）。
+CFTC = 'https://publicreporting.cftc.gov/resource/6dca-aqww.json'
+CONTRACTS = {'097741': 'cotjpy', '099741': 'coteur', '088691': 'cotgold', '067651': 'cotoil', '13874A': 'cotsp500', '043602': 'cotus10y'}
 FED = 'https://www.federalreserve.gov/releases/h10/summary/jrxwtfb_nb.htm'
 ERAS = {'S': 1925, 'H': 1988, 'R': 2018}
 
@@ -79,6 +85,39 @@ def parse_fed(text):
     return {'usdindex': out}
 
 
+def parse_real(text):
+    return {'us10yreal': {D.datetime.strptime(x['Date'], '%m/%d/%Y').date().isoformat(): str(U.number(x['10 YR']))
+                          for x in csv.DictReader(text.splitlines()) if U.number(x['10 YR']) is not None}}
+
+
+def parse_cftc(text):
+    """投機筋（非商業部門）の、買いから売りを引いた枚数。"""
+    out = {key: {} for key in CONTRACTS.values()}
+    for x in json.loads(text):
+        net = int(x['noncomm_positions_long_all']) - int(x['noncomm_positions_short_all'])
+        out[CONTRACTS[x['cftc_contract_market_code']]][x['report_date_as_yyyy_mm_dd'][:10]] = str(net)
+    return out
+
+
+def parse_securities(text):
+    """「2026．12．13～12．19」の週の表。日付は週の終わりの土曜にする。海外勢の株と、国内勢の外国の中長期債の差し引き。"""
+    out = {'foreignstock': {}, 'japanbond': {}}
+    rows = list(csv.reader(text.splitlines()))
+    # 列が入れ替わったら、別の数値を読まないようにやめる。
+    if not any(len(r) > 15 and '株式' in r[1] and '中長期債' in re.sub(r'\s', '', r[4]) and '株式' in r[12] for r in rows):
+        raise U.SourceError('表の形が変わっています')
+    for r in rows:
+        week = re.match(r'(20\d\d)．(\d+)．(\d+)\s*～', r[0]) if r else None
+        if not week:
+            continue
+        end = (D.date(*map(int, week.groups())) + D.timedelta(6)).isoformat()
+        for key, column in (('foreignstock', 14), ('japanbond', 6)):
+            value = U.number(r[column].strip())
+            if value is not None:
+                out[key][end] = str(value)
+    return out
+
+
 def read_ecb(since):
     return parse_ecb(U.fetch(ECB + since))
 
@@ -101,6 +140,24 @@ def read_mof(since):
     return {key: past[key] | recent[key] for key in recent}
 
 
+def read_real(since):
+    out = {}
+    for year in range(int(since[:4]), U.NOW.year + 1):
+        out |= parse_real(U.fetch(REAL.format(year)))['us10yreal']
+    return {'us10yreal': out}
+
+
+def read_cftc(since):
+    codes = ','.join(f"'{code}'" for code in CONTRACTS)
+    query = {'$select': 'report_date_as_yyyy_mm_dd,cftc_contract_market_code,noncomm_positions_long_all,noncomm_positions_short_all',
+             '$where': f"report_date_as_yyyy_mm_dd>='{since}' AND cftc_contract_market_code in({codes})", '$limit': 5000}
+    return parse_cftc(U.fetch(CFTC + '?' + urllib.parse.urlencode(query)))
+
+
+def read_securities(since):
+    return parse_securities(U.fetch(SECURITIES + 'week.csv', charset='cp932'))
+
+
 def read_fed(since):
     return parse_fed(U.plain(U.fetch(FED)))
 
@@ -117,6 +174,17 @@ def weekly_due(last, today):
     return (today - D.date.fromisoformat(last)).days >= 10
 
 
+def cftc_due(last, today):
+    """月曜の分が水曜に、水曜の分が金曜に出る。"""
+    last = D.date.fromisoformat(last)
+    return (today - last).days >= (7 if last.weekday() == 2 else 4)
+
+
+def securities_due(last, today):
+    """土曜までの週の分が、次の木曜の朝に出る。"""
+    return (today - D.date.fromisoformat(last)).days >= 12
+
+
 # (読み方, 読む時期, 出典, ページ, 値の日付の時間帯, 値が決まる時刻)
 SOURCES = {
     'ecb': (read_ecb, weekday_due, '欧州中央銀行（ECB）',
@@ -125,10 +193,17 @@ SOURCES = {
                  'https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics', 'America/New_York', '15:30'),
     'mof': (read_mof, weekday_due, '財務省', MOF + 'index.htm', 'Asia/Tokyo', '15:00'),
     'fed': (read_fed, weekly_due, '米連邦準備理事会（FRB）', 'https://www.federalreserve.gov/releases/h10/current/default.htm', 'America/New_York', '12:00'),
+    'real': (read_real, weekday_due, '米国財務省',
+             'https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics', 'America/New_York', '15:30'),
+    'cftc': (read_cftc, cftc_due, '米商品先物取引委員会（CFTC）', 'https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm', 'America/New_York', '15:30'),
+    'securities': (read_securities, securities_due, '財務省', SECURITIES + 'index.htm', 'Asia/Tokyo', '8:50'),
 }
 ECB_TIME = 'ECBが毎営業日、中央ヨーロッパ時間14時15分ごろ（日本時間22時15分、夏は21時15分）の市場をもとに公表する参考レート'
 UST = '米国財務省が毎営業日の夕方に公表する、国債の利回り曲線（{}年）の値です。日付は米国の日付です。'
 JGB = '財務省が営業日ごとに公表する国債金利情報の、{}年の値（半年複利）です。翌営業日に公表されます。'
+COT = ('米国の先物市場で、利益を狙って売買する参加者（非商業部門）が持つ{}の、買いから売りを引いた枚数です。0より上は買い越し、下は売り越しです。'
+       '月曜時点の値が水曜に、水曜時点の値が金曜に公表されます（米国時間）。2026年12月上旬の分までは週1回の公表でした。先物だけの集計で、オプションは含みません。')
+WEEK = '財務省が指定した銀行や証券会社などからの報告による、1週間の合計です。翌週の木曜の朝に公表され、後から改定されることがあります。'
 # (id, 種類, 名前, 単位, 小数, 取得元, 重ねる国, 1日の動きの上限, 説明)。上限より大きく動いたら、読み違いを疑って採らない。
 SERIES = [
     ('usdjpy', '為替', 'ドル円', '円', 2, 'ecb', ('US', 'JP'), 15,
@@ -141,7 +216,25 @@ SERIES = [
     ('us10y', '金利', '米10年', '%', 2, 'treasury', ('US',), 1, UST.format(10)),
     ('jp2y', '金利', '日本2年', '%', 3, 'mof', ('JP',), 1, JGB.format(2)),
     ('jp10y', '金利', '日本10年', '%', 3, 'mof', ('JP',), 1, JGB.format(10)),
+    ('us10yreal', '金利', '米10年 実質', '%', 2, 'real', ('US',), 1,
+     '物価に連動する米国債（TIPS）の10年の利回りです。物価上昇の分を除いた金利で、金やハイテク株の動きを見るときによく使われます。米国財務省が毎営業日の夕方に公表します。日付は米国の日付です。'),
+    ('cotjpy', '投機筋', '円', '枚', 0, 'cftc', ('US',), 500000, COT.format('円の先物') + '買い越しは円高、売り越しは円安を見込む持ち高です。'),
+    ('coteur', '投機筋', 'ユーロ', '枚', 0, 'cftc', ('US',), 500000, COT.format('ユーロの先物')),
+    ('cotgold', '投機筋', '金', '枚', 0, 'cftc', ('US',), 500000, COT.format('金の先物')),
+    ('cotoil', '投機筋', '原油（WTI）', '枚', 0, 'cftc', ('US',), 500000, COT.format('WTI原油の先物')),
+    ('cotsp500', '投機筋', 'S&P500', '枚', 0, 'cftc', ('US',), 500000, COT.format('S&P500のミニ先物') + '株式の値下がりに備える売りも含みます。'),
+    ('cotus10y', '投機筋', '米10年債', '枚', 0, 'cftc', ('US',), 800000, COT.format('米10年国債の先物') + '現物の国債と組み合わせた取引の売りも多く含みます。'),
+    ('foreignstock', '証券投資', '海外勢の日本株', '億円', 0, 'securities', ('JP',), 200000,
+     '海外の投資家が日本の株式や投資ファンドを買った額から、売った額を引いたものです。プラスは買い越しです。' + WEEK),
+    ('japanbond', '証券投資', '国内勢の外国債券', '億円', 0, 'securities', ('JP',), 200000,
+     '日本の投資家が外国の中長期債を買った額から、売った額を引いたものです。プラスは買い越しです。' + WEEK),
 ]
+# 見出しのないところで使う名前。ないものは、名前と種類から作る。
+TITLES = {'us10yreal': '米10年 実質金利', 'us10ybei': '米10年 期待インフレ率', 'foreignstock': '海外勢の日本株', 'japanbond': '国内勢の外国債券',
+          **{x[0]: f'投機筋の{x[2]}' for x in SERIES if x[1] == '投機筋'}}
+GROUPS = ['為替', '金利', '金利差', '投機筋', '証券投資']
+# 値の間隔と、棒で描くもの（1週間の合計は、つなげた線にしない）。
+PERIODS = {'cftc': 'report', 'securities': 'week'}
 SPREAD = 'このアプリが計算しています。どちらかの市場が休みの日は、値がありません。'
 # (id, 名前, 引かれる側, 引く側, 重ねる国, 説明)。値の日付と時刻は、遅く決まる米国に合わせる。
 SPREADS = [
@@ -162,7 +255,7 @@ def merge(old, new, jump, today):
     pairs = list(values.items())
     for (_, a), (day, b) in zip(pairs, pairs[1:]):
         if abs(decimal.Decimal(b) - decimal.Decimal(a)) > decimal.Decimal(str(jump)):
-            raise U.SourceError(f'{day} の値が前の日と離れすぎている')
+            raise U.SourceError(f'{day} の値が前の値と離れすぎている')
     return values
 
 
@@ -193,7 +286,14 @@ def entry(key, group, name, unit, digits, source, countries, note, values, sourc
     _, _, label, url, zone, fixed = SOURCES[source]
     return {'id': key, 'group': group, 'name': name, 'unit': unit, 'digits': digits, 'countries': list(countries),
             'timeZone': zone, 'fixTime': fixed, 'sourceName': source_name or label, 'sourceUrl': url, 'note': note,
+            **({'title': TITLES[key]} if key in TITLES else {}), **({'period': PERIODS[source]} if source in PERIODS else {}),
             'values': [[k, float(v)] for k, v in sorted(values.items())]}
+
+
+def difference(a, b):
+    """両方そろった日だけの差。"""
+    return {day: str((decimal.Decimal(a[day]) - decimal.Decimal(b[day])).quantize(decimal.Decimal('0.01'), decimal.ROUND_HALF_UP))
+            for day in a if day in b}
 
 
 def series_of(values):
@@ -201,11 +301,15 @@ def series_of(values):
            for key, group, name, unit, digits, source, countries, _, note in SERIES if values.get(key)]
     for key, name, a, b, countries, note in SPREADS:
         if values.get(a) and values.get(b):
-            both = {day: str((decimal.Decimal(values[a][day]) - decimal.Decimal(values[b][day])).quantize(decimal.Decimal('0.01'), decimal.ROUND_HALF_UP))
-                    for day in values[a] if day in values[b]}
+            both = difference(values[a], values[b])
             label = '米国財務省・財務省' if b.startswith('jp') else None
             out.append(entry(key, '金利差', name, 'ポイント', 2, 'treasury', countries, note, both, label))
-    return out
+    if values.get('us10y') and values.get('us10yreal'):
+        at = next(i for i, s in enumerate(out) if s['id'] == 'us10yreal') + 1
+        out.insert(at, entry('us10ybei', '金利', '米10年 期待インフレ', '%', 2, 'real', ('US',),
+                             '米国の10年金利から、10年の実質金利を引いた値です。市場がこの先10年の物価上昇をどのくらいと見ているかの目安です。このアプリが計算しています。',
+                             difference(values['us10y'], values['us10yreal'])))
+    return sorted(out, key=lambda s: GROUPS.index(s['group']))
 
 
 def main(args):

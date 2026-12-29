@@ -34,6 +34,29 @@ class Markets(unittest.TestCase):
         with self.assertRaises(U.SourceError):
             M.parse_fed('|Page moved|')
 
+    def test_real(self):
+        self.assertEqual(M.parse_real('Date,"5 YR","10 YR"\n12/28/2026,2.70,2.87\n12/25/2026,,\n'), {'us10yreal': {'2026-12-28': '2.87'}})
+        out = M.series_of({'us10y': {'2026-12-28': '5.04', '2026-12-29': '5'}, 'us10yreal': {'2026-12-28': '2.87'}})
+        self.assertEqual([(s['id'], s.get('title')) for s in out], [('us10y', None), ('us10yreal', '米10年 実質金利'), ('us10ybei', '米10年 期待インフレ率')])
+        self.assertEqual(out[2]['values'], [['2026-12-28', 2.17]])
+
+    def test_cftc(self):
+        row = '{"report_date_as_yyyy_mm_dd":"2026-12-21T00:00:00.000","cftc_contract_market_code":"%s","noncomm_positions_long_all":"%d","noncomm_positions_short_all":"%d"}'
+        out = M.parse_cftc('[' + row % ('097741', 162988, 145476) + ',' + row % ('13874A', 1, 3) + ']')
+        self.assertEqual((out['cotjpy'], out['cotsp500'], out['cotoil']), ({'2026-12-21': '17512'}, {'2026-12-21': '-2'}, {}))
+        due = lambda last, day: M.cftc_due(last, D.date(2026, 12, day))
+        self.assertEqual([due('2026-12-21', 24), due('2026-12-21', 25), due('2026-12-16', 22), due('2026-12-16', 23)], [False, True, False, True])
+
+    def test_securities(self):
+        head = '期間,株式 ・投資ファンド持分,,,   中 長 期 債 ,,,小計,短 期 債,,,合計,株式 ・投資ファンド持分,,,中長期債,,\n'
+        week = lambda name, bond, stock: f'{name},1,2,3,4,5,"{bond} ",7,8,9,10,11,12,13,"{stock} ",15,16,17\n'
+        self.assertEqual(M.parse_securities(head + week('2025．12．28～2026．1．3', '6,217', '-5,460') + week('2026．12．13～12．19', '-13,617', '2,488')),
+                         {'japanbond': {'2026-01-03': '6217', '2026-12-19': '-13617'}, 'foreignstock': {'2026-01-03': '-5460', '2026-12-19': '2488'}})
+        with self.assertRaises(U.SourceError):
+            M.parse_securities('期間,中長期債\n')
+        self.assertFalse(M.securities_due('2026-12-19', D.date(2026, 12, 30)))
+        self.assertTrue(M.securities_due('2026-12-19', D.date(2026, 12, 31)))
+
     def test_due(self):
         self.assertTrue(M.weekday_due('2026-12-28', TODAY))
         self.assertFalse(M.weekday_due('2026-12-25', D.date(2026, 12, 27)), '週末は金曜の値があればよい')
