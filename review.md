@@ -1,0 +1,5 @@
+- Destatisの日程（de-cpifinal）を更新できませんでした: HTTP 403 https://www.destatis.de/EN/Press/Dates/_node.html
+- Destatisの日程（de-cpi）を更新できませんでした: HTTP 403 https://www.destatis.de/EN/Press/Dates/_node.html
+- Destatisの日程（de-gdp）を更新できませんでした: HTTP 403 https://www.destatis.de/EN/Press/Dates/_node.html
+- Destatisの日程（de-ip）を更新できませんでした: HTTP 403 https://www.destatis.de/EN/Press/Dates/_node.html
+- Destatisの日程（de-orders）を更新できませんでした: HTTP 403 https://www.destatis.de/EN/Press/Dates/_node.html
