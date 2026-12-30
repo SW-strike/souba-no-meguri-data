@@ -22,6 +22,7 @@ DATA = pathlib.Path(os.environ.get('DATA_DIR', HERE / 'Data'))
 OUTPUT = pathlib.Path(os.environ.get('OUTPUT', HERE / 'events.json'))
 STATE = DATA.parent / 'state.json' if 'DATA_DIR' not in os.environ else OUTPUT.parent / 'state.json'
 REVIEW = OUTPUT.parent / 'review.md'
+RELEASES = OUTPUT.parent / 'releases.json'
 REPO = os.environ.get('GITHUB_REPOSITORY', '')
 AGENT = 'anomaly-calendar-updater/1.0' + (f' (+https://github.com/{REPO})' if REPO else '')
 NOW = D.datetime.now(D.timezone.utc)
@@ -1615,6 +1616,14 @@ def due_results(tables, stored, now=None):
     return out
 
 
+def release_times(tables, today=None):
+    """結果を読む指標の、発表の時刻（UTC）。発表の直後に合図を送る側が読む。毎日変わらないよう、今月の1日から先を並べる。"""
+    first = (today or TODAY).replace(day=1).isoformat()
+    times = {(ends_at(r) + D.timedelta(days=SETTLE.get(prefix, 0))).astimezone(D.timezone.utc)
+             for prefix, _, _, _ in RESULTS for r in result_rows(tables, prefix) if r['date'] >= first}
+    return [t.strftime('%Y-%m-%dT%H:%M:%SZ') for t in sorted(times)]
+
+
 def read_results(prefixes, tables, stored, history=False):
     """必要な取得元だけを読む。{出典の種類: {系列: {期間: 値}}}。history なら、最新の回しか載せない取得元の過去の値も読む。"""
     wanted = [x for x in RESULTS if x[0] in prefixes]
@@ -1866,6 +1875,8 @@ def main(args):
         write_tables(tables, formats)
         path.write_text(json.dumps(stored, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
         OUTPUT.write_text(json.dumps(result, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
+    if 'DATA_DIR' not in os.environ:   # アプリに同梱するデータを作るときは要らない。
+        RELEASES.write_text(json.dumps({'releases': release_times(tables)}, indent=0) + '\n', encoding='utf-8')
     if '--offline' not in args and '--results' not in args:
         STATE.write_text(json.dumps(state) + '\n')
     print(f'{len(result["events"])}件')

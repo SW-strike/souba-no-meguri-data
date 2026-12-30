@@ -146,6 +146,13 @@ class Results(unittest.TestCase):
                     U.update_results({}, stored, False, daily=daily)
         self.assertEqual(asked, [(['us-pce-'], True)], 'キーがあり、1日1回の確認のときだけ')
 
+    def test_release_times(self):
+        row = lambda id, date, **more: {'id': id, 'date': date, 'time': '8:30', 'timeZone': 'America/New_York', 'status': 'confirmed', 'endDate': ''} | more
+        tables = {'us': [row('us-employment-2027-02', '2027-02-05'), row('us-employment-2027-01', '2027-01-08'), row('us-cpi-2027-01', '2027-01-08'),
+                         row('us-employment-2026-12', '2026-12-29'), row('us-ism-2027-01', '2027-01-04'), row('us-ppi-2027-01', '2027-01-14', status='cancelled')]}
+        self.assertEqual(U.release_times(tables, D.date(2027, 1, 15)), ['2027-01-08T13:30:00Z', '2027-02-05T13:30:00Z'],
+                         '同じ時刻は1つ。月の途中では減らさない。結果を読まない指標と中止は入れない')
+
     def test_fed_tables(self):
         months = '|'.join(m + '|[r]' for m in ('Sept.', 'Oct.', 'Nov.', 'Dec.', 'Jan.', 'Feb.'))
         text = (f"|Percent change|2026|2027|Feb.|'26 to|Feb.|'27|{months}|{months}|Total index|102.0|102.3|102.2|102.8|102.4|102.3|.2|.3|.0|.6|-.4|-.1|1.8"

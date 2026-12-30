@@ -27,7 +27,7 @@
 
 ### 発表結果
 
-米国・日本・ユーロ圏・ドイツ・英国・カナダの62の指標で、結果と過去の数値を集めます（`Data/results.json`）。平日の発表時刻の直後に、発表が済んだのに結果がまだない指標だけを確かめます。GitHub の都合で、動くのが遅れることがあります。
+米国・日本・ユーロ圏・ドイツ・英国・カナダの62の指標で、結果と過去の数値を集めます（`Data/results.json`）。発表の1分後から4時間後まで、間を空けて10回まで、発表が済んだのに結果がまだない指標だけを確かめます（下の「発表の直後の合図」）。
 
 | 対象 | 取得元 |
 |---|---|
@@ -66,6 +66,20 @@ CSV は GitHub の画面で直せます。直したあと、Actions の「日程
 ## SEC の連絡先
 
 SEC は、自動取得に連絡先メールアドレスの名乗りを求めています。リポジトリの Settings → Secrets and variables → Actions に `SEC_CONTACT` として登録します。公開はされず、SEC への通信にだけ使います。未設定の間は、米国の決算の確認を休みます。
+
+## 発表の直後の合図
+
+GitHub の定時実行は数時間遅れることがあるため、Cloudflare Workers（`trigger/`）が発表の時刻に「日程の更新」を動かします。発表の時刻は `releases.json` から読みます。毎日 6:17 の確認も、ここから動かします。
+
+```
+cd trigger
+npx wrangler@4 login                      # Cloudflare にログイン
+npx wrangler@4 deploy
+npx wrangler@4 secret put GITHUB_TOKEN    # GitHub のキー
+node --test                               # 試験
+```
+
+GitHub のキーは fine-grained personal access token で、対象をこのリポジトリだけ、権限を Actions の Read and write だけにします。期限が切れると合図が届かなくなり、GitHub の定時実行だけが控えとして動きます。
 
 ## BEA のキー
 

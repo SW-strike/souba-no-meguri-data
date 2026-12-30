@@ -1,0 +1,12 @@
+name = "souba-no-meguri-trigger"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# 外から呼べるページは作らない。
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true
