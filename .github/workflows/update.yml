@@ -35,6 +35,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 前の更新を待ってから動くことがあるので、合図の時点ではなく、動き出した時点の最新から始める。
+          ref: main
       - name: 試験
         run: python3 -m unittest -q test_update test_markets
       - name: 更新
